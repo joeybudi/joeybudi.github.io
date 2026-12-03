@@ -5,7 +5,7 @@ permalink: /
 header:
   overlay_image: /images/banner.jpg
   overlay_filter: 0.4
-excerpt: "I'm Joshua (Joey) Budi, an agronomy data analyst with about 10 years of experience bringing data science and engineering to agriculture. My work has spanned commercial ag business, product insights, sustainability, and large- and small-scale agronomy research in the US Midwest and in Indonesia. I live in Tangerang, Indonesia."
+excerpt: "Agronomy data analyst · data science for agriculture · Tangerang, Indonesia"
 feature_row:
   - image_path: /images/projects/crop-prediction.svg
     alt: "Cartoon of corn and soybean rows with a crystal ball"

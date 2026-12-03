@@ -8,6 +8,11 @@ url: https://joeybudi.github.io
 baseurl: ""
 locale: en-US
 
+author:
+  name: Joey Budi
+  github: joeybudi
+  linkedin: jbudi
+
 markdown: kramdown
 kramdown:
   input: GFM
@@ -16,7 +21,6 @@ plugins:
   - jekyll-remote-theme
   - jekyll-feed
   - jekyll-sitemap
-  - jekyll-include-cache
 
 footer:
   links:
