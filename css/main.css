@@ -345,3 +345,70 @@ code {
   color: #666;
   line-height: 1.5;
 }
+
+.project-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.project-list .project-thumb,
+.project-list .project-thumb:hover,
+.project-list .project-thumb:focus {
+  flex: 0 0 160px;
+  border-bottom: none;
+  box-shadow: none;
+  background: none;
+  line-height: 0;
+}
+
+.project-thumb img {
+  width: 160px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.project-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-list li span.project-tag {
+  display: block;
+  width: fit-content;
+  margin: 0 0 4px;
+  padding: 1px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555;
+  background: #f1f1f1;
+  border-radius: 10px;
+  letter-spacing: 0.02em;
+}
+
+.photo-credits {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.photo-credits a {
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+
+@media screen and (max-width: 600px) {
+  .project-list li {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .project-list .project-thumb {
+    flex-basis: auto;
+  }
+  .project-thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
