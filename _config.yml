@@ -1,0 +1,37 @@
+remote_theme: misfitlabsdev/minimal-mistakes
+minimal_mistakes_skin: air
+
+title: Joey Budi
+name: Joey Budi
+description: Joey Budi, agronomy data analyst in Tangerang, Indonesia.
+url: https://joeybudi.github.io
+baseurl: ""
+locale: en-US
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-include-cache
+
+footer:
+  links:
+    - label: GitHub
+      icon: fab fa-fw fa-github
+      url: https://github.com/joeybudi
+    - label: LinkedIn
+      icon: fab fa-fw fa-linkedin
+      url: https://www.linkedin.com/in/jbudi
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - node_modules
