@@ -366,7 +366,14 @@ code {
   width: 160px;
   height: 100px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 8px;
+}
+
+.project-list li span.project-scope {
+  margin-top: 4px;
+  font-size: 13px;
+  font-style: italic;
+  color: #888;
 }
 
 .project-text {
@@ -387,16 +394,6 @@ code {
   letter-spacing: 0.02em;
 }
 
-.photo-credits {
-  font-size: 12px;
-  color: #999;
-  line-height: 1.5;
-}
-
-.photo-credits a {
-  border-bottom-width: 1px;
-  box-shadow: none;
-}
 
 @media screen and (max-width: 600px) {
   .project-list li {
