@@ -1,0 +1,32 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* Project cards: smaller, four per row on wide screens, two on tablets, one on phones */
+.feature__wrapper .feature__item {
+  font-size: 0.8rem;
+  margin-bottom: 2em;
+
+  @include breakpoint($small) {
+    width: span(6 of 12);
+    margin-bottom: 2em;
+    &:nth-child(n) { clear: none; margin-left: gutter(of 12); }
+    &:nth-child(2n+1) { clear: both; margin-left: 0; }
+  }
+
+  @include breakpoint($large) {
+    width: span(3 of 12);
+    &:nth-child(n) { clear: none; margin-left: gutter(of 12); }
+    &:nth-child(4n+1) { clear: both; margin-left: 0; }
+  }
+
+  .archive__item-teaser { max-height: 160px; }
+  .archive__item-title { font-size: 1rem; margin-top: 0.6em; margin-bottom: 0.4em; }
+  .archive__item-excerpt { font-size: 0.75rem; line-height: 1.45; }
+  .btn { font-size: 0.7rem; padding: 0.4em 0.8em; }
+}
