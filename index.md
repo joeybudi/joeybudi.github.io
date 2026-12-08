@@ -14,27 +14,6 @@ feature_row:
     url: /projects/crop-prediction/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/grower-matching.svg
-    alt: "Cartoon of two farmers shaking hands next to a record and a map pin"
-    title: "Matching trial-site growers to customer records"
-    excerpt: "**Record linkage**<br>Fuzzy name and address scores plus distance to link records with no shared ID, with a map of the results.<br><br>*Built for: linking product-trial growers to customer records so trial results connect to sales accounts.*"
-    url: /projects/grower-matching/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/retail-footprint.svg
-    alt: "Cartoon of a farm store, a raincloud and a spotted leaf"
-    title: "Retail footprint and disease-weather overlay"
-    excerpt: "**Retail analytics**<br>Retailer and county rollups, a county choropleth, and a spatial join to a weather grid for fungicide demand.<br><br>*Built for: sizing fungicide demand around retail locations using sales footprints and disease-favorable weather.*"
-    url: /projects/retail-footprint/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/private-label-share.svg
-    alt: "Cartoon of two product jugs on a shelf beside a pie chart"
-    title: "Private label vs. flagship brand share"
-    excerpt: "**Market share**<br>Pairing equivalent products by naming rules to map each retailer's private-label share.<br><br>*Built for: tracking own-brand versus manufacturer-brand crop protection share across retailers.*"
-    url: /projects/private-label-share/
-    btn_label: "View project"
-    btn_class: "btn--primary"
   - image_path: /images/projects/renewable-plants.svg
     alt: "Cartoon of a biofuel plant among corn plants"
     title: "Renewable fuel plants: from web maps to GeoDataFrame"
@@ -78,9 +57,9 @@ feature_row:
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/watershed-parcels.svg
-    alt: "Cartoon of an island watershed with a river and small field plots"
-    title: "Farm parcels by watershed on Hawaiʻi Island"
-    excerpt: "**Watershed analytics**<br>Catching land mapped twice with a spatial self-join, then rolling simulated parcels up to USGS watersheds.<br><br>*Built for: a conference demo of watershed-level rollups of field data and duplicate-field checks.*"
+    alt: "Cartoon of a watershed with a river and small field plots"
+    title: "Field data by watershed with Spark, Sedona and R"
+    excerpt: "**Watershed analytics**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: a demo I presented with colleagues at the Databricks Data + AI Summit 2023.*"
     url: /projects/watershed-parcels/
     btn_label: "View project"
     btn_class: "btn--primary"
@@ -99,6 +78,8 @@ feature_row:
 <p class="project-note">Notebooks from my work, rebuilt on simulated or public data so the methods can be shared without the original data.</p>
 
 {% include feature_row %}
+
+<p class="project-note">Older notebooks are in the <a href="/projects/archive/">project archive</a>.</p>
 
 <h2>Work</h2>
 <p><strong>Senior Data Analyst</strong>, WinField United, Land O'Lakes (remote), 2025 to present<br />
