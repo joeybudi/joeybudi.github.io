@@ -14,6 +14,13 @@ feature_row:
     url: /projects/crop-prediction/
     btn_label: "View project"
     btn_class: "btn--primary"
+  - image_path: /images/projects/hybrid-response.svg
+    alt: "Cartoon of sprayed and unsprayed corn plots beside a heatmap and a map pin"
+    title: "Hybrid response by location: fungicide, nitrogen, soil and more"
+    excerpt: "**Trial analytics**<br>Spark SQL relative-yield ratings by location, then R mixed models (lme4, emmeans) for fungicide, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management and environment across trial locations, on mock data.*"
+    url: /projects/hybrid-response/
+    btn_label: "View project"
+    btn_class: "btn--primary"
   - image_path: /images/projects/renewable-plants.svg
     alt: "Cartoon of a biofuel plant among corn plants"
     title: "Renewable fuel plants: from web maps to GeoDataFrame"
