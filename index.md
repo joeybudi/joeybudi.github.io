@@ -7,107 +7,99 @@ header:
   overlay_filter: 0.4
 excerpt: "Agronomy data analyst · data science for agriculture · Tangerang, Indonesia"
 feature_row:
-  - image_path: /images/projects/crop-prediction.svg
-    alt: "Cartoon of corn and soybean rows with a crystal ball"
-    title: "Predicting next season's summer crop"
-    excerpt: "**Crop rotation**<br>XGBoost on one-year-lagged field records, benchmarked against a crop rotation rule.<br><br>*Built for: forecasting next season's crop mix across field records to plan seed and input demand.*"
-    url: /projects/crop-prediction/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/hybrid-response.svg
-    alt: "Cartoon of sprayed and unsprayed corn plots beside a heatmap and a map pin"
-    title: "Hybrid response by location: fungicide, nitrogen, soil and more"
-    excerpt: "**Trial analytics**<br>Spark SQL relative-yield ratings by location, then R mixed models (lme4, emmeans) for fungicide, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management and environment across trial locations, on mock data.*"
-    url: /projects/hybrid-response/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/renewable-plants.svg
-    alt: "Cartoon of a biofuel plant among corn plants"
-    title: "Renewable fuel plants: from web maps to GeoDataFrame"
-    excerpt: "**Biofuels**<br>Scraping embedded map JSON, mapping ethanol, biodiesel and biomass plants, and county access to ethanol demand.<br><br>*Built for: mapping biofuel plants and their pull on local crop demand for market planning.*"
-    url: /projects/renewable-plants/
-    btn_label: "View project"
-    btn_class: "btn--primary"
   - image_path: /images/projects/planting-date-forecast.svg
     alt: "Cartoon of a tractor planting a field beside a calendar"
     title: "Forecasting planting dates from field history"
-    excerpt: "**Planting dates**<br>XGBoost on relative-lag field history, soils and spring weather, validated forward in time against simple baselines.<br><br>*Built for: anticipating planting timing from field history to schedule agronomy services and supply.*"
+    excerpt: "**Planting dates**<br>One XGBoost model on Spark that starts from each field's usual planting day plus the expected January-March rainfall shift by crop and soil drainage, then learns corrections. Tested forward in time against simple baselines.<br><br>*Built for: pre-filling planting dates for enrolled growers, so onboarding asks them to confirm, not type.*"
     url: /projects/planting-date-forecast/
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/hybrid-name-matching.svg
     alt: "Cartoon of a seed bag with a tag pointing to a matching list entry"
-    title: "Matching product names to an item master: four methods compared"
-    excerpt: "**Seed products**<br>Rules, n-grams, learned code cores and a LightGBM classifier, measured against known truth. Built with substantial AI assistance.<br><br>*Built for: standardizing messy seed product names in sales data against a product master.*"
+    title: "Matching hybrid ratings to the product catalogue"
+    excerpt: "**Record linkage**<br>Five methods compared, from hand rules to LightGBM and an LLM; then the method of record end to end: a learned code core per brand, exact code confirmation and a trait gate, on Spark.<br><br>*Built for: linking rated corn hybrids to every catalogue item of the same hybrid.*"
     url: /projects/hybrid-name-matching/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/herbicide-trait-shift.svg
-    alt: "Cartoon of a sprayer over soybean rows beside a trend chart"
-    title: "Herbicide-trait shifts in seed sales"
-    excerpt: "**Seed traits**<br>Mapping seed traits to herbicide systems and tracking share changes by state, with choropleths and trend lines.<br><br>*Built for: following how seed trait platforms and their paired herbicide systems shift by state.*"
-    url: /projects/herbicide-trait-shift/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/rain-gauge-pairs.svg
-    alt: "Cartoon of two rain gauges on either side of a county line"
-    title: "Neighboring rain gauges across county lines"
-    excerpt: "**Carbon model QA**<br>Finding close point pairs on opposite sides of a boundary with a KD-tree, then using them to check rainfall records. Public NOAA data.<br><br>*Built for: quality-checking soil carbon model results for nearby fields that fall in different counties.*"
-    url: /projects/rain-gauge-pairs/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/drought-exposure-index.svg
-    alt: "Cartoon of cracked dry ground with a hot sun and thermometer"
-    title: "A county drought-exposure index from public climate data"
-    excerpt: "**Sustainability targeting**<br>Min-max scaled, weighted indicators from daily NOAA climate data, plus a test of how much the ranking depends on the weights.<br><br>*Built for: ranking counties to target a sustainability program using public census, soil and weather data.*"
-    url: /projects/drought-exposure-index/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/watershed-parcels.svg
-    alt: "Cartoon of a watershed with a river and small field plots"
-    title: "Field data by watershed with Spark, Sedona and R"
-    excerpt: "**Watershed analytics**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: a demo I presented with colleagues at the Databricks Data + AI Summit 2023.*"
-    url: /projects/watershed-parcels/
-    btn_label: "View project"
-    btn_class: "btn--primary"
-  - image_path: /images/projects/farm-system-clusters.svg
-    alt: "Cartoon of a globe with colored dot clusters and a scatter chart"
-    title: "Farm systems of the world: K-means and PCA"
-    excerpt: "**Grower segmentation**<br>Clustering about 160 countries on USDA productivity data, with an outlier pass and a second run.<br><br>*Built for: segmenting growers in a sustainability program by practices, soils and climate.*"
-    url: /projects/farm-system-clusters/
     btn_label: "View project"
     btn_class: "btn--primary"
 ---
 
-<p>I'm <strong>Joshua (Joey) Budi</strong>, an agronomy data analyst with about 10 years of experience bringing data science and engineering to agriculture. My work has spanned commercial ag business, product insights, sustainability, and large- and small-scale agronomy research in the US Midwest and in Indonesia. I live in Tangerang, Indonesia.</p>
+<p><strong>Agronomy data analyst</strong> · ~10 years in ag data science, engineering and research · US Midwest and Indonesia · based in Tangerang, Indonesia</p>
 
 <h2 id="projects">Projects</h2>
-<p class="project-note">Notebooks from my work, rebuilt on simulated or public data so the methods can be shared without the original data.</p>
+<p class="project-note">Notebooks from my work, rebuilt on mock data so the methods can be shared without the original data.</p>
 
 {% include feature_row %}
 
-<p class="project-note">Older notebooks are in the <a href="/projects/archive/">project archive</a>.</p>
+<h2>Resume</h2>
 
-<h2>Work</h2>
-<p><strong>Senior Data Analyst</strong>, WinField United, Land O'Lakes (remote), 2025 to present<br />
-<strong>Data Analyst</strong>, TruTerra, Land O'Lakes (remote), 2021 to 2025</p>
-<p>I analyze nationwide agronomy research plots, retail sales, carbon-market data, and public datasets for commercial, product, and sustainability teams. My toolkit includes regression, clustering, XGBoost, and time-series models, along with geospatial work joining soil, weather, and watershed data (Python, R, SQL, Sedona, ArcGIS). I also build ETL pipelines in Databricks and share results through Power BI dashboards.</p>
-<p>Before that I worked in precision agriculture at <strong>Premier Crop Systems</strong> on variable-rate seeding, fertilizer prescriptions, and ROI analyses, and at <strong>SoilView</strong> doing GPS-guided grid soil sampling in central Iowa.</p>
-<p>Since 2026 I've been a farm information systems consultant for <strong>PT Salam Growing Centers</strong>, an organic vegetable farm in Tasikmalaya, West Java, where I advise on data practices for decision-making.</p>
-
-<h2>Research</h2>
-<p>For my M.S. in Sustainable Agriculture at <strong>Iowa State University</strong> (2020, minors in Statistics and Plant Pathology), I studied how diversified cropping systems, cover crops, and seed treatments affect sudden death syndrome of soybean, caused by <em>Fusarium virguliforme</em>. I worked with Dr. Leonor Leandro and Dr. Matt Liebman, ran 5+ field experiments, and led the economic analysis of fungicidal seed treatments for USDA-NIFA funded research. Earlier I coordinated multi-state crop phenotyping for root microbiome and photosynthesis research with the University of Texas at Austin. I hold a B.S. in Biology from <strong>Calvin University</strong>.</p>
+<h3>Experience</h3>
 <ul>
-  <li>Budi, J. W. (2020). <a href="https://dr.lib.iastate.edu/entities/publication/8b5317db-a2cb-4802-88c0-162ff499cb0f">Approaches to sustainable management of sudden death syndrome of soybean</a>. M.S. thesis, Iowa State University.</li>
-  <li>Van Dyke, F., Van Ee, B. W., Harju, S., Budi, J. W., Sokolowski, T. B., &amp; Keas, B. (2023). Distinguishing and employing two species of fish in assessment of stream quality. <em>Ichthyology &amp; Herpetology</em>. <a href="https://doi.org/10.1643/i2021132">doi.org/10.1643/i2021132</a></li>
-  <li>Poster: <a href="https://github.com/joeybudi/fluopyramecon">Economic analysis of fluopyram as a seed treatment in a diversified cropping system</a>. Northeastern Plant, Pest, and Soils Conference, Philadelphia, 2020.</li>
-  <li>2nd place, poster competition, ISU Sustainable Agriculture Symposium, 2019.</li>
-  <li><a href="https://github.com/zahrakhoshmanesh/SentiAnalyzer">SentiAnalyzer</a> (2019): an R package comparing machine-learning methods for sentiment analysis of consumer reviews.</li>
+  <li><strong>Senior Data Analyst</strong>, WinField United, Land O'Lakes · May 2025 – present · remote
+    <ul>
+      <li>Agronomy trial analytics: trial design, mixed models, hybrid response ratings</li>
+      <li>Product data: matching hybrid ratings to the item master (PySpark, Databricks)</li>
+      <li>ML: XGBoost forecasting, clustering; geospatial joins (Sedona, GeoPandas, ArcGIS)</li>
+      <li>ETL pipelines (Databricks, Snowflake, SQL, Git, CI/CD); Power BI dashboards</li>
+    </ul></li>
+  <li><strong>Senior Data Analyst</strong>, Truterra, Land O'Lakes · Oct 2024 – Jun 2025</li>
+  <li><strong>Data Analyst</strong>, Truterra, Land O'Lakes · Nov 2021 – Oct 2024 · Minneapolis, MN
+    <ul>
+      <li>Carbon inset and offset markets; crop sustainability insights</li>
+      <li>Databricks, PySpark, Python, R, Power BI</li>
+    </ul></li>
+  <li><strong>Precision Ag Data, Advisor Support</strong>, Premier Crop Systems · Feb – Nov 2021 · Des Moines, IA
+    <ul><li>Variable-rate seeding, fertilizer prescriptions, ROI analyses</li></ul></li>
+  <li><strong>Precision Soil Sampling Technician</strong>, SoilView · Sep 2020 – Jan 2021 · Ames, IA
+    <ul><li>GPS grid soil sampling, ~18 grower fields a week</li></ul></li>
+  <li><strong>Graduate Research Assistant, Agronomy</strong>, Iowa State University · 2017 – 2020
+    <ul>
+      <li>5+ field experiments on soybean sudden death syndrome; 30+ datasets analyzed</li>
+      <li>Economics of fungicidal seed treatments (USDA-NIFA); mentored 7 undergraduates</li>
+    </ul></li>
+  <li><strong>Agricultural Research Specialist</strong>, University of Texas at Austin · 2016 – 2017 · Columbia, MO
+    <ul><li>Multi-state crop phenotyping: photosynthesis, root microbiome (NSF switchgrass)</li></ul></li>
+</ul>
+
+<h3>Consulting and volunteering</h3>
+<ul>
+  <li><strong>Farm Data Consultant</strong>, PT Salam Growing Centers (organic vegetables, Tasikmalaya, West Java) · 2026 – present</li>
+  <li><strong>Conference Director</strong>, Fellowship of Indonesian Christians in America · 2018 – 2022</li>
+</ul>
+
+<h3>Education</h3>
+<ul>
+  <li><strong>M.S. Sustainable Agriculture</strong>, Iowa State University · 2020 · minors: Statistics, Plant Pathology</li>
+  <li><strong>B.S. Biology</strong>, Calvin University · minors: Biochemistry, Biotechnology</li>
+</ul>
+
+<h3>Skills</h3>
+<ul>
+  <li>Python, PySpark, SQL, R · Databricks, Snowflake, Git</li>
+  <li>XGBoost, LightGBM, mixed models (lme4, emmeans), clustering, time series</li>
+  <li>Geospatial: Apache Sedona, GeoPandas, ArcGIS · Power BI</li>
+</ul>
+
+<h3>Publications and awards</h3>
+<ul>
+  <li>M.S. thesis: <a href="https://dr.lib.iastate.edu/entities/publication/8b5317db-a2cb-4802-88c0-162ff499cb0f">Approaches to sustainable management of sudden death syndrome of soybean</a> · 2020</li>
+  <li>Van Dyke et al., <em>Ichthyology &amp; Herpetology</em> · 2023 · <a href="https://doi.org/10.1643/i2021132">doi.org/10.1643/i2021132</a></li>
+  <li>Poster: <a href="https://github.com/joeybudi/fluopyramecon">economics of fluopyram seed treatment</a> · NE Plant, Pest &amp; Soils Conference · 2020</li>
+  <li><a href="https://github.com/zahrakhoshmanesh/SentiAnalyzer">SentiAnalyzer</a>, R package for sentiment analysis · 2019</li>
+  <li>ISU Emerging Leader · 2020 · 2nd place poster, ISU Sustainable Agriculture Symposium · 2019</li>
+  <li>Speaker, Databricks Data + AI Summit · 2023 (watershed analytics with Spark and Sedona)</li>
+</ul>
+
+<h3>Certifications</h3>
+<ul>
+  <li>Resource Global cohort (2024) · DataCamp: pandas, Python (2021–22) · GeoPandas (Kaggle, 2021) · Power BI, PostgreSQL (LinkedIn, 2020–21) · Permaculture Design Certificate (2016)</li>
 </ul>
 
 <h2>A bit more</h2>
-<p>I'm from Indonesia and spent over a decade studying and working in Michigan, Missouri, Iowa, and Minnesota before coming home. I've also done field work in Costa Rica (tropical crop management) and Ecuador (agroforestry, Permaculture Design Certificate). I coordinated the national conference of the Fellowship of Indonesian Christians in America from 2018 to 2023.</p>
-<p>Some people spell my name "Jowi," and I've adopted it as a nickname since it's the more intuitive way to say ˈjō-ē. It also nicely shortens my first and middle names, Joshua Winaya.</p>
+<ul>
+  <li>From Indonesia; 10+ years studying and working in Michigan, Missouri, Iowa and Minnesota before coming home</li>
+  <li>Field work in Costa Rica (tropical crop management) and Ecuador (agroforestry)</li>
+  <li>"Jowi" is how people often spell my name; it's the easy way to say ˈjō-ē, and it shortens Joshua Winaya</li>
+</ul>
 <p>Here's a Spotify playlist of my favorite songs:</p>
 <iframe src="https://open.spotify.com/embed/playlist/0fTwi76NtJE6KD9EZxpsRV" width="300" height="380" frameborder="0" allow="encrypted-media"></iframe>
 

@@ -2,6 +2,7 @@ remote_theme: misfitlabsdev/minimal-mistakes
 minimal_mistakes_skin: air
 
 title: Joey Budi
+masthead_title: "Home"   # top-left of every page
 name: Joey Budi
 description: Joey Budi, agronomy data analyst in Tangerang, Indonesia.
 url: https://joeybudi.github.io

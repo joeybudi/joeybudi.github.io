@@ -1,0 +1,11 @@
+# Original work notebooks stay out of this public repo.
+# Keep them in C:\Users\805962\portfolio-reference instead.
+portfolio-reference/
+original-notebooks/
+originals/
+*_original.ipynb
+
+# Jekyll build output
+_site/
+.jekyll-cache/
+.sass-cache/
