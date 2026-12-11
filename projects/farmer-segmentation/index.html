@@ -1015,24 +1015,14 @@ overall average in standard deviations (blue = below, red = above).</p></div>
 </table>
 </div></div></div></div>
 <div class="nb-md"><h3 id="sec-takeaways">Takeaways</h3>
-<p>On mock data whose grower types overlap on purpose, as real growers do (each grower blends two types, and soils and
-weather follow location rather than type):</p>
 <ul>
-<li><strong>Raw totals isolate the largest farms, not a grower type.</strong> In run 1 the two biggest farms (77,000 and 90,000
-  acres) form a segment of their own. A rule on log acres and demo flags sets them aside, along with 6 more extreme
-  farms and 19 demo accounts, regardless of how K-means numbers its segments.</li>
-<li><strong>Four broad grower groups emerge, not all five types.</strong> Irrigated growers and small livestock farms separate
-  cleanly. Conservation adopters merge into the tile-drained group, since they share its states and soils and differ
-  mainly in two practice shares, and about a third of tile-drained growers fall in with the northern group. Agreement
-  with the built-in types is partial (adjusted Rand index 0.49).</li>
-<li><strong>The segments are tendencies with wide borders.</strong> A silhouette around 0.3 is typical for grower data, and the
-  two-component PCA view carries only 36% of the variation, so groups that overlap in the chart can still differ in
-  the full feature set.</li>
-<li><strong>Silhouettes compare segment counts within one feature set only</strong>, not run 1 against run 2.</li>
-<li><strong>Each group points to a different conversation.</strong> Within the tile-drained group, growers with low no-till and
-  cover-crop shares are the natural audience for those practices; irrigated and short-season growers call for
-  different practices altogether. A distinct conservation-adopter group would come from clustering on practices alone
-  or from a simple rule, not from K-means on everything at once.</li>
+<li><strong>Raw totals isolate the largest farms, not a grower type.</strong> A rule on log acres and demo flags sets them aside
+  (8 farms, 19 demo accounts).</li>
+<li><strong>Four broad groups emerge from five overlapping types.</strong> Irrigated and small livestock farms separate cleanly;
+  conservation adopters merge into the tile-drained group (adjusted Rand index 0.49).</li>
+<li><strong>The segments are tendencies, not boxes.</strong> A silhouette of 0.3 is typical for grower data.</li>
+<li><strong>Each group points to a different practice pitch.</strong> A distinct conservation-adopter group would need clustering
+  on practices alone.</li>
 </ul></div>
           </div>
         </article>
