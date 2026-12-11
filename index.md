@@ -53,9 +53,8 @@ feature_row:
 
 <p><strong>Agronomy data analyst</strong></p>
 <ul>
-  <li>Agronomy data analyst, 10 years: 6 building data analytics for a Fortune 250 agriculture company, 4 in agronomy research</li>
-  <li>Combines data science, data engineering and agronomy into sales, product and scientific insights</li>
-  <li>Agronomy research and sustainability marketing, in the US Midwest and in Indonesia / tropical agriculture</li>
+  <li>10 years of experience: 6 years building data analytics solutions for a Fortune 250 agriculture company and 4 years in agronomy research</li>
+  <li>Data science, engineering and agronomy: deliver sales, product and scientific insights for clients in agronomy field research and sustainability marketing, in the US Midwest and Indonesia / tropical contexts</li>
 </ul>
 
 <h2 id="projects">Projects</h2>
@@ -65,12 +64,6 @@ feature_row:
 
 <h2>Resume</h2>
 
-<h3>Summary</h3>
-<ul>
-  <li>Agronomy data analyst, 10 years: 6 building data analytics for a Fortune 250 agriculture company, 4 in agronomy research</li>
-  <li>Combines data science, data engineering and agronomy into sales, product and scientific insights</li>
-  <li>Agronomy research and sustainability marketing, in the US Midwest and in Indonesia / tropical agriculture</li>
-</ul>
 
 <h3>Experience</h3>
 <ul>
@@ -146,7 +139,6 @@ feature_row:
   <li>Poster: <a href="https://github.com/joeybudi/fluopyramecon">economics of fluopyram seed treatment</a> · NE Plant, Pest &amp; Soils Conference · 2020</li>
   <li><a href="https://github.com/zahrakhoshmanesh/SentiAnalyzer">SentiAnalyzer</a>, R package for sentiment analysis · 2019</li>
   <li>ISU Emerging Leader · 2020 · 2nd place poster, ISU Sustainable Agriculture Symposium · 2019</li>
-
 </ul>
 
 <h3>Certifications</h3>
