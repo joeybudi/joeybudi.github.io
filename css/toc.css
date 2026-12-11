@@ -1,0 +1,34 @@
+/* "On this page" outline for the notebook project pages */
+html { scroll-behavior: smooth; }
+.article-content [id^="sec-"] { scroll-margin-top: 20px; }
+
+.nb-toc, .nb-toc-mobile { font-size: 13.5px; line-height: 1.45; }
+.nb-toc ul, .nb-toc-mobile ul { list-style: none; margin: 0; padding: 0; }
+.nb-toc li, .nb-toc-mobile li { margin: 0; }
+.nb-toc a, .nb-toc-mobile a {
+  display: block; padding: 3px 0 3px 10px; color: #666; text-decoration: none;
+  border-left: 2px solid #e6e6e6;
+}
+.nb-toc a:hover, .nb-toc-mobile a:hover { color: #191919; border-left-color: #9e9e9e; }
+.nb-toc li.lvl3 a, .nb-toc-mobile li.lvl3 a { padding-left: 22px; font-size: 12.5px; }
+.nb-toc li.lvl1 a, .nb-toc-mobile li.lvl1 a { font-weight: 600; color: #191919; }
+.nb-toc a.active { color: #1b64be; border-left-color: #257de0; font-weight: 600; }
+.nb-toc-title { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #191919; }
+
+/* wide screens: fixed beside the notebook column (max 860px, centred) */
+.nb-toc {
+  position: fixed; top: 90px; left: calc(50% + 450px); width: 240px;
+  max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 6px;
+}
+.nb-toc-mobile { display: none; }
+
+/* narrower screens: a collapsible box at the top instead */
+@media (max-width: 1279px) {
+  .nb-toc { display: none; }
+  .nb-toc-mobile {
+    display: block; margin: 0 0 24px; padding: 10px 14px; background: #f7f7f7;
+    border: 1px solid #e6e6e6; border-radius: 6px;
+  }
+  .nb-toc-mobile summary { cursor: pointer; font-weight: 600; color: #191919; }
+  .nb-toc-mobile ul { margin-top: 8px; max-height: 60vh; overflow-y: auto; }
+}

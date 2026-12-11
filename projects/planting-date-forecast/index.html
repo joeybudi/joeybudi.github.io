@@ -85,7 +85,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .hl .vi { color: #19177C } /* Name.Variable.Instance */
 .hl .vm { color: #19177C } /* Name.Variable.Magic */
 .hl .il { color: #666 } /* Literal.Number.Integer.Long */</style>
-  </head>
+  <link rel="stylesheet" href="../../css/toc.css" media="all">
+</head>
   <body>
     <div class="wrapper">
       <header class="header">
@@ -102,15 +103,51 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       <main class="content content-wide" role="main">
         <article class="article">
           <p class="nb-meta">Python · PySpark · XGBoost on Spark · matplotlib &nbsp;|&nbsp; <a href="planting_date_forecast.ipynb" download>Download the notebook (.ipynb)</a> &nbsp;·&nbsp; <a href="make_mock_data.py" download>make_mock_data.py</a> &nbsp;·&nbsp; <a href="shared_prep_functions.py" download>shared_prep_functions.py</a></p>
-          <div class="article-content">
-<div class="nb-md"><h1>Forecasting planting dates from field history</h1>
+          <nav class="nb-toc" aria-label="On this page"><p class="nb-toc-title">On this page</p><ul>
+<li class="lvl1"><a href="#sec-forecasting-planting-dates-from-field-history">Forecasting planting dates from field history</a></li>
+<li class="lvl3"><a href="#sec-why-forecast-planting-dates">Why forecast planting dates</a></li>
+<li class="lvl3"><a href="#sec-datasets-and-sources">Datasets and sources</a></li>
+<li class="lvl3"><a href="#sec-flow">Flow</a></li>
+<li class="lvl3"><a href="#sec-feature-groups">Feature groups</a></li>
+<li class="lvl3"><a href="#sec-run-on-mock-data-with-local-spark">Run on mock data with local Spark</a></li>
+<li class="lvl2"><a href="#sec-1-data-prep-and-variable-selection">1. Data prep and variable selection</a></li>
+<li class="lvl2"><a href="#sec-2-time-series-layout-relative-lags-over-several-target-seaso">2. Time-series layout: relative lags over several target seasons</a></li>
+<li class="lvl3"><a href="#sec-each-field-s-response-to-january-march-rainfall">Each field&#x27;s response to January-March rainfall</a></li>
+<li class="lvl3"><a href="#sec-data-size-at-each-step">Data size at each step</a></li>
+<li class="lvl2"><a href="#sec-3-model">3. Model</a></li>
+<li class="lvl3"><a href="#sec-features-used-and-the-history-available-for-the-2024-forecas">Features used, and the history available for the 2024 forecast</a></li>
+<li class="lvl2"><a href="#sec-4-evaluation">4. Evaluation</a></li>
+<li class="lvl3"><a href="#sec-metrics">Metrics</a></li>
+<li class="lvl3"><a href="#sec-baselines-what-a-planner-could-guess-without-a-model">Baselines: what a planner could guess without a model</a></li>
+<li class="lvl2"><a href="#sec-5-feature-importance">5. Feature importance</a></li>
+</ul></nav>
+<details class="nb-toc-mobile"><summary>Contents</summary><ul>
+<li class="lvl1"><a href="#sec-forecasting-planting-dates-from-field-history">Forecasting planting dates from field history</a></li>
+<li class="lvl3"><a href="#sec-why-forecast-planting-dates">Why forecast planting dates</a></li>
+<li class="lvl3"><a href="#sec-datasets-and-sources">Datasets and sources</a></li>
+<li class="lvl3"><a href="#sec-flow">Flow</a></li>
+<li class="lvl3"><a href="#sec-feature-groups">Feature groups</a></li>
+<li class="lvl3"><a href="#sec-run-on-mock-data-with-local-spark">Run on mock data with local Spark</a></li>
+<li class="lvl2"><a href="#sec-1-data-prep-and-variable-selection">1. Data prep and variable selection</a></li>
+<li class="lvl2"><a href="#sec-2-time-series-layout-relative-lags-over-several-target-seaso">2. Time-series layout: relative lags over several target seasons</a></li>
+<li class="lvl3"><a href="#sec-each-field-s-response-to-january-march-rainfall">Each field&#x27;s response to January-March rainfall</a></li>
+<li class="lvl3"><a href="#sec-data-size-at-each-step">Data size at each step</a></li>
+<li class="lvl2"><a href="#sec-3-model">3. Model</a></li>
+<li class="lvl3"><a href="#sec-features-used-and-the-history-available-for-the-2024-forecas">Features used, and the history available for the 2024 forecast</a></li>
+<li class="lvl2"><a href="#sec-4-evaluation">4. Evaluation</a></li>
+<li class="lvl3"><a href="#sec-metrics">Metrics</a></li>
+<li class="lvl3"><a href="#sec-baselines-what-a-planner-could-guess-without-a-model">Baselines: what a planner could guess without a model</a></li>
+<li class="lvl2"><a href="#sec-5-feature-importance">5. Feature importance</a></li>
+</ul></details>
+<div class="article-content">
+<div class="nb-md"><h1 id="sec-forecasting-planting-dates-from-field-history">Forecasting planting dates from field history</h1>
 <p><strong>Question.</strong> Can a field's past seasons, its soils and this spring's weather predict the day of year it gets planted?</p>
-<h3>Why forecast planting dates</h3>
+<h3 id="sec-why-forecast-planting-dates">Why forecast planting dates</h3>
 <p>Planting date is one of the inputs farmer customers enrolled in the program have to provide. A reliable
 forecast can be <strong>pre-filled</strong> so the farmer only confirms or corrects it, which cuts what they have to enter
 in the customer onboarding and program activation views. A forecast also helps with timing seed and input
 delivery and in-season recommendations.</p>
-<h3>Datasets and sources</h3>
+<h3 id="sec-datasets-and-sources">Datasets and sources</h3>
 <table>
 <thead>
 <tr>
@@ -163,7 +200,7 @@ delivery and in-season recommendations.</p>
 numbers it prints are not real results.</p>
 <p><strong>Target.</strong> <code>planting_day_of_year</code> of the target season. <strong>Model.</strong> XGBoost regressor on Spark
 (<code>SparkXGBRegressor</code>), trained on target seasons 2021-2023 and tested on 2024, a forward split in time.</p>
-<h3>Flow</h3>
+<h3 id="sec-flow">Flow</h3>
 <table>
 <thead>
 <tr>
@@ -205,7 +242,7 @@ numbers it prints are not real results.</p>
 </tr>
 </tbody>
 </table>
-<h3>Feature groups</h3>
+<h3 id="sec-feature-groups">Feature groups</h3>
 <ul>
 <li><strong>Known at forecast time (target season):</strong> state, county (imputation only), crop, winter crop, SSURGO component and horizon attributes, January-March temperature, precipitation and evapotranspiration.</li>
 <li><strong>Rainfall response (from earlier seasons only):</strong> the field's usual planting day for this crop, this season's January-March precipitation anomaly, the field's sensitivity to it (by crop and drainage class, shrunk to the field), the expected shift, and drainage class.</li>
@@ -236,7 +273,7 @@ numbers it prints are not real results.</p>
 <span class="p">}</span>
 </pre></div>
 </div></div>
-<div class="nb-md"><h3>Run on mock data with local Spark</h3>
+<div class="nb-md"><h3 id="sec-run-on-mock-data-with-local-spark">Run on mock data with local Spark</h3>
 <p>This cell starts a local Spark session (using the portable JDK in <code>tools/</code> if <code>JAVA_HOME</code> is
 not set) and registers the mock CSVs from <code>mock_data/</code> as temporary views under the <code>TABLES</code> keys.
 Regenerate the data with <code>python make_mock_data.py</code> (add <code>--with-2025</code> to include 2025 seasons).</p></div>
@@ -287,7 +324,7 @@ Regenerate the data with <code>python make_mock_data.py</code> (add <code>--with
 <span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">spark</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">TABLES</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">{&#x27;field_seasons&#x27;: 18727, &#x27;field_soils&#x27;: 2910, &#x27;season_facts&#x27;: 18727, &#x27;nutrient_mgmt&#x27;: 18727, &#x27;tile_drainage&#x27;: 18727, &#x27;water_source&#x27;: 18727}</pre></div></div>
-<div class="nb-md"><h2>1. Data prep and variable selection</h2>
+<div class="nb-md"><h2 id="sec-1-data-prep-and-variable-selection">1. Data prep and variable selection</h2>
 <p>One row per field per season. The base table already holds monthly weather aggregates; this section adds
 management flags and soils, removes crops too rare to learn, and chooses the variables for the model.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Base table: field-seasons with monthly weather aggregates.</span>
@@ -977,7 +1014,7 @@ management flags and soils, removes crops too rare to learn, and chooses the var
 <span class="nb">print</span><span class="p">(</span><span class="s1">'rows with any NA before imputation:'</span><span class="p">,</span> <span class="n">psf2</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">-</span> <span class="n">psf2</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">impute_num_median_cat_mode: dropped 1 repeated column(s)</pre><pre class="nb-text">rows with any NA before imputation: 3618</pre></div></div>
-<div class="nb-md"><h2>2. Time-series layout: relative lags over several target seasons</h2>
+<div class="nb-md"><h2 id="sec-2-time-series-layout-relative-lags-over-several-target-seaso">2. Time-series layout: relative lags over several target seasons</h2>
 <p>Each row is one field in one <strong>target season</strong> (2021, 2022, 2023 or 2024). It holds the variables known at
 forecast time for that season, the actual planting day as the label, and the field's earlier seasons as
 <strong>relative lags</strong>: <code>planting_day_of_year_lag1</code> is the season before the target, <code>lag2</code> two seasons before, up
@@ -1039,7 +1076,7 @@ to <code>lag6</code>.</p>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'modeled rows (3+ earlier seasons):'</span><span class="p">,</span> <span class="n">psf6</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">target rows with a recorded planting day: 11094</pre><pre class="nb-text">modeled rows (3+ earlier seasons): 9442</pre></div></div>
-<div class="nb-md"><h3>Each field's response to January-March rainfall</h3>
+<div class="nb-md"><h3 id="sec-each-field-s-response-to-january-march-rainfall">Each field's response to January-March rainfall</h3>
 <p>A wet winter delays planting, but not equally everywhere: poorly drained fields stay wet longer, and crops
 differ. For every target season, using <strong>only earlier seasons</strong>, each row gets five features:</p>
 <table>
@@ -1305,7 +1342,7 @@ the data. Planting days come from <code>psf1</code>, before imputation, so media
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>Data size at each step</h3>
+<div class="nb-md"><h3 id="sec-data-size-at-each-step">Data size at each step</h3>
 <p>Rows and fields at each step, then the modeled rows by target season. The last table confirms that every lag
 comes from a season before its target season.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Rows and fields at each step of the prep</span>
@@ -2070,7 +2107,7 @@ comes from a season before its target season.</p></div>
 </table>
 <p>20 rows × 59 columns</p>
 </div></div></div></div>
-<div class="nb-md"><h2>3. Model</h2>
+<div class="nb-md"><h2 id="sec-3-model">3. Model</h2>
 <p>Numeric columns go in as they are; string columns are indexed. <code>field_id</code>, <code>county_fips</code>, <code>target_year</code> and
 <code>seasons_of_history</code> are kept out of the inputs. Missing history values are passed through as NaN
 (<code>handleInvalid='keep'</code>) and XGBoost treats NaN as missing, so a real zero (0 lb N on soybeans) stays a zero.</p>
@@ -2104,7 +2141,7 @@ planting day is noisy and the default settings fit that noise.</p></div>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">[&#x27;co_slope_r&#x27;, &#x27;co_elev_r&#x27;, &#x27;co_ffd_r&#x27;, &#x27;ch_sandtotal_r&#x27;, &#x27;ch_cec7_r&#x27;, &#x27;mon_temp_avg_123&#x27;, &#x27;mon_precip_sum_123&#x27;, &#x27;mon_evotransp_avg_123&#x27;, &#x27;yield_lag1&#x27;, &#x27;avg_precipitation_lag1&#x27;, &#x27;avg_temp_lag1&#x27;, &#x27;n_app_lag1&#x27;, &#x27;planting_day_of_year_lag1&#x27;, &#x27;yield_lag2&#x27;, &#x27;avg_precipitation_lag2&#x27;, &#x27;avg_temp_lag2&#x27;, &#x27;n_app_lag2&#x27;, &#x27;planting_day_of_year_lag2&#x27;, &#x27;yield_lag3&#x27;, &#x27;avg_precipitation_lag3&#x27;, &#x27;avg_temp_lag3&#x27;, &#x27;n_app_lag3&#x27;, &#x27;planting_day_of_year_lag3&#x27;, &#x27;yield_lag4&#x27;, &#x27;avg_precipitation_lag4&#x27;, &#x27;avg_temp_lag4&#x27;, &#x27;n_app_lag4&#x27;, &#x27;planting_day_of_year_lag4&#x27;, &#x27;yield_lag5&#x27;, &#x27;avg_precipitation_lag5&#x27;, &#x27;avg_temp_lag5&#x27;, &#x27;n_app_lag5&#x27;, &#x27;planting_day_of_year_lag5&#x27;, &#x27;yield_lag6&#x27;, &#x27;avg_precipitation_lag6&#x27;, &#x27;avg_temp_lag6&#x27;, &#x27;n_app_lag6&#x27;, &#x27;planting_day_of_year_lag6&#x27;, &#x27;same_crop_doy_avg&#x27;, &#x27;precip_123_anomaly&#x27;, &#x27;precip_slope_class&#x27;, &#x27;precip_slope_field&#x27;, &#x27;precip_shift_days&#x27;]
 [&#x27;state_code&#x27;, &#x27;summer_crop&#x27;, &#x27;winter_crop&#x27;, &#x27;summer_crop_lag1&#x27;, &#x27;summer_crop_lag2&#x27;, &#x27;summer_crop_lag3&#x27;, &#x27;summer_crop_lag4&#x27;, &#x27;summer_crop_lag5&#x27;, &#x27;summer_crop_lag6&#x27;, &#x27;drainage&#x27;]</pre></div></div>
-<div class="nb-md"><h3>Features used, and the history available for the 2024 forecast</h3>
+<div class="nb-md"><h3 id="sec-features-used-and-the-history-available-for-the-2024-forecas">Features used, and the history available for the 2024 forecast</h3>
 <p>Left: every model input, grouped into what is known when the forecast is made, the rainfall-response
 features, and the field's history. Right:
 for the 2024 rows being forecast, the share that has a value in each lag column (<code>lag1</code> = 2023 back to
@@ -2331,7 +2368,7 @@ missing values, not zeros.</p></div>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'test rows scored:'</span><span class="p">,</span> <span class="n">predictions</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">test rows scored: 2640</pre></div></div>
-<div class="nb-md"><h2>4. Evaluation</h2>
+<div class="nb-md"><h2 id="sec-4-evaluation">4. Evaluation</h2>
 <p>Predictions next to actuals by crop, then overall error metrics, then the comparison against simple baselines.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Rounded predictions, error per field (actual - predicted), and mean error by crop.</span>
 <span class="n">predictions2</span> <span class="o">=</span> <span class="n">predictions</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">'field_id'</span><span class="p">,</span> <span class="s1">'state_code'</span><span class="p">,</span> <span class="s1">'summer_crop'</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="s1">'prediction'</span><span class="p">)</span>\
@@ -2837,7 +2874,7 @@ missing values, not zeros.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">regression_evaluator</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">test_data</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="s1">'prediction'</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">RMSE = 10.883</pre><pre class="nb-text">MAE  = 7.834</pre><pre class="nb-text">R2   = 0.858</pre></div></div>
-<div class="nb-md"><h3>Metrics</h3>
+<div class="nb-md"><h3 id="sec-metrics">Metrics</h3>
 <p>The next cell computes MAE, RMSE and the share of fields forecast within 7 days, and stores them in <code>results</code>
 so the baselines and the precipitation-response forecasts below can be compared on the same test rows.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Metrics computed in place and stored for the comparison table</span>
@@ -2889,7 +2926,7 @@ so the baselines and the precipitation-response forecasts below can be compared 
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>Baselines: what a planner could guess without a model</h3>
+<div class="nb-md"><h3 id="sec-baselines-what-a-planner-could-guess-without-a-model">Baselines: what a planner could guess without a model</h3>
 <ul>
 <li><strong>Field's own average:</strong> mean of the field's earlier planting days in seasons with the same crop as the
   target season, or the mean across all crops if the field never grew it.</li>
@@ -2993,7 +3030,7 @@ shift on its own (8.1). The model's RMSE (10.9) is about the same as that formul
 the typical field but don't remove the big misses: replants, wet spots and other one-off events that no
 history or weather feature can see. Test-row counts differ slightly because a baseline can't be computed
 for fields with no record of that crop or no state-and-crop average from the previous season.</p></div>
-<div class="nb-md"><h2>5. Feature importance</h2></div>
+<div class="nb-md"><h2 id="sec-5-feature-importance">5. Feature importance</h2></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Importance by split count ('weight' = number of splits that use each feature).</span>
 <span class="c1"># Booster features are named f0, f1, ... in the order of the full assembler's input columns.</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">Row</span>
@@ -3615,5 +3652,32 @@ their splits reduce error, so rank by gain.</p></div>
       </main>
       <footer class="footer"><ul class="footer-links"><li>&copy; 2026 Joey Budi</li></ul></footer>
     </div>
-  </body>
+  <script class="nb-toc-js">
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-toc a'));
+  var byId = {};
+  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); (byId[id] = byId[id] || []).push(a); });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article-content [id^="sec-"]'));
+  if (!('IntersectionObserver' in window) || !heads.length) return;
+  var current = null;
+  function mark(id) {
+    if (id === current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    (byId[id] || []).forEach(function (a) { a.classList.add('active'); });
+    current = id;
+  }
+  var obs = new IntersectionObserver(function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] });
+  heads.forEach(function (h) { obs.observe(h); });
+  window.addEventListener('scroll', function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { passive: true });
+})();
+</script>
+</body>
 </html>

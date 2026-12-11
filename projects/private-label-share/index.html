@@ -85,7 +85,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .hl .vi { color: #19177C } /* Name.Variable.Instance */
 .hl .vm { color: #19177C } /* Name.Variable.Magic */
 .hl .il { color: #666 } /* Literal.Number.Integer.Long */</style>
-  </head>
+  <link rel="stylesheet" href="../../css/toc.css" media="all">
+</head>
   <body>
     <div class="wrapper">
       <header class="header">
@@ -102,8 +103,36 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       <main class="content content-wide" role="main">
         <article class="article">
           <p class="nb-meta">Python · PySpark · pandas · matplotlib &nbsp;|&nbsp; <a href="private_label_share.ipynb" download>Download the notebook (.ipynb)</a> &nbsp;·&nbsp; <a href="make_mock_data.py" download>make_mock_data.py</a></p>
-          <div class="article-content">
-<div class="nb-md"><h1>Private label vs flagship brand: how much has moved to the retailer's own label?</h1>
+          <nav class="nb-toc" aria-label="On this page"><p class="nb-toc-title">On this page</p><ul>
+<li class="lvl1"><a href="#sec-private-label-vs-flagship-brand-how-much-has-moved-to-the-re">Private label vs flagship brand: how much has moved to the retailer&#x27;s own label?</a></li>
+<li class="lvl3"><a href="#sec-data">Data</a></li>
+<li class="lvl3"><a href="#sec-flow">Flow</a></li>
+<li class="lvl3"><a href="#sec-choices-that-matter">Choices that matter</a></li>
+<li class="lvl3"><a href="#sec-setup-and-data">Setup and data</a></li>
+<li class="lvl3"><a href="#sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</a></li>
+<li class="lvl3"><a href="#sec-2-one-unit-then-totals">2. One unit, then totals</a></li>
+<li class="lvl3"><a href="#sec-3-both-versions-side-by-side">3. Both versions side by side</a></li>
+<li class="lvl3"><a href="#sec-4-each-retailer-s-private-label-share">4. Each retailer&#x27;s private label share</a></li>
+<li class="lvl3"><a href="#sec-5-where-which-products-and-the-trend">5. Where, which products, and the trend</a></li>
+<li class="lvl3"><a href="#sec-reading-it">Reading it</a></li>
+<li class="lvl3"><a href="#sec-what-s-next">What&#x27;s next</a></li>
+</ul></nav>
+<details class="nb-toc-mobile"><summary>Contents</summary><ul>
+<li class="lvl1"><a href="#sec-private-label-vs-flagship-brand-how-much-has-moved-to-the-re">Private label vs flagship brand: how much has moved to the retailer&#x27;s own label?</a></li>
+<li class="lvl3"><a href="#sec-data">Data</a></li>
+<li class="lvl3"><a href="#sec-flow">Flow</a></li>
+<li class="lvl3"><a href="#sec-choices-that-matter">Choices that matter</a></li>
+<li class="lvl3"><a href="#sec-setup-and-data">Setup and data</a></li>
+<li class="lvl3"><a href="#sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</a></li>
+<li class="lvl3"><a href="#sec-2-one-unit-then-totals">2. One unit, then totals</a></li>
+<li class="lvl3"><a href="#sec-3-both-versions-side-by-side">3. Both versions side by side</a></li>
+<li class="lvl3"><a href="#sec-4-each-retailer-s-private-label-share">4. Each retailer&#x27;s private label share</a></li>
+<li class="lvl3"><a href="#sec-5-where-which-products-and-the-trend">5. Where, which products, and the trend</a></li>
+<li class="lvl3"><a href="#sec-reading-it">Reading it</a></li>
+<li class="lvl3"><a href="#sec-what-s-next">What&#x27;s next</a></li>
+</ul></details>
+<div class="article-content">
+<div class="nb-md"><h1 id="sec-private-label-vs-flagship-brand-how-much-has-moved-to-the-re">Private label vs flagship brand: how much has moved to the retailer's own label?</h1>
 <p><strong>The question.</strong> A distributor sells specialty crop inputs (adjuvants, biologicals, micronutrients, plant growth
 regulators, seed treatments) under its <strong>flagship</strong> brand. Many of its retailer customers also sell a <strong>private
 label</strong> version of some of those products under their own name. For the products that exist in both versions:
@@ -112,7 +141,7 @@ growing?</strong> And how large is a retailer's private label business next to t
 <p><strong>Why it matters.</strong> A product with a private label twin is a product the flagship brand can lose without losing
 the customer. Knowing where that is happening, and for which products, points pricing, programs and sales
 conversations at the right retailers.</p>
-<h3>Data</h3>
+<h3 id="sec-data">Data</h3>
 <table>
 <thead>
 <tr>
@@ -141,7 +170,7 @@ conversations at the right retailers.</p>
 </table>
 <p>The data here is <strong>mock</strong> (<code>make_mock_data.py</code>): made-up retailers and products with the same structure as the
 original sales tables, so the numbers show the method, not real results.</p>
-<h3>Flow</h3>
+<h3 id="sec-flow">Flow</h3>
 <table>
 <thead>
 <tr>
@@ -172,7 +201,7 @@ original sales tables, so the numbers show the method, not real results.</p>
 </tr>
 </tbody>
 </table>
-<h3>Choices that matter</h3>
+<h3 id="sec-choices-that-matter">Choices that matter</h3>
 <ul>
 <li><strong>Two rules flag a private label item:</strong> the brand family says so, <em>or</em> the product line code starts with <code>PL</code>.
   Item data is inconsistent, and either rule alone misses items (step 1 shows how many).</li>
@@ -183,7 +212,7 @@ original sales tables, so the numbers show the method, not real results.</p>
   compares the two).</li>
 <li><strong>Returns are netted the same way for quantity and revenue.</strong></li>
 </ul></div>
-<div class="nb-md"><h3>Setup and data</h3></div>
+<div class="nb-md"><h3 id="sec-setup-and-data">Setup and data</h3></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Local Spark session and the mock source tables</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -225,7 +254,7 @@ original sales tables, so the numbers show the method, not real results.</p>
       <span class="sa">f</span><span class="s2">"crop years: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">CROP_YEAR</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">shipments</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">'CROP_YEAR'</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">shipment lines: 40,659, items: 91, retailers: 140, crop years: [2021, 2022, 2023, 2024, 2025]</pre></div></div>
-<div class="nb-md"><h3>1. Label each item, and give both versions one product name</h3>
+<div class="nb-md"><h3 id="sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</h3>
 <p>An item is <strong>private label</strong> (<code>PL</code>) if its brand family is <code>PRIVATE LABEL</code> <strong>or</strong> its product line code starts with
 <code>PL</code>; otherwise it's <strong>flagship</strong> (<code>FS</code>). The common product name is the product line with the <code>FS</code> / <code>PL</code> prefix
 removed, so <code>FS SURFACT 90</code> and <code>PL SURFACT 90</code> both become <code>SURFACT 90</code>.</p>
@@ -294,7 +323,7 @@ brand family, and only their product line code gives them away.</p></div>
   </tbody>
 </table>
 </div></div><pre class="nb-text">products with a private label version: 15 of 34</pre></div></div>
-<div class="nb-md"><h3>2. One unit, then totals</h3>
+<div class="nb-md"><h3 id="sec-2-one-unit-then-totals">2. One unit, then totals</h3>
 <p>Quarts are converted to gallons on every line (<code>QTY_GA</code>), before anything is summed. Items sold by the each (<code>EA</code>,
 seed treatment boxes) keep their own unit, so quantities are only compared within a unit. Returns stay in as
 negative quantity <strong>and</strong> negative revenue, so both measures net them the same way.</p></div>
@@ -643,7 +672,7 @@ negative quantity <strong>and</strong> negative revenue, so both measures net th
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>3. Both versions side by side</h3>
+<div class="nb-md"><h3 id="sec-3-both-versions-side-by-side">3. Both versions side by side</h3>
 <p>Pivot the side wide: one row per retailer and product (all crop years together), with flagship and private label
 revenue and quantity next to each other. <code>PAIRED</code> marks the products that have a private label version in the
 catalogue; the rest are flagship-only, so a retailer can't move them to its own label.</p></div>
@@ -1018,7 +1047,7 @@ catalogue; the rest are flagship-only, so a retailer can't move them to its own 
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>4. Each retailer's private label share</h3>
+<div class="nb-md"><h3 id="sec-4-each-retailer-s-private-label-share">4. Each retailer's private label share</h3>
 <p>On the paired products, a retailer's <strong>private label share</strong> is its private label revenue over its total revenue on
 those products. Next to it: the <strong>unweighted</strong> average of its per-product shares, and how big its private label
 business is relative to the <strong>flagship-only</strong> products it buys (those can't be substituted, so the ratio says how
@@ -1282,7 +1311,7 @@ weighted vs unweighted share differ by more than 5 points for 18 of 86 retailers
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>5. Where, which products, and the trend</h3>
+<div class="nb-md"><h3 id="sec-5-where-which-products-and-the-trend">5. Where, which products, and the trend</h3>
 <p>The map places each retailer at its location, sized by its revenue on the paired products and coloured by its
 private label share (retailers with no private label are the small gray dots). Then the share by product across
 all retailers, and the share by crop year.</p></div>
@@ -1412,7 +1441,7 @@ all retailers, and the share by crop year.</p></div>
   </tbody>
 </table>
 </div></div></div></div>
-<div class="nb-md"><h3>Reading it</h3>
+<div class="nb-md"><h3 id="sec-reading-it">Reading it</h3>
 <p>On the mock data (the patterns were built into it, so this checks the method, not the market):</p>
 <ul>
 <li>About a third of retailers carry no private label at all; among the ones that do, the share spreads widely,
@@ -1425,7 +1454,7 @@ all retailers, and the share by crop year.</p></div>
 <li>Among retailers that carry private label, the share climbs from about 21% in 2021 to 35–39% from 2023 on, then
   levels off: the shift happened over two seasons rather than creeping every year.</li>
 </ul>
-<h3>What's next</h3>
+<h3 id="sec-what-s-next">What's next</h3>
 <ol>
 <li><strong>Clean the flag at the source:</strong> items filed under the flagship brand family but coded <code>PL</code> should be fixed in
    the item data, so the two-rule workaround isn't needed.</li>
@@ -1439,5 +1468,32 @@ all retailers, and the share by crop year.</p></div>
       </main>
       <footer class="footer"><ul class="footer-links"><li>&copy; 2026 Joey Budi</li></ul></footer>
     </div>
-  </body>
+  <script class="nb-toc-js">
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-toc a'));
+  var byId = {};
+  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); (byId[id] = byId[id] || []).push(a); });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article-content [id^="sec-"]'));
+  if (!('IntersectionObserver' in window) || !heads.length) return;
+  var current = null;
+  function mark(id) {
+    if (id === current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    (byId[id] || []).forEach(function (a) { a.classList.add('active'); });
+    current = id;
+  }
+  var obs = new IntersectionObserver(function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] });
+  heads.forEach(function (h) { obs.observe(h); });
+  window.addEventListener('scroll', function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { passive: true });
+})();
+</script>
+</body>
 </html>

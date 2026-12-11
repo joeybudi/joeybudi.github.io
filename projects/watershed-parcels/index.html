@@ -85,7 +85,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .hl .vi { color: #19177C } /* Name.Variable.Instance */
 .hl .vm { color: #19177C } /* Name.Variable.Magic */
 .hl .il { color: #666 } /* Literal.Number.Integer.Long */</style>
-  </head>
+  <link rel="stylesheet" href="../../css/toc.css" media="all">
+</head>
   <body>
     <div class="wrapper">
       <header class="header">
@@ -106,7 +107,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <article class="article">
     <h1 class="article-title">Field data by watershed with Spark, Sedona and R</h1>
     <p class="nb-meta">PySpark · Spark SQL · Apache Sedona · R (sf, ggplot2, SparkR) · GeoPandas &nbsp;|&nbsp; <a href="watershed_summit_demo.ipynb" download>Download the notebook (.ipynb)</a></p>
-    <div class="article-content">
+    <nav class="nb-toc" aria-label="On this page"><p class="nb-toc-title">On this page</p><ul>
+<li class="lvl2"><a href="#sec-0-cluster-init-scripts">0. Cluster init scripts</a></li>
+<li class="lvl2"><a href="#sec-1-usgs-watershed-boundary-dataset">1. USGS Watershed Boundary Dataset</a></li>
+<li class="lvl2"><a href="#sec-2-store-the-watershed-tables">2. Store the watershed tables</a></li>
+<li class="lvl2"><a href="#sec-3-generate-sample-fields">3. Generate sample fields</a></li>
+<li class="lvl2"><a href="#sec-4-dynamic-spatial-analysis">4. Dynamic spatial analysis</a></li>
+<li class="lvl2"><a href="#sec-5-spatial-join-duplicate-and-overlapping-fields">5. Spatial join: duplicate and overlapping fields</a></li>
+</ul></nav>
+<details class="nb-toc-mobile"><summary>Contents</summary><ul>
+<li class="lvl2"><a href="#sec-0-cluster-init-scripts">0. Cluster init scripts</a></li>
+<li class="lvl2"><a href="#sec-1-usgs-watershed-boundary-dataset">1. USGS Watershed Boundary Dataset</a></li>
+<li class="lvl2"><a href="#sec-2-store-the-watershed-tables">2. Store the watershed tables</a></li>
+<li class="lvl2"><a href="#sec-3-generate-sample-fields">3. Generate sample fields</a></li>
+<li class="lvl2"><a href="#sec-4-dynamic-spatial-analysis">4. Dynamic spatial analysis</a></li>
+<li class="lvl2"><a href="#sec-5-spatial-join-duplicate-and-overlapping-fields">5. Spatial join: duplicate and overlapping fields</a></li>
+</ul></details>
+<div class="article-content">
 <div class="nb-md"><p>How do field-level records roll up to watersheds, and how do you catch the same land mapped twice? This is the
 demo my colleagues and I <strong>presented at the Databricks Data + AI Summit 2023</strong>: public USGS watershed
 boundaries loaded into Spark with Apache Sedona, synthetic farm fields placed inside them, R maps of yield,
@@ -119,7 +136,7 @@ The demo focuses on the Mississippi headwaters basin (HUC 07010101) in Minnesota
 or <code>%sh</code> are R, SQL and shell cells in the Databricks notebook.</p>
 </blockquote>
 </div>
-<div class="nb-md"><h2>0. Cluster init scripts</h2>
+<div class="nb-md"><h2 id="sec-0-cluster-init-scripts">0. Cluster init scripts</h2>
 <p>Install the Apache Sedona jars and the GDAL/GEOS/PROJ system libraries R's <code>sf</code> needs, as cluster init scripts.</p>
 </div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span>%sh<span class="w"> </span>
@@ -144,7 +161,7 @@ Out[2]: True</pre></div></div>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">Wrote 164 bytes.
 Out[3]: True</pre></div></div>
-<div class="nb-md"><h2>1. USGS Watershed Boundary Dataset</h2>
+<div class="nb-md"><h2 id="sec-1-usgs-watershed-boundary-dataset">1. USGS Watershed Boundary Dataset</h2>
 <p>Download the national Watershed Boundary Dataset (a file geodatabase), then use R's <code>sf</code> to write each hydrologic-unit level (HUC 2 to 12) out as a shapefile for interoperability.</p>
 </div>
 <div class="nb-md"><p><strong>Download WBD</strong></p>
@@ -232,7 +249,7 @@ Warning in CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),
     <span class="n">dbutils</span><span class="o">.</span><span class="n">fs</span><span class="o">.</span><span class="n">cp</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file:/tmp/wbdhu</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"dbfs:/mnt/data/public-datasets/usgs/watershed-boundaries/shapefiles/wbdhu</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div></div>
-<div class="nb-md"><h2>2. Store the watershed tables</h2>
+<div class="nb-md"><h2 id="sec-2-store-the-watershed-tables">2. Store the watershed tables</h2>
 <p>Read each level with GeoPandas, convert to Spark DataFrames with a Sedona geometry column, save as Delta tables, and enrich HUC 8 and HUC 10 with bounding boxes and centroids.</p>
 </div>
 <div class="nb-md"><p><strong>Register Sedona UDFs</strong></p>
@@ -512,7 +529,7 @@ Warning in CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),
     </tr>
   </tbody>
 </table></div></div></div>
-<div class="nb-md"><h2>3. Generate sample fields</h2>
+<div class="nb-md"><h2 id="sec-3-generate-sample-fields">3. Generate sample fields</h2>
 <p>A small, dependency-aware synthetic data generator (Faker + toposort) creates farmers, fields, nitrogen and yield. Each field then gets a random polygon inside its HUC 10 watershed (a Spark UDF called from Sedona SQL) and acres computed in an equal-area projection.</p>
 </div>
 <div class="nb-md"><p><strong>Notebook-scoped libraries</strong></p>
@@ -823,7 +840,7 @@ Warning in CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),
     </tr>
   </tbody>
 </table></div></div></div>
-<div class="nb-md"><h2>4. Dynamic spatial analysis</h2>
+<div class="nb-md"><h2 id="sec-4-dynamic-spatial-analysis">4. Dynamic spatial analysis</h2>
 <p>Widgets walk the watershed hierarchy (region, subregion, basin). R pulls the field rollup by HUC 10 through SparkR and maps yield, nitrogen and acres with ggplot2, sf and ggspatial.</p>
 </div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span>%<span class="n">r</span>
@@ -1057,7 +1074,7 @@ Warning in CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),
 <span class="n">HTML</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;a href="https://&lt;workspace-url&gt;/files/summit_artifacts/demo-artifacts.zip" download=demo-artifacts.zip"&gt;demo-artifacts.zip&lt;/a&gt;'</span><span class="p">)</span>
 </pre></div>
 </div></div>
-<div class="nb-md"><h2>5. Spatial join: duplicate and overlapping fields</h2>
+<div class="nb-md"><h2 id="sec-5-spatial-join-duplicate-and-overlapping-fields">5. Spatial join: duplicate and overlapping fields</h2>
 <p>A spatial self-join finds fields from different farmers that overlap, and how much of each field the overlap covers.</p>
 </div>
 <div class="nb-md"><p><strong>Check for duplicate or overlapping fields with spatial join</strong></p>
@@ -1203,5 +1220,32 @@ Warning in CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),
         </ul>
       </footer>
     </div>
-  </body>
+  <script class="nb-toc-js">
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-toc a'));
+  var byId = {};
+  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); (byId[id] = byId[id] || []).push(a); });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.article-content [id^="sec-"]'));
+  if (!('IntersectionObserver' in window) || !heads.length) return;
+  var current = null;
+  function mark(id) {
+    if (id === current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    (byId[id] || []).forEach(function (a) { a.classList.add('active'); });
+    current = id;
+  }
+  var obs = new IntersectionObserver(function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] });
+  heads.forEach(function (h) { obs.observe(h); });
+  window.addEventListener('scroll', function () {
+    var top = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) top = h; });
+    mark((top || heads[0]).id);
+  }, { passive: true });
+})();
+</script>
+</body>
 </html>
