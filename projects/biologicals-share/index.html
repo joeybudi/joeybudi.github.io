@@ -109,7 +109,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li class="lvl3"><a href="#sec-flow">Flow</a></li>
 <li class="lvl3"><a href="#sec-choices-that-matter">Choices that matter</a></li>
 <li class="lvl3"><a href="#sec-setup-and-data">Setup and data</a></li>
-<li class="lvl3"><a href="#sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</a></li>
+<li class="lvl3"><a href="#sec-1-prep-label-each-item-and-give-both-versions-one-product-na">1. Prep: label each item, and give both versions one product name</a></li>
 <li class="lvl3"><a href="#sec-2-one-unit-then-totals">2. One unit, then totals</a></li>
 <li class="lvl3"><a href="#sec-3-both-versions-side-by-side">3. Both versions side by side</a></li>
 <li class="lvl3"><a href="#sec-4-each-retailer-s-biological-share">4. Each retailer&#x27;s biological share</a></li>
@@ -122,7 +122,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li class="lvl3"><a href="#sec-flow">Flow</a></li>
 <li class="lvl3"><a href="#sec-choices-that-matter">Choices that matter</a></li>
 <li class="lvl3"><a href="#sec-setup-and-data">Setup and data</a></li>
-<li class="lvl3"><a href="#sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</a></li>
+<li class="lvl3"><a href="#sec-1-prep-label-each-item-and-give-both-versions-one-product-na">1. Prep: label each item, and give both versions one product name</a></li>
 <li class="lvl3"><a href="#sec-2-one-unit-then-totals">2. One unit, then totals</a></li>
 <li class="lvl3"><a href="#sec-3-both-versions-side-by-side">3. Both versions side by side</a></li>
 <li class="lvl3"><a href="#sec-4-each-retailer-s-biological-share">4. Each retailer&#x27;s biological share</a></li>
@@ -131,17 +131,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </ul></details>
 <div class="article-content">
 <div class="nb-md"><h1 id="sec-biologicals-vs-crop-protection-what-share-of-each-retailer-s">Biologicals vs crop protection: what share of each retailer's spend goes to biologicals?</h1>
-<p><strong>The question.</strong> A distributor sells conventional <strong>crop protection</strong> products for each use (seed treatment,
-nematode control, disease control, insect control, plant health), and for many of those uses a <strong>biological</strong>
-alternative. For the uses where both exist: <strong>what share of each retailer's spend goes to the biological, which
-products lead, and is it growing?</strong> And how large is a retailer's biologicals business next to the crop protection
-products that have no biological alternative yet?</p>
-<p><strong>Why it matters.</strong> Biologicals are the growth category, but adoption is uneven. Knowing which retailers have moved,
-for which uses, and how fast, points product development, sales programs and agronomy support at the right places.</p>
+<p><strong>Question:</strong> what share of each retailer's sales goes to the biological, which is an emerging product, in comparison to conventional <strong>crop protection</strong> products?</p>
+<p><strong>Why it matters.</strong> Biologicals are the growth category, but adoption is uneven. Knowing which retailers have moved, for which uses, and how fast, points product development, sales programs and agronomy support at the right places.</p>
 <blockquote>
 <p><strong>About this project.</strong> The original project analyzed retailers' sales of <strong>white-label (private label) vs
 branded</strong> products: for products sold in both versions, how much of each retailer's spend had moved to its own label.
-This showcase applies the same method, pairing the two versions of a product, revenue-weighted shares per retailer,
+This showcase applies the same method, using geospatial analysis, pairing the two versions of a product, revenue-weighted shares per retailer,
 and the trend and map, to a different question on mock data: <strong>biologicals vs crop protection</strong>.</p>
 </blockquote>
 <h3 id="sec-data">Data</h3>
@@ -266,12 +261,10 @@ original sales tables, so the numbers show the method, not real results.</p>
       <span class="sa">f</span><span class="s2">"crop years: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">CROP_YEAR</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">shipments</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">'CROP_YEAR'</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span><span class="o">.</span><span class="n">collect</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">shipment lines: 28,484, items: 65, retailers: 140, crop years: [2021, 2022, 2023, 2024, 2025]</pre></div></div>
-<div class="nb-md"><h3 id="sec-1-label-each-item-and-give-both-versions-one-product-name">1. Label each item, and give both versions one product name</h3>
+<div class="nb-md"><h3 id="sec-1-prep-label-each-item-and-give-both-versions-one-product-na">1. Prep: label each item, and give both versions one product name</h3>
 <p>An item is <strong>biological</strong> (<code>BIO</code>) if its brand family is <code>BIOLOGICAL</code> <strong>or</strong> its product line code starts with
 <code>BIO</code>; otherwise it's <strong>crop protection</strong> (<code>CP</code>). The common product name is the product line with the <code>CP</code> / <code>BIO</code>
-prefix removed, so <code>CP NEMA STOP</code> and <code>BIO NEMA STOP</code> both become <code>NEMA STOP</code>: the same use, two ways to meet it.</p>
-<p>The cross-tab shows why both rules are needed: a share of biological items are still filed under the crop protection
-brand family, and only their product line code gives them away.</p></div>
+prefix removed, so <code>CP NEMA STOP</code> and <code>BIO NEMA STOP</code> both become <code>NEMA STOP</code>: the same use, two ways to meet it.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">items_lab</span> <span class="o">=</span> <span class="p">(</span><span class="n">items</span>
     <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s1">'SIDE'</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">when</span><span class="p">((</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s1">'BRAND_FAMILY'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'BIOLOGICAL'</span><span class="p">)</span> <span class="o">|</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s1">'PRODUCT_LINE'</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'BIO '</span><span class="p">),</span> <span class="s1">'BIO'</span><span class="p">)</span>
                          <span class="o">.</span><span class="n">otherwise</span><span class="p">(</span><span class="s1">'CP'</span><span class="p">))</span>
@@ -353,149 +346,148 @@ negative quantity <strong>and</strong> negative revenue, so both measures net th
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">lines that were returns: 590</pre><div class="nb-table"><style type="text/css">
 </style>
-<table id="T_2553d">
+<table id="T_6e5d8">
   <thead>
     <tr>
       <th class="blank level0" >&nbsp;</th>
-      <th id="T_2553d_level0_col0" class="col_heading level0 col0" >RETAILER_ID</th>
-      <th id="T_2553d_level0_col1" class="col_heading level0 col1" >CATEGORY</th>
-      <th id="T_2553d_level0_col2" class="col_heading level0 col2" >PRODUCT</th>
-      <th id="T_2553d_level0_col3" class="col_heading level0 col3" >SIDE</th>
-      <th id="T_2553d_level0_col4" class="col_heading level0 col4" >UOM_STD</th>
-      <th id="T_2553d_level0_col5" class="col_heading level0 col5" >CROP_YEAR</th>
-      <th id="T_2553d_level0_col6" class="col_heading level0 col6" >REVENUE</th>
-      <th id="T_2553d_level0_col7" class="col_heading level0 col7" >QTY</th>
-      <th id="T_2553d_level0_col8" class="col_heading level0 col8" >order_lines</th>
+      <th id="T_6e5d8_level0_col0" class="col_heading level0 col0" >RETAILER_ID</th>
+      <th id="T_6e5d8_level0_col1" class="col_heading level0 col1" >CATEGORY</th>
+      <th id="T_6e5d8_level0_col2" class="col_heading level0 col2" >PRODUCT</th>
+      <th id="T_6e5d8_level0_col3" class="col_heading level0 col3" >SIDE</th>
+      <th id="T_6e5d8_level0_col4" class="col_heading level0 col4" >UOM_STD</th>
+      <th id="T_6e5d8_level0_col5" class="col_heading level0 col5" >CROP_YEAR</th>
+      <th id="T_6e5d8_level0_col6" class="col_heading level0 col6" >REVENUE</th>
+      <th id="T_6e5d8_level0_col7" class="col_heading level0 col7" >QTY</th>
+      <th id="T_6e5d8_level0_col8" class="col_heading level0 col8" >order_lines</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th id="T_2553d_level0_row0" class="row_heading level0 row0" >0</th>
-      <td id="T_2553d_row0_col0" class="data row0 col0" >9000</td>
-      <td id="T_2553d_row0_col1" class="data row0 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row0_col2" class="data row0 col2" >BEETLE BAN</td>
-      <td id="T_2553d_row0_col3" class="data row0 col3" >CP</td>
-      <td id="T_2553d_row0_col4" class="data row0 col4" >GA</td>
-      <td id="T_2553d_row0_col5" class="data row0 col5" >2022</td>
-      <td id="T_2553d_row0_col6" class="data row0 col6" >2,283</td>
-      <td id="T_2553d_row0_col7" class="data row0 col7" >31.300000</td>
-      <td id="T_2553d_row0_col8" class="data row0 col8" >2</td>
+      <th id="T_6e5d8_level0_row0" class="row_heading level0 row0" >0</th>
+      <td id="T_6e5d8_row0_col0" class="data row0 col0" >9000</td>
+      <td id="T_6e5d8_row0_col1" class="data row0 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row0_col2" class="data row0 col2" >BEETLE BAN</td>
+      <td id="T_6e5d8_row0_col3" class="data row0 col3" >CP</td>
+      <td id="T_6e5d8_row0_col4" class="data row0 col4" >GA</td>
+      <td id="T_6e5d8_row0_col5" class="data row0 col5" >2022</td>
+      <td id="T_6e5d8_row0_col6" class="data row0 col6" >2,283</td>
+      <td id="T_6e5d8_row0_col7" class="data row0 col7" >31.300000</td>
+      <td id="T_6e5d8_row0_col8" class="data row0 col8" >2</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row1" class="row_heading level0 row1" >1</th>
-      <td id="T_2553d_row1_col0" class="data row1 col0" >9000</td>
-      <td id="T_2553d_row1_col1" class="data row1 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row1_col2" class="data row1 col2" >BEETLE BAN</td>
-      <td id="T_2553d_row1_col3" class="data row1 col3" >CP</td>
-      <td id="T_2553d_row1_col4" class="data row1 col4" >GA</td>
-      <td id="T_2553d_row1_col5" class="data row1 col5" >2025</td>
-      <td id="T_2553d_row1_col6" class="data row1 col6" >4,012</td>
-      <td id="T_2553d_row1_col7" class="data row1 col7" >61.500000</td>
-      <td id="T_2553d_row1_col8" class="data row1 col8" >3</td>
+      <th id="T_6e5d8_level0_row1" class="row_heading level0 row1" >1</th>
+      <td id="T_6e5d8_row1_col0" class="data row1 col0" >9000</td>
+      <td id="T_6e5d8_row1_col1" class="data row1 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row1_col2" class="data row1 col2" >BEETLE BAN</td>
+      <td id="T_6e5d8_row1_col3" class="data row1 col3" >CP</td>
+      <td id="T_6e5d8_row1_col4" class="data row1 col4" >GA</td>
+      <td id="T_6e5d8_row1_col5" class="data row1 col5" >2025</td>
+      <td id="T_6e5d8_row1_col6" class="data row1 col6" >4,012</td>
+      <td id="T_6e5d8_row1_col7" class="data row1 col7" >61.500000</td>
+      <td id="T_6e5d8_row1_col8" class="data row1 col8" >3</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row2" class="row_heading level0 row2" >2</th>
-      <td id="T_2553d_row2_col0" class="data row2 col0" >9000</td>
-      <td id="T_2553d_row2_col1" class="data row2 col1" >DISEASE CONTROL</td>
-      <td id="T_2553d_row2_col2" class="data row2 col2" >BLIGHT BLOCK</td>
-      <td id="T_2553d_row2_col3" class="data row2 col3" >CP</td>
-      <td id="T_2553d_row2_col4" class="data row2 col4" >GA</td>
-      <td id="T_2553d_row2_col5" class="data row2 col5" >2022</td>
-      <td id="T_2553d_row2_col6" class="data row2 col6" >10,971</td>
-      <td id="T_2553d_row2_col7" class="data row2 col7" >123.000000</td>
-      <td id="T_2553d_row2_col8" class="data row2 col8" >3</td>
+      <th id="T_6e5d8_level0_row2" class="row_heading level0 row2" >2</th>
+      <td id="T_6e5d8_row2_col0" class="data row2 col0" >9000</td>
+      <td id="T_6e5d8_row2_col1" class="data row2 col1" >DISEASE CONTROL</td>
+      <td id="T_6e5d8_row2_col2" class="data row2 col2" >BLIGHT BLOCK</td>
+      <td id="T_6e5d8_row2_col3" class="data row2 col3" >CP</td>
+      <td id="T_6e5d8_row2_col4" class="data row2 col4" >GA</td>
+      <td id="T_6e5d8_row2_col5" class="data row2 col5" >2022</td>
+      <td id="T_6e5d8_row2_col6" class="data row2 col6" >10,971</td>
+      <td id="T_6e5d8_row2_col7" class="data row2 col7" >123.000000</td>
+      <td id="T_6e5d8_row2_col8" class="data row2 col8" >3</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row3" class="row_heading level0 row3" >3</th>
-      <td id="T_2553d_row3_col0" class="data row3 col0" >9000</td>
-      <td id="T_2553d_row3_col1" class="data row3 col1" >DISEASE CONTROL</td>
-      <td id="T_2553d_row3_col2" class="data row3 col2" >BLIGHT BLOCK</td>
-      <td id="T_2553d_row3_col3" class="data row3 col3" >CP</td>
-      <td id="T_2553d_row3_col4" class="data row3 col4" >GA</td>
-      <td id="T_2553d_row3_col5" class="data row3 col5" >2024</td>
-      <td id="T_2553d_row3_col6" class="data row3 col6" >4,006</td>
-      <td id="T_2553d_row3_col7" class="data row3 col7" >48.000000</td>
-      <td id="T_2553d_row3_col8" class="data row3 col8" >2</td>
+      <th id="T_6e5d8_level0_row3" class="row_heading level0 row3" >3</th>
+      <td id="T_6e5d8_row3_col0" class="data row3 col0" >9000</td>
+      <td id="T_6e5d8_row3_col1" class="data row3 col1" >DISEASE CONTROL</td>
+      <td id="T_6e5d8_row3_col2" class="data row3 col2" >BLIGHT BLOCK</td>
+      <td id="T_6e5d8_row3_col3" class="data row3 col3" >CP</td>
+      <td id="T_6e5d8_row3_col4" class="data row3 col4" >GA</td>
+      <td id="T_6e5d8_row3_col5" class="data row3 col5" >2024</td>
+      <td id="T_6e5d8_row3_col6" class="data row3 col6" >4,006</td>
+      <td id="T_6e5d8_row3_col7" class="data row3 col7" >48.000000</td>
+      <td id="T_6e5d8_row3_col8" class="data row3 col8" >2</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row4" class="row_heading level0 row4" >4</th>
-      <td id="T_2553d_row4_col0" class="data row4 col0" >9000</td>
-      <td id="T_2553d_row4_col1" class="data row4 col1" >DISEASE CONTROL</td>
-      <td id="T_2553d_row4_col2" class="data row4 col2" >BLIGHT BLOCK</td>
-      <td id="T_2553d_row4_col3" class="data row4 col3" >CP</td>
-      <td id="T_2553d_row4_col4" class="data row4 col4" >GA</td>
-      <td id="T_2553d_row4_col5" class="data row4 col5" >2025</td>
-      <td id="T_2553d_row4_col6" class="data row4 col6" >3,699</td>
-      <td id="T_2553d_row4_col7" class="data row4 col7" >43.000000</td>
-      <td id="T_2553d_row4_col8" class="data row4 col8" >3</td>
+      <th id="T_6e5d8_level0_row4" class="row_heading level0 row4" >4</th>
+      <td id="T_6e5d8_row4_col0" class="data row4 col0" >9000</td>
+      <td id="T_6e5d8_row4_col1" class="data row4 col1" >DISEASE CONTROL</td>
+      <td id="T_6e5d8_row4_col2" class="data row4 col2" >BLIGHT BLOCK</td>
+      <td id="T_6e5d8_row4_col3" class="data row4 col3" >CP</td>
+      <td id="T_6e5d8_row4_col4" class="data row4 col4" >GA</td>
+      <td id="T_6e5d8_row4_col5" class="data row4 col5" >2025</td>
+      <td id="T_6e5d8_row4_col6" class="data row4 col6" >3,699</td>
+      <td id="T_6e5d8_row4_col7" class="data row4 col7" >43.000000</td>
+      <td id="T_6e5d8_row4_col8" class="data row4 col8" >3</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row5" class="row_heading level0 row5" >5</th>
-      <td id="T_2553d_row5_col0" class="data row5 col0" >9000</td>
-      <td id="T_2553d_row5_col1" class="data row5 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row5_col2" class="data row5 col2" >BORER BLOCK</td>
-      <td id="T_2553d_row5_col3" class="data row5 col3" >CP</td>
-      <td id="T_2553d_row5_col4" class="data row5 col4" >GA</td>
-      <td id="T_2553d_row5_col5" class="data row5 col5" >2021</td>
-      <td id="T_2553d_row5_col6" class="data row5 col6" >330</td>
-      <td id="T_2553d_row5_col7" class="data row5 col7" >5.300000</td>
-      <td id="T_2553d_row5_col8" class="data row5 col8" >1</td>
+      <th id="T_6e5d8_level0_row5" class="row_heading level0 row5" >5</th>
+      <td id="T_6e5d8_row5_col0" class="data row5 col0" >9000</td>
+      <td id="T_6e5d8_row5_col1" class="data row5 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row5_col2" class="data row5 col2" >BORER BLOCK</td>
+      <td id="T_6e5d8_row5_col3" class="data row5 col3" >CP</td>
+      <td id="T_6e5d8_row5_col4" class="data row5 col4" >GA</td>
+      <td id="T_6e5d8_row5_col5" class="data row5 col5" >2021</td>
+      <td id="T_6e5d8_row5_col6" class="data row5 col6" >330</td>
+      <td id="T_6e5d8_row5_col7" class="data row5 col7" >5.300000</td>
+      <td id="T_6e5d8_row5_col8" class="data row5 col8" >1</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row6" class="row_heading level0 row6" >6</th>
-      <td id="T_2553d_row6_col0" class="data row6 col0" >9000</td>
-      <td id="T_2553d_row6_col1" class="data row6 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row6_col2" class="data row6 col2" >BORER BLOCK</td>
-      <td id="T_2553d_row6_col3" class="data row6 col3" >CP</td>
-      <td id="T_2553d_row6_col4" class="data row6 col4" >GA</td>
-      <td id="T_2553d_row6_col5" class="data row6 col5" >2022</td>
-      <td id="T_2553d_row6_col6" class="data row6 col6" >2,779</td>
-      <td id="T_2553d_row6_col7" class="data row6 col7" >42.000000</td>
-      <td id="T_2553d_row6_col8" class="data row6 col8" >1</td>
+      <th id="T_6e5d8_level0_row6" class="row_heading level0 row6" >6</th>
+      <td id="T_6e5d8_row6_col0" class="data row6 col0" >9000</td>
+      <td id="T_6e5d8_row6_col1" class="data row6 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row6_col2" class="data row6 col2" >BORER BLOCK</td>
+      <td id="T_6e5d8_row6_col3" class="data row6 col3" >CP</td>
+      <td id="T_6e5d8_row6_col4" class="data row6 col4" >GA</td>
+      <td id="T_6e5d8_row6_col5" class="data row6 col5" >2022</td>
+      <td id="T_6e5d8_row6_col6" class="data row6 col6" >2,779</td>
+      <td id="T_6e5d8_row6_col7" class="data row6 col7" >42.000000</td>
+      <td id="T_6e5d8_row6_col8" class="data row6 col8" >1</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row7" class="row_heading level0 row7" >7</th>
-      <td id="T_2553d_row7_col0" class="data row7 col0" >9000</td>
-      <td id="T_2553d_row7_col1" class="data row7 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row7_col2" class="data row7 col2" >BORER BLOCK</td>
-      <td id="T_2553d_row7_col3" class="data row7 col3" >CP</td>
-      <td id="T_2553d_row7_col4" class="data row7 col4" >GA</td>
-      <td id="T_2553d_row7_col5" class="data row7 col5" >2024</td>
-      <td id="T_2553d_row7_col6" class="data row7 col6" >1,519</td>
-      <td id="T_2553d_row7_col7" class="data row7 col7" >22.000000</td>
-      <td id="T_2553d_row7_col8" class="data row7 col8" >3</td>
+      <th id="T_6e5d8_level0_row7" class="row_heading level0 row7" >7</th>
+      <td id="T_6e5d8_row7_col0" class="data row7 col0" >9000</td>
+      <td id="T_6e5d8_row7_col1" class="data row7 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row7_col2" class="data row7 col2" >BORER BLOCK</td>
+      <td id="T_6e5d8_row7_col3" class="data row7 col3" >CP</td>
+      <td id="T_6e5d8_row7_col4" class="data row7 col4" >GA</td>
+      <td id="T_6e5d8_row7_col5" class="data row7 col5" >2024</td>
+      <td id="T_6e5d8_row7_col6" class="data row7 col6" >1,519</td>
+      <td id="T_6e5d8_row7_col7" class="data row7 col7" >22.000000</td>
+      <td id="T_6e5d8_row7_col8" class="data row7 col8" >3</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row8" class="row_heading level0 row8" >8</th>
-      <td id="T_2553d_row8_col0" class="data row8 col0" >9000</td>
-      <td id="T_2553d_row8_col1" class="data row8 col1" >INSECT CONTROL</td>
-      <td id="T_2553d_row8_col2" class="data row8 col2" >BORER BLOCK</td>
-      <td id="T_2553d_row8_col3" class="data row8 col3" >CP</td>
-      <td id="T_2553d_row8_col4" class="data row8 col4" >GA</td>
-      <td id="T_2553d_row8_col5" class="data row8 col5" >2025</td>
-      <td id="T_2553d_row8_col6" class="data row8 col6" >2,045</td>
-      <td id="T_2553d_row8_col7" class="data row8 col7" >29.800000</td>
-      <td id="T_2553d_row8_col8" class="data row8 col8" >1</td>
+      <th id="T_6e5d8_level0_row8" class="row_heading level0 row8" >8</th>
+      <td id="T_6e5d8_row8_col0" class="data row8 col0" >9000</td>
+      <td id="T_6e5d8_row8_col1" class="data row8 col1" >INSECT CONTROL</td>
+      <td id="T_6e5d8_row8_col2" class="data row8 col2" >BORER BLOCK</td>
+      <td id="T_6e5d8_row8_col3" class="data row8 col3" >CP</td>
+      <td id="T_6e5d8_row8_col4" class="data row8 col4" >GA</td>
+      <td id="T_6e5d8_row8_col5" class="data row8 col5" >2025</td>
+      <td id="T_6e5d8_row8_col6" class="data row8 col6" >2,045</td>
+      <td id="T_6e5d8_row8_col7" class="data row8 col7" >29.800000</td>
+      <td id="T_6e5d8_row8_col8" class="data row8 col8" >1</td>
     </tr>
     <tr>
-      <th id="T_2553d_level0_row9" class="row_heading level0 row9" >9</th>
-      <td id="T_2553d_row9_col0" class="data row9 col0" >9000</td>
-      <td id="T_2553d_row9_col1" class="data row9 col1" >DISEASE CONTROL</td>
-      <td id="T_2553d_row9_col2" class="data row9 col2" >CANKER CLEAR</td>
-      <td id="T_2553d_row9_col3" class="data row9 col3" >CP</td>
-      <td id="T_2553d_row9_col4" class="data row9 col4" >GA</td>
-      <td id="T_2553d_row9_col5" class="data row9 col5" >2021</td>
-      <td id="T_2553d_row9_col6" class="data row9 col6" >2,058</td>
-      <td id="T_2553d_row9_col7" class="data row9 col7" >24.000000</td>
-      <td id="T_2553d_row9_col8" class="data row9 col8" >2</td>
+      <th id="T_6e5d8_level0_row9" class="row_heading level0 row9" >9</th>
+      <td id="T_6e5d8_row9_col0" class="data row9 col0" >9000</td>
+      <td id="T_6e5d8_row9_col1" class="data row9 col1" >DISEASE CONTROL</td>
+      <td id="T_6e5d8_row9_col2" class="data row9 col2" >CANKER CLEAR</td>
+      <td id="T_6e5d8_row9_col3" class="data row9 col3" >CP</td>
+      <td id="T_6e5d8_row9_col4" class="data row9 col4" >GA</td>
+      <td id="T_6e5d8_row9_col5" class="data row9 col5" >2021</td>
+      <td id="T_6e5d8_row9_col6" class="data row9 col6" >2,058</td>
+      <td id="T_6e5d8_row9_col7" class="data row9 col7" >24.000000</td>
+      <td id="T_6e5d8_row9_col8" class="data row9 col8" >2</td>
     </tr>
   </tbody>
 </table>
 </div></div></div>
 <div class="nb-md"><h3 id="sec-3-both-versions-side-by-side">3. Both versions side by side</h3>
 <p>Pivot the side wide: one row per retailer and product (all crop years together), with crop protection and biological
-revenue and quantity next to each other. <code>PAIRED</code> marks the products that have a biological alternative in the
-catalogue; the rest are crop-protection-only, so there is nothing to switch to yet.</p></div>
+revenue and quantity next to each other. <code>PAIRED</code> marks the products that are supposedly a biological alternative in the catalogue; the rest are crop-protection-only, so there is nothing to switch to yet.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">prod_wide</span> <span class="o">=</span> <span class="p">(</span><span class="n">totals</span>
     <span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s1">'RETAILER_ID'</span><span class="p">,</span> <span class="s1">'CATEGORY'</span><span class="p">,</span> <span class="s1">'PRODUCT'</span><span class="p">,</span> <span class="s1">'UOM_STD'</span><span class="p">)</span>
     <span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="s1">'SIDE'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'CP'</span><span class="p">,</span> <span class="s1">'BIO'</span><span class="p">])</span>
@@ -510,161 +502,159 @@ catalogue; the rest are crop-protection-only, so there is nothing to switch to y
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><style type="text/css">
 </style>
-<table id="T_3f100">
+<table id="T_5b7c8">
   <thead>
     <tr>
       <th class="blank level0" >&nbsp;</th>
-      <th id="T_3f100_level0_col0" class="col_heading level0 col0" >PRODUCT</th>
-      <th id="T_3f100_level0_col1" class="col_heading level0 col1" >RETAILER_ID</th>
-      <th id="T_3f100_level0_col2" class="col_heading level0 col2" >CATEGORY</th>
-      <th id="T_3f100_level0_col3" class="col_heading level0 col3" >UOM_STD</th>
-      <th id="T_3f100_level0_col4" class="col_heading level0 col4" >CP_REVENUE</th>
-      <th id="T_3f100_level0_col5" class="col_heading level0 col5" >CP_QTY</th>
-      <th id="T_3f100_level0_col6" class="col_heading level0 col6" >BIO_REVENUE</th>
-      <th id="T_3f100_level0_col7" class="col_heading level0 col7" >BIO_QTY</th>
-      <th id="T_3f100_level0_col8" class="col_heading level0 col8" >PAIRED</th>
-      <th id="T_3f100_level0_col9" class="col_heading level0 col9" >BIO_SHARE_REV</th>
+      <th id="T_5b7c8_level0_col0" class="col_heading level0 col0" >PRODUCT</th>
+      <th id="T_5b7c8_level0_col1" class="col_heading level0 col1" >RETAILER_ID</th>
+      <th id="T_5b7c8_level0_col2" class="col_heading level0 col2" >CATEGORY</th>
+      <th id="T_5b7c8_level0_col3" class="col_heading level0 col3" >UOM_STD</th>
+      <th id="T_5b7c8_level0_col4" class="col_heading level0 col4" >CP_REVENUE</th>
+      <th id="T_5b7c8_level0_col5" class="col_heading level0 col5" >CP_QTY</th>
+      <th id="T_5b7c8_level0_col6" class="col_heading level0 col6" >BIO_REVENUE</th>
+      <th id="T_5b7c8_level0_col7" class="col_heading level0 col7" >BIO_QTY</th>
+      <th id="T_5b7c8_level0_col8" class="col_heading level0 col8" >PAIRED</th>
+      <th id="T_5b7c8_level0_col9" class="col_heading level0 col9" >BIO_SHARE_REV</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th id="T_3f100_level0_row0" class="row_heading level0 row0" >0</th>
-      <td id="T_3f100_row0_col0" class="data row0 col0" >CYST GUARD</td>
-      <td id="T_3f100_row0_col1" class="data row0 col1" >9000</td>
-      <td id="T_3f100_row0_col2" class="data row0 col2" >NEMATODE CONTROL</td>
-      <td id="T_3f100_row0_col3" class="data row0 col3" >GA</td>
-      <td id="T_3f100_row0_col4" class="data row0 col4" >14,050</td>
-      <td id="T_3f100_row0_col5" class="data row0 col5" >113.000000</td>
-      <td id="T_3f100_row0_col6" class="data row0 col6" >525</td>
-      <td id="T_3f100_row0_col7" class="data row0 col7" >4.000000</td>
-      <td id="T_3f100_row0_col8" class="data row0 col8" >True</td>
-      <td id="T_3f100_row0_col9" class="data row0 col9" >0.036000</td>
+      <th id="T_5b7c8_level0_row0" class="row_heading level0 row0" >0</th>
+      <td id="T_5b7c8_row0_col0" class="data row0 col0" >CYST GUARD</td>
+      <td id="T_5b7c8_row0_col1" class="data row0 col1" >9000</td>
+      <td id="T_5b7c8_row0_col2" class="data row0 col2" >NEMATODE CONTROL</td>
+      <td id="T_5b7c8_row0_col3" class="data row0 col3" >GA</td>
+      <td id="T_5b7c8_row0_col4" class="data row0 col4" >14,050</td>
+      <td id="T_5b7c8_row0_col5" class="data row0 col5" >113.000000</td>
+      <td id="T_5b7c8_row0_col6" class="data row0 col6" >525</td>
+      <td id="T_5b7c8_row0_col7" class="data row0 col7" >4.000000</td>
+      <td id="T_5b7c8_row0_col8" class="data row0 col8" >True</td>
+      <td id="T_5b7c8_row0_col9" class="data row0 col9" >0.036000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row1" class="row_heading level0 row1" >1</th>
-      <td id="T_3f100_row1_col0" class="data row1 col0" >LEAF GUARD</td>
-      <td id="T_3f100_row1_col1" class="data row1 col1" >9000</td>
-      <td id="T_3f100_row1_col2" class="data row1 col2" >DISEASE CONTROL</td>
-      <td id="T_3f100_row1_col3" class="data row1 col3" >GA</td>
-      <td id="T_3f100_row1_col4" class="data row1 col4" >8,543</td>
-      <td id="T_3f100_row1_col5" class="data row1 col5" >96.300000</td>
-      <td id="T_3f100_row1_col6" class="data row1 col6" >773</td>
-      <td id="T_3f100_row1_col7" class="data row1 col7" >7.800000</td>
-      <td id="T_3f100_row1_col8" class="data row1 col8" >True</td>
-      <td id="T_3f100_row1_col9" class="data row1 col9" >0.083000</td>
+      <th id="T_5b7c8_level0_row1" class="row_heading level0 row1" >1</th>
+      <td id="T_5b7c8_row1_col0" class="data row1 col0" >LEAF GUARD</td>
+      <td id="T_5b7c8_row1_col1" class="data row1 col1" >9000</td>
+      <td id="T_5b7c8_row1_col2" class="data row1 col2" >DISEASE CONTROL</td>
+      <td id="T_5b7c8_row1_col3" class="data row1 col3" >GA</td>
+      <td id="T_5b7c8_row1_col4" class="data row1 col4" >8,543</td>
+      <td id="T_5b7c8_row1_col5" class="data row1 col5" >96.300000</td>
+      <td id="T_5b7c8_row1_col6" class="data row1 col6" >773</td>
+      <td id="T_5b7c8_row1_col7" class="data row1 col7" >7.800000</td>
+      <td id="T_5b7c8_row1_col8" class="data row1 col8" >True</td>
+      <td id="T_5b7c8_row1_col9" class="data row1 col9" >0.083000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row2" class="row_heading level0 row2" >2</th>
-      <td id="T_3f100_row2_col0" class="data row2 col0" >MITE GUARD</td>
-      <td id="T_3f100_row2_col1" class="data row2 col1" >9000</td>
-      <td id="T_3f100_row2_col2" class="data row2 col2" >INSECT CONTROL</td>
-      <td id="T_3f100_row2_col3" class="data row2 col3" >GA</td>
-      <td id="T_3f100_row2_col4" class="data row2 col4" >5,725</td>
-      <td id="T_3f100_row2_col5" class="data row2 col5" >85.300000</td>
-      <td id="T_3f100_row2_col6" class="data row2 col6" >501</td>
-      <td id="T_3f100_row2_col7" class="data row2 col7" >6.600000</td>
-      <td id="T_3f100_row2_col8" class="data row2 col8" >True</td>
-      <td id="T_3f100_row2_col9" class="data row2 col9" >0.080000</td>
+      <th id="T_5b7c8_level0_row2" class="row_heading level0 row2" >2</th>
+      <td id="T_5b7c8_row2_col0" class="data row2 col0" >MITE GUARD</td>
+      <td id="T_5b7c8_row2_col1" class="data row2 col1" >9000</td>
+      <td id="T_5b7c8_row2_col2" class="data row2 col2" >INSECT CONTROL</td>
+      <td id="T_5b7c8_row2_col3" class="data row2 col3" >GA</td>
+      <td id="T_5b7c8_row2_col4" class="data row2 col4" >5,725</td>
+      <td id="T_5b7c8_row2_col5" class="data row2 col5" >85.300000</td>
+      <td id="T_5b7c8_row2_col6" class="data row2 col6" >501</td>
+      <td id="T_5b7c8_row2_col7" class="data row2 col7" >6.600000</td>
+      <td id="T_5b7c8_row2_col8" class="data row2 col8" >True</td>
+      <td id="T_5b7c8_row2_col9" class="data row2 col9" >0.080000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row3" class="row_heading level0 row3" >3</th>
-      <td id="T_3f100_row3_col0" class="data row3 col0" >MOLD STOP</td>
-      <td id="T_3f100_row3_col1" class="data row3 col1" >9000</td>
-      <td id="T_3f100_row3_col2" class="data row3 col2" >DISEASE CONTROL</td>
-      <td id="T_3f100_row3_col3" class="data row3 col3" >GA</td>
-      <td id="T_3f100_row3_col4" class="data row3 col4" >23,069</td>
-      <td id="T_3f100_row3_col5" class="data row3 col5" >270.000000</td>
-      <td id="T_3f100_row3_col6" class="data row3 col6" >680</td>
-      <td id="T_3f100_row3_col7" class="data row3 col7" >7.000000</td>
-      <td id="T_3f100_row3_col8" class="data row3 col8" >True</td>
-      <td id="T_3f100_row3_col9" class="data row3 col9" >0.029000</td>
+      <th id="T_5b7c8_level0_row3" class="row_heading level0 row3" >3</th>
+      <td id="T_5b7c8_row3_col0" class="data row3 col0" >MOLD STOP</td>
+      <td id="T_5b7c8_row3_col1" class="data row3 col1" >9000</td>
+      <td id="T_5b7c8_row3_col2" class="data row3 col2" >DISEASE CONTROL</td>
+      <td id="T_5b7c8_row3_col3" class="data row3 col3" >GA</td>
+      <td id="T_5b7c8_row3_col4" class="data row3 col4" >23,069</td>
+      <td id="T_5b7c8_row3_col5" class="data row3 col5" >270.000000</td>
+      <td id="T_5b7c8_row3_col6" class="data row3 col6" >680</td>
+      <td id="T_5b7c8_row3_col7" class="data row3 col7" >7.000000</td>
+      <td id="T_5b7c8_row3_col8" class="data row3 col8" >True</td>
+      <td id="T_5b7c8_row3_col9" class="data row3 col9" >0.029000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row4" class="row_heading level0 row4" >4</th>
-      <td id="T_3f100_row4_col0" class="data row4 col0" >N BOOST</td>
-      <td id="T_3f100_row4_col1" class="data row4 col1" >9000</td>
-      <td id="T_3f100_row4_col2" class="data row4 col2" >PLANT HEALTH</td>
-      <td id="T_3f100_row4_col3" class="data row4 col3" >GA</td>
-      <td id="T_3f100_row4_col4" class="data row4 col4" >28,932</td>
-      <td id="T_3f100_row4_col5" class="data row4 col5" >630.300000</td>
-      <td id="T_3f100_row4_col6" class="data row4 col6" >1,037</td>
-      <td id="T_3f100_row4_col7" class="data row4 col7" >20.100000</td>
-      <td id="T_3f100_row4_col8" class="data row4 col8" >True</td>
-      <td id="T_3f100_row4_col9" class="data row4 col9" >0.035000</td>
+      <th id="T_5b7c8_level0_row4" class="row_heading level0 row4" >4</th>
+      <td id="T_5b7c8_row4_col0" class="data row4 col0" >N BOOST</td>
+      <td id="T_5b7c8_row4_col1" class="data row4 col1" >9000</td>
+      <td id="T_5b7c8_row4_col2" class="data row4 col2" >PLANT HEALTH</td>
+      <td id="T_5b7c8_row4_col3" class="data row4 col3" >GA</td>
+      <td id="T_5b7c8_row4_col4" class="data row4 col4" >28,932</td>
+      <td id="T_5b7c8_row4_col5" class="data row4 col5" >630.300000</td>
+      <td id="T_5b7c8_row4_col6" class="data row4 col6" >1,037</td>
+      <td id="T_5b7c8_row4_col7" class="data row4 col7" >20.100000</td>
+      <td id="T_5b7c8_row4_col8" class="data row4 col8" >True</td>
+      <td id="T_5b7c8_row4_col9" class="data row4 col9" >0.035000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row5" class="row_heading level0 row5" >5</th>
-      <td id="T_3f100_row5_col0" class="data row5 col0" >NEMA STOP</td>
-      <td id="T_3f100_row5_col1" class="data row5 col1" >9000</td>
-      <td id="T_3f100_row5_col2" class="data row5 col2" >NEMATODE CONTROL</td>
-      <td id="T_3f100_row5_col3" class="data row5 col3" >GA</td>
-      <td id="T_3f100_row5_col4" class="data row5 col4" >2,504</td>
-      <td id="T_3f100_row5_col5" class="data row5 col5" >21.000000</td>
-      <td id="T_3f100_row5_col6" class="data row5 col6" >282</td>
-      <td id="T_3f100_row5_col7" class="data row5 col7" >2.000000</td>
-      <td id="T_3f100_row5_col8" class="data row5 col8" >True</td>
-      <td id="T_3f100_row5_col9" class="data row5 col9" >0.101000</td>
+      <th id="T_5b7c8_level0_row5" class="row_heading level0 row5" >5</th>
+      <td id="T_5b7c8_row5_col0" class="data row5 col0" >NEMA STOP</td>
+      <td id="T_5b7c8_row5_col1" class="data row5 col1" >9000</td>
+      <td id="T_5b7c8_row5_col2" class="data row5 col2" >NEMATODE CONTROL</td>
+      <td id="T_5b7c8_row5_col3" class="data row5 col3" >GA</td>
+      <td id="T_5b7c8_row5_col4" class="data row5 col4" >2,504</td>
+      <td id="T_5b7c8_row5_col5" class="data row5 col5" >21.000000</td>
+      <td id="T_5b7c8_row5_col6" class="data row5 col6" >282</td>
+      <td id="T_5b7c8_row5_col7" class="data row5 col7" >2.000000</td>
+      <td id="T_5b7c8_row5_col8" class="data row5 col8" >True</td>
+      <td id="T_5b7c8_row5_col9" class="data row5 col9" >0.101000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row6" class="row_heading level0 row6" >6</th>
-      <td id="T_3f100_row6_col0" class="data row6 col0" >ROOT BOOST</td>
-      <td id="T_3f100_row6_col1" class="data row6 col1" >9000</td>
-      <td id="T_3f100_row6_col2" class="data row6 col2" >PLANT HEALTH</td>
-      <td id="T_3f100_row6_col3" class="data row6 col3" >GA</td>
-      <td id="T_3f100_row6_col4" class="data row6 col4" >8,012</td>
-      <td id="T_3f100_row6_col5" class="data row6 col5" >176.900000</td>
-      <td id="T_3f100_row6_col6" class="data row6 col6" >365</td>
-      <td id="T_3f100_row6_col7" class="data row6 col7" >7.000000</td>
-      <td id="T_3f100_row6_col8" class="data row6 col8" >True</td>
-      <td id="T_3f100_row6_col9" class="data row6 col9" >0.044000</td>
+      <th id="T_5b7c8_level0_row6" class="row_heading level0 row6" >6</th>
+      <td id="T_5b7c8_row6_col0" class="data row6 col0" >ROOT BOOST</td>
+      <td id="T_5b7c8_row6_col1" class="data row6 col1" >9000</td>
+      <td id="T_5b7c8_row6_col2" class="data row6 col2" >PLANT HEALTH</td>
+      <td id="T_5b7c8_row6_col3" class="data row6 col3" >GA</td>
+      <td id="T_5b7c8_row6_col4" class="data row6 col4" >8,012</td>
+      <td id="T_5b7c8_row6_col5" class="data row6 col5" >176.900000</td>
+      <td id="T_5b7c8_row6_col6" class="data row6 col6" >365</td>
+      <td id="T_5b7c8_row6_col7" class="data row6 col7" >7.000000</td>
+      <td id="T_5b7c8_row6_col8" class="data row6 col8" >True</td>
+      <td id="T_5b7c8_row6_col9" class="data row6 col9" >0.044000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row7" class="row_heading level0 row7" >7</th>
-      <td id="T_3f100_row7_col0" class="data row7 col0" >ROOT START</td>
-      <td id="T_3f100_row7_col1" class="data row7 col1" >9000</td>
-      <td id="T_3f100_row7_col2" class="data row7 col2" >SEED TREATMENT</td>
-      <td id="T_3f100_row7_col3" class="data row7 col3" >EA</td>
-      <td id="T_3f100_row7_col4" class="data row7 col4" >25,348</td>
-      <td id="T_3f100_row7_col5" class="data row7 col5" >166.000000</td>
-      <td id="T_3f100_row7_col6" class="data row7 col6" >1,052</td>
-      <td id="T_3f100_row7_col7" class="data row7 col7" >6.000000</td>
-      <td id="T_3f100_row7_col8" class="data row7 col8" >True</td>
-      <td id="T_3f100_row7_col9" class="data row7 col9" >0.040000</td>
+      <th id="T_5b7c8_level0_row7" class="row_heading level0 row7" >7</th>
+      <td id="T_5b7c8_row7_col0" class="data row7 col0" >ROOT START</td>
+      <td id="T_5b7c8_row7_col1" class="data row7 col1" >9000</td>
+      <td id="T_5b7c8_row7_col2" class="data row7 col2" >SEED TREATMENT</td>
+      <td id="T_5b7c8_row7_col3" class="data row7 col3" >EA</td>
+      <td id="T_5b7c8_row7_col4" class="data row7 col4" >25,348</td>
+      <td id="T_5b7c8_row7_col5" class="data row7 col5" >166.000000</td>
+      <td id="T_5b7c8_row7_col6" class="data row7 col6" >1,052</td>
+      <td id="T_5b7c8_row7_col7" class="data row7 col7" >6.000000</td>
+      <td id="T_5b7c8_row7_col8" class="data row7 col8" >True</td>
+      <td id="T_5b7c8_row7_col9" class="data row7 col9" >0.040000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row8" class="row_heading level0 row8" >8</th>
-      <td id="T_3f100_row8_col0" class="data row8 col0" >RUST GUARD</td>
-      <td id="T_3f100_row8_col1" class="data row8 col1" >9000</td>
-      <td id="T_3f100_row8_col2" class="data row8 col2" >DISEASE CONTROL</td>
-      <td id="T_3f100_row8_col3" class="data row8 col3" >GA</td>
-      <td id="T_3f100_row8_col4" class="data row8 col4" >10,906</td>
-      <td id="T_3f100_row8_col5" class="data row8 col5" >130.800000</td>
-      <td id="T_3f100_row8_col6" class="data row8 col6" >386</td>
-      <td id="T_3f100_row8_col7" class="data row8 col7" >3.800000</td>
-      <td id="T_3f100_row8_col8" class="data row8 col8" >True</td>
-      <td id="T_3f100_row8_col9" class="data row8 col9" >0.034000</td>
+      <th id="T_5b7c8_level0_row8" class="row_heading level0 row8" >8</th>
+      <td id="T_5b7c8_row8_col0" class="data row8 col0" >RUST GUARD</td>
+      <td id="T_5b7c8_row8_col1" class="data row8 col1" >9000</td>
+      <td id="T_5b7c8_row8_col2" class="data row8 col2" >DISEASE CONTROL</td>
+      <td id="T_5b7c8_row8_col3" class="data row8 col3" >GA</td>
+      <td id="T_5b7c8_row8_col4" class="data row8 col4" >10,906</td>
+      <td id="T_5b7c8_row8_col5" class="data row8 col5" >130.800000</td>
+      <td id="T_5b7c8_row8_col6" class="data row8 col6" >386</td>
+      <td id="T_5b7c8_row8_col7" class="data row8 col7" >3.800000</td>
+      <td id="T_5b7c8_row8_col8" class="data row8 col8" >True</td>
+      <td id="T_5b7c8_row8_col9" class="data row8 col9" >0.034000</td>
     </tr>
     <tr>
-      <th id="T_3f100_level0_row9" class="row_heading level0 row9" >9</th>
-      <td id="T_3f100_row9_col0" class="data row9 col0" >SEEDGUARD</td>
-      <td id="T_3f100_row9_col1" class="data row9 col1" >9000</td>
-      <td id="T_3f100_row9_col2" class="data row9 col2" >SEED TREATMENT</td>
-      <td id="T_3f100_row9_col3" class="data row9 col3" >EA</td>
-      <td id="T_3f100_row9_col4" class="data row9 col4" >21,620</td>
-      <td id="T_3f100_row9_col5" class="data row9 col5" >142.000000</td>
-      <td id="T_3f100_row9_col6" class="data row9 col6" >1,134</td>
-      <td id="T_3f100_row9_col7" class="data row9 col7" >6.000000</td>
-      <td id="T_3f100_row9_col8" class="data row9 col8" >True</td>
-      <td id="T_3f100_row9_col9" class="data row9 col9" >0.050000</td>
+      <th id="T_5b7c8_level0_row9" class="row_heading level0 row9" >9</th>
+      <td id="T_5b7c8_row9_col0" class="data row9 col0" >SEEDGUARD</td>
+      <td id="T_5b7c8_row9_col1" class="data row9 col1" >9000</td>
+      <td id="T_5b7c8_row9_col2" class="data row9 col2" >SEED TREATMENT</td>
+      <td id="T_5b7c8_row9_col3" class="data row9 col3" >GA</td>
+      <td id="T_5b7c8_row9_col4" class="data row9 col4" >9,248</td>
+      <td id="T_5b7c8_row9_col5" class="data row9 col5" >58.000000</td>
+      <td id="T_5b7c8_row9_col6" class="data row9 col6" >1,108</td>
+      <td id="T_5b7c8_row9_col7" class="data row9 col7" >6.000000</td>
+      <td id="T_5b7c8_row9_col8" class="data row9 col8" >True</td>
+      <td id="T_5b7c8_row9_col9" class="data row9 col9" >0.107000</td>
     </tr>
   </tbody>
 </table>
 </div></div></div>
 <div class="nb-md"><h3 id="sec-4-each-retailer-s-biological-share">4. Each retailer's biological share</h3>
-<p>On the paired products, a retailer's <strong>biological share</strong> is its biological revenue over its total revenue on
-those products. Next to it: the <strong>unweighted</strong> average of its per-product shares, and how big its biologicals
-business is relative to the <strong>crop-protection-only</strong> products it buys (those have no biological alternative yet, so the
-ratio says how much of its spend has already moved).</p>
+<p>On the paired products, a retailer's <strong>biological share</strong> is its BIO revenue over its total revenue on
+those products. Next to it: the unweighted average of its per-product shares, BIO relative to total BIO + CP.</p>
 <p>Small retailers make noisy shares, so the summary keeps retailers with at least $50,000 of revenue on either side.</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">ret</span> <span class="o">=</span> <span class="p">(</span><span class="n">prod_wide</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s1">'RETAILER_ID'</span><span class="p">)</span>
     <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s1">'PAIRED'</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s1">'CP_REVENUE'</span><span class="p">)))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s1">'CP_REV_PAIRED'</span><span class="p">),</span>
@@ -697,160 +687,157 @@ ratio says how much of its spend has already moved).</p>
 biological share among those, median: 46.5%, revenue-weighted overall: 48.4%
 weighted vs unweighted share differ by more than 5 points for 10 of 84 retailers (largest gap: 9.2%)</pre><div class="nb-table"><style type="text/css">
 </style>
-<table id="T_d6bdc">
+<table id="T_0c339">
   <thead>
     <tr>
       <th class="blank level0" >&nbsp;</th>
-      <th id="T_d6bdc_level0_col0" class="col_heading level0 col0" >RETAILER_ID</th>
-      <th id="T_d6bdc_level0_col1" class="col_heading level0 col1" >RETAILER_NAME</th>
-      <th id="T_d6bdc_level0_col2" class="col_heading level0 col2" >STATE</th>
-      <th id="T_d6bdc_level0_col3" class="col_heading level0 col3" >CP_REV_PAIRED</th>
-      <th id="T_d6bdc_level0_col4" class="col_heading level0 col4" >BIO_REV</th>
-      <th id="T_d6bdc_level0_col5" class="col_heading level0 col5" >CP_REV_ONLY</th>
-      <th id="T_d6bdc_level0_col6" class="col_heading level0 col6" >TOTAL_REV</th>
-      <th id="T_d6bdc_level0_col7" class="col_heading level0 col7" >BIO_SHARE</th>
-      <th id="T_d6bdc_level0_col8" class="col_heading level0 col8" >BIO_SHARE_UNWEIGHTED</th>
-      <th id="T_d6bdc_level0_col9" class="col_heading level0 col9" >BIO_VS_CP_ONLY</th>
+      <th id="T_0c339_level0_col0" class="col_heading level0 col0" >RETAILER_ID</th>
+      <th id="T_0c339_level0_col1" class="col_heading level0 col1" >RETAILER_NAME</th>
+      <th id="T_0c339_level0_col2" class="col_heading level0 col2" >STATE</th>
+      <th id="T_0c339_level0_col3" class="col_heading level0 col3" >CP_REV_PAIRED</th>
+      <th id="T_0c339_level0_col4" class="col_heading level0 col4" >BIO_REV</th>
+      <th id="T_0c339_level0_col5" class="col_heading level0 col5" >CP_REV_ONLY</th>
+      <th id="T_0c339_level0_col6" class="col_heading level0 col6" >TOTAL_REV</th>
+      <th id="T_0c339_level0_col7" class="col_heading level0 col7" >BIO_SHARE</th>
+      <th id="T_0c339_level0_col8" class="col_heading level0 col8" >BIO_SHARE_UNWEIGHTED</th>
+      <th id="T_0c339_level0_col9" class="col_heading level0 col9" >BIO_VS_CP_ONLY</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th id="T_d6bdc_level0_row0" class="row_heading level0 row0" >73</th>
-      <td id="T_d6bdc_row0_col0" class="data row0 col0" >9033</td>
-      <td id="T_d6bdc_row0_col1" class="data row0 col1" >Cedar Pine Ag Services</td>
-      <td id="T_d6bdc_row0_col2" class="data row0 col2" >IN</td>
-      <td id="T_d6bdc_row0_col3" class="data row0 col3" >84,842</td>
-      <td id="T_d6bdc_row0_col4" class="data row0 col4" >927,031</td>
-      <td id="T_d6bdc_row0_col5" class="data row0 col5" >301,014</td>
-      <td id="T_d6bdc_row0_col6" class="data row0 col6" >1,312,886</td>
-      <td id="T_d6bdc_row0_col7" class="data row0 col7" >0.916000</td>
-      <td id="T_d6bdc_row0_col8" class="data row0 col8" >0.838000</td>
-      <td id="T_d6bdc_row0_col9" class="data row0 col9" >3.080000</td>
+      <th id="T_0c339_level0_row0" class="row_heading level0 row0" >73</th>
+      <td id="T_0c339_row0_col0" class="data row0 col0" >9033</td>
+      <td id="T_0c339_row0_col1" class="data row0 col1" >Cedar Pine Ag Services</td>
+      <td id="T_0c339_row0_col2" class="data row0 col2" >IN</td>
+      <td id="T_0c339_row0_col3" class="data row0 col3" >84,842</td>
+      <td id="T_0c339_row0_col4" class="data row0 col4" >927,031</td>
+      <td id="T_0c339_row0_col5" class="data row0 col5" >301,014</td>
+      <td id="T_0c339_row0_col6" class="data row0 col6" >1,312,886</td>
+      <td id="T_0c339_row0_col7" class="data row0 col7" >0.916000</td>
+      <td id="T_0c339_row0_col8" class="data row0 col8" >0.838000</td>
+      <td id="T_0c339_row0_col9" class="data row0 col9" >3.080000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row1" class="row_heading level0 row1" >112</th>
-      <td id="T_d6bdc_row1_col0" class="data row1 col0" >9104</td>
-      <td id="T_d6bdc_row1_col1" class="data row1 col1" >Oak Silver Ag Partners</td>
-      <td id="T_d6bdc_row1_col2" class="data row1 col2" >IA</td>
-      <td id="T_d6bdc_row1_col3" class="data row1 col3" >44,676</td>
-      <td id="T_d6bdc_row1_col4" class="data row1 col4" >364,958</td>
-      <td id="T_d6bdc_row1_col5" class="data row1 col5" >182,251</td>
-      <td id="T_d6bdc_row1_col6" class="data row1 col6" >591,884</td>
-      <td id="T_d6bdc_row1_col7" class="data row1 col7" >0.891000</td>
-      <td id="T_d6bdc_row1_col8" class="data row1 col8" >0.834000</td>
-      <td id="T_d6bdc_row1_col9" class="data row1 col9" >2.003000</td>
+      <th id="T_0c339_level0_row1" class="row_heading level0 row1" >112</th>
+      <td id="T_0c339_row1_col0" class="data row1 col0" >9104</td>
+      <td id="T_0c339_row1_col1" class="data row1 col1" >Oak Silver Ag Partners</td>
+      <td id="T_0c339_row1_col2" class="data row1 col2" >IA</td>
+      <td id="T_0c339_row1_col3" class="data row1 col3" >44,676</td>
+      <td id="T_0c339_row1_col4" class="data row1 col4" >364,958</td>
+      <td id="T_0c339_row1_col5" class="data row1 col5" >182,251</td>
+      <td id="T_0c339_row1_col6" class="data row1 col6" >591,884</td>
+      <td id="T_0c339_row1_col7" class="data row1 col7" >0.891000</td>
+      <td id="T_0c339_row1_col8" class="data row1 col8" >0.834000</td>
+      <td id="T_0c339_row1_col9" class="data row1 col9" >2.003000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row2" class="row_heading level0 row2" >77</th>
-      <td id="T_d6bdc_row2_col0" class="data row2 col0" >9050</td>
-      <td id="T_d6bdc_row2_col1" class="data row2 col1" >Sun Green Ag Partners</td>
-      <td id="T_d6bdc_row2_col2" class="data row2 col2" >IN</td>
-      <td id="T_d6bdc_row2_col3" class="data row2 col3" >10,242</td>
-      <td id="T_d6bdc_row2_col4" class="data row2 col4" >63,377</td>
-      <td id="T_d6bdc_row2_col5" class="data row2 col5" >107,134</td>
-      <td id="T_d6bdc_row2_col6" class="data row2 col6" >180,753</td>
-      <td id="T_d6bdc_row2_col7" class="data row2 col7" >0.861000</td>
-      <td id="T_d6bdc_row2_col8" class="data row2 col8" >0.831000</td>
-      <td id="T_d6bdc_row2_col9" class="data row2 col9" >0.592000</td>
+      <th id="T_0c339_level0_row2" class="row_heading level0 row2" >77</th>
+      <td id="T_0c339_row2_col0" class="data row2 col0" >9050</td>
+      <td id="T_0c339_row2_col1" class="data row2 col1" >Sun Green Ag Partners</td>
+      <td id="T_0c339_row2_col2" class="data row2 col2" >IN</td>
+      <td id="T_0c339_row2_col3" class="data row2 col3" >10,242</td>
+      <td id="T_0c339_row2_col4" class="data row2 col4" >63,377</td>
+      <td id="T_0c339_row2_col5" class="data row2 col5" >107,134</td>
+      <td id="T_0c339_row2_col6" class="data row2 col6" >180,753</td>
+      <td id="T_0c339_row2_col7" class="data row2 col7" >0.861000</td>
+      <td id="T_0c339_row2_col8" class="data row2 col8" >0.831000</td>
+      <td id="T_0c339_row2_col9" class="data row2 col9" >0.592000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row3" class="row_heading level0 row3" >64</th>
-      <td id="T_d6bdc_row3_col0" class="data row3 col0" >9132</td>
-      <td id="T_d6bdc_row3_col1" class="data row3 col1" >Stone Willow Farm Supply</td>
-      <td id="T_d6bdc_row3_col2" class="data row3 col2" >IN</td>
-      <td id="T_d6bdc_row3_col3" class="data row3 col3" >11,678</td>
-      <td id="T_d6bdc_row3_col4" class="data row3 col4" >67,794</td>
-      <td id="T_d6bdc_row3_col5" class="data row3 col5" >41,492</td>
-      <td id="T_d6bdc_row3_col6" class="data row3 col6" >120,964</td>
-      <td id="T_d6bdc_row3_col7" class="data row3 col7" >0.853000</td>
-      <td id="T_d6bdc_row3_col8" class="data row3 col8" >0.827000</td>
-      <td id="T_d6bdc_row3_col9" class="data row3 col9" >1.634000</td>
+      <th id="T_0c339_level0_row3" class="row_heading level0 row3" >64</th>
+      <td id="T_0c339_row3_col0" class="data row3 col0" >9132</td>
+      <td id="T_0c339_row3_col1" class="data row3 col1" >Stone Willow Farm Supply</td>
+      <td id="T_0c339_row3_col2" class="data row3 col2" >IN</td>
+      <td id="T_0c339_row3_col3" class="data row3 col3" >11,678</td>
+      <td id="T_0c339_row3_col4" class="data row3 col4" >67,794</td>
+      <td id="T_0c339_row3_col5" class="data row3 col5" >41,492</td>
+      <td id="T_0c339_row3_col6" class="data row3 col6" >120,964</td>
+      <td id="T_0c339_row3_col7" class="data row3 col7" >0.853000</td>
+      <td id="T_0c339_row3_col8" class="data row3 col8" >0.827000</td>
+      <td id="T_0c339_row3_col9" class="data row3 col9" >1.634000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row4" class="row_heading level0 row4" >30</th>
-      <td id="T_d6bdc_row4_col0" class="data row4 col0" >9011</td>
-      <td id="T_d6bdc_row4_col1" class="data row4 col1" >Golden Clear Farm Supply</td>
-      <td id="T_d6bdc_row4_col2" class="data row4 col2" >IA</td>
-      <td id="T_d6bdc_row4_col3" class="data row4 col3" >123,352</td>
-      <td id="T_d6bdc_row4_col4" class="data row4 col4" >671,637</td>
-      <td id="T_d6bdc_row4_col5" class="data row4 col5" >528,277</td>
-      <td id="T_d6bdc_row4_col6" class="data row4 col6" >1,323,266</td>
-      <td id="T_d6bdc_row4_col7" class="data row4 col7" >0.845000</td>
-      <td id="T_d6bdc_row4_col8" class="data row4 col8" >0.795000</td>
-      <td id="T_d6bdc_row4_col9" class="data row4 col9" >1.271000</td>
+      <th id="T_0c339_level0_row4" class="row_heading level0 row4" >30</th>
+      <td id="T_0c339_row4_col0" class="data row4 col0" >9011</td>
+      <td id="T_0c339_row4_col1" class="data row4 col1" >Golden Clear Farm Supply</td>
+      <td id="T_0c339_row4_col2" class="data row4 col2" >IA</td>
+      <td id="T_0c339_row4_col3" class="data row4 col3" >123,352</td>
+      <td id="T_0c339_row4_col4" class="data row4 col4" >671,637</td>
+      <td id="T_0c339_row4_col5" class="data row4 col5" >528,277</td>
+      <td id="T_0c339_row4_col6" class="data row4 col6" >1,323,266</td>
+      <td id="T_0c339_row4_col7" class="data row4 col7" >0.845000</td>
+      <td id="T_0c339_row4_col8" class="data row4 col8" >0.795000</td>
+      <td id="T_0c339_row4_col9" class="data row4 col9" >1.271000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row5" class="row_heading level0 row5" >86</th>
-      <td id="T_d6bdc_row5_col0" class="data row5 col0" >9105</td>
-      <td id="T_d6bdc_row5_col1" class="data row5 col1" >Oak Stone Ag Partners</td>
-      <td id="T_d6bdc_row5_col2" class="data row5 col2" >MO</td>
-      <td id="T_d6bdc_row5_col3" class="data row5 col3" >52,270</td>
-      <td id="T_d6bdc_row5_col4" class="data row5 col4" >273,082</td>
-      <td id="T_d6bdc_row5_col5" class="data row5 col5" >208,327</td>
-      <td id="T_d6bdc_row5_col6" class="data row5 col6" >533,679</td>
-      <td id="T_d6bdc_row5_col7" class="data row5 col7" >0.839000</td>
-      <td id="T_d6bdc_row5_col8" class="data row5 col8" >0.835000</td>
-      <td id="T_d6bdc_row5_col9" class="data row5 col9" >1.311000</td>
+      <th id="T_0c339_level0_row5" class="row_heading level0 row5" >86</th>
+      <td id="T_0c339_row5_col0" class="data row5 col0" >9105</td>
+      <td id="T_0c339_row5_col1" class="data row5 col1" >Oak Stone Ag Partners</td>
+      <td id="T_0c339_row5_col2" class="data row5 col2" >MO</td>
+      <td id="T_0c339_row5_col3" class="data row5 col3" >52,270</td>
+      <td id="T_0c339_row5_col4" class="data row5 col4" >273,082</td>
+      <td id="T_0c339_row5_col5" class="data row5 col5" >208,327</td>
+      <td id="T_0c339_row5_col6" class="data row5 col6" >533,679</td>
+      <td id="T_0c339_row5_col7" class="data row5 col7" >0.839000</td>
+      <td id="T_0c339_row5_col8" class="data row5 col8" >0.835000</td>
+      <td id="T_0c339_row5_col9" class="data row5 col9" >1.311000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row6" class="row_heading level0 row6" >84</th>
-      <td id="T_d6bdc_row6_col0" class="data row6 col0" >9106</td>
-      <td id="T_d6bdc_row6_col1" class="data row6 col1" >River Willow Agronomy</td>
-      <td id="T_d6bdc_row6_col2" class="data row6 col2" >SD</td>
-      <td id="T_d6bdc_row6_col3" class="data row6 col3" >99,554</td>
-      <td id="T_d6bdc_row6_col4" class="data row6 col4" >514,745</td>
-      <td id="T_d6bdc_row6_col5" class="data row6 col5" >562,286</td>
-      <td id="T_d6bdc_row6_col6" class="data row6 col6" >1,176,585</td>
-      <td id="T_d6bdc_row6_col7" class="data row6 col7" >0.838000</td>
-      <td id="T_d6bdc_row6_col8" class="data row6 col8" >0.823000</td>
-      <td id="T_d6bdc_row6_col9" class="data row6 col9" >0.915000</td>
+      <th id="T_0c339_level0_row6" class="row_heading level0 row6" >84</th>
+      <td id="T_0c339_row6_col0" class="data row6 col0" >9106</td>
+      <td id="T_0c339_row6_col1" class="data row6 col1" >River Willow Agronomy</td>
+      <td id="T_0c339_row6_col2" class="data row6 col2" >SD</td>
+      <td id="T_0c339_row6_col3" class="data row6 col3" >99,554</td>
+      <td id="T_0c339_row6_col4" class="data row6 col4" >514,745</td>
+      <td id="T_0c339_row6_col5" class="data row6 col5" >562,286</td>
+      <td id="T_0c339_row6_col6" class="data row6 col6" >1,176,585</td>
+      <td id="T_0c339_row6_col7" class="data row6 col7" >0.838000</td>
+      <td id="T_0c339_row6_col8" class="data row6 col8" >0.823000</td>
+      <td id="T_0c339_row6_col9" class="data row6 col9" >0.915000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row7" class="row_heading level0 row7" >104</th>
-      <td id="T_d6bdc_row7_col0" class="data row7 col0" >9023</td>
-      <td id="T_d6bdc_row7_col1" class="data row7 col1" >Clear Hill Ag Services</td>
-      <td id="T_d6bdc_row7_col2" class="data row7 col2" >IL</td>
-      <td id="T_d6bdc_row7_col3" class="data row7 col3" >21,558</td>
-      <td id="T_d6bdc_row7_col4" class="data row7 col4" >111,801</td>
-      <td id="T_d6bdc_row7_col5" class="data row7 col5" >70,949</td>
-      <td id="T_d6bdc_row7_col6" class="data row7 col6" >204,308</td>
-      <td id="T_d6bdc_row7_col7" class="data row7 col7" >0.838000</td>
-      <td id="T_d6bdc_row7_col8" class="data row7 col8" >0.792000</td>
-      <td id="T_d6bdc_row7_col9" class="data row7 col9" >1.576000</td>
+      <th id="T_0c339_level0_row7" class="row_heading level0 row7" >104</th>
+      <td id="T_0c339_row7_col0" class="data row7 col0" >9023</td>
+      <td id="T_0c339_row7_col1" class="data row7 col1" >Clear Hill Ag Services</td>
+      <td id="T_0c339_row7_col2" class="data row7 col2" >IL</td>
+      <td id="T_0c339_row7_col3" class="data row7 col3" >21,558</td>
+      <td id="T_0c339_row7_col4" class="data row7 col4" >111,801</td>
+      <td id="T_0c339_row7_col5" class="data row7 col5" >70,949</td>
+      <td id="T_0c339_row7_col6" class="data row7 col6" >204,308</td>
+      <td id="T_0c339_row7_col7" class="data row7 col7" >0.838000</td>
+      <td id="T_0c339_row7_col8" class="data row7 col8" >0.792000</td>
+      <td id="T_0c339_row7_col9" class="data row7 col9" >1.576000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row8" class="row_heading level0 row8" >85</th>
-      <td id="T_d6bdc_row8_col0" class="data row8 col0" >9007</td>
-      <td id="T_d6bdc_row8_col1" class="data row8 col1" >Bluff Sun Agronomy</td>
-      <td id="T_d6bdc_row8_col2" class="data row8 col2" >WI</td>
-      <td id="T_d6bdc_row8_col3" class="data row8 col3" >12,998</td>
-      <td id="T_d6bdc_row8_col4" class="data row8 col4" >66,408</td>
-      <td id="T_d6bdc_row8_col5" class="data row8 col5" >66,997</td>
-      <td id="T_d6bdc_row8_col6" class="data row8 col6" >146,404</td>
-      <td id="T_d6bdc_row8_col7" class="data row8 col7" >0.836000</td>
-      <td id="T_d6bdc_row8_col8" class="data row8 col8" >0.822000</td>
-      <td id="T_d6bdc_row8_col9" class="data row8 col9" >0.991000</td>
+      <th id="T_0c339_level0_row8" class="row_heading level0 row8" >85</th>
+      <td id="T_0c339_row8_col0" class="data row8 col0" >9007</td>
+      <td id="T_0c339_row8_col1" class="data row8 col1" >Bluff Sun Agronomy</td>
+      <td id="T_0c339_row8_col2" class="data row8 col2" >WI</td>
+      <td id="T_0c339_row8_col3" class="data row8 col3" >12,998</td>
+      <td id="T_0c339_row8_col4" class="data row8 col4" >66,408</td>
+      <td id="T_0c339_row8_col5" class="data row8 col5" >66,997</td>
+      <td id="T_0c339_row8_col6" class="data row8 col6" >146,404</td>
+      <td id="T_0c339_row8_col7" class="data row8 col7" >0.836000</td>
+      <td id="T_0c339_row8_col8" class="data row8 col8" >0.822000</td>
+      <td id="T_0c339_row8_col9" class="data row8 col9" >0.991000</td>
     </tr>
     <tr>
-      <th id="T_d6bdc_level0_row9" class="row_heading level0 row9" >36</th>
-      <td id="T_d6bdc_row9_col0" class="data row9 col0" >9114</td>
-      <td id="T_d6bdc_row9_col1" class="data row9 col1" >Hill Stone Co-op</td>
-      <td id="T_d6bdc_row9_col2" class="data row9 col2" >MO</td>
-      <td id="T_d6bdc_row9_col3" class="data row9 col3" >12,809</td>
-      <td id="T_d6bdc_row9_col4" class="data row9 col4" >64,472</td>
-      <td id="T_d6bdc_row9_col5" class="data row9 col5" >37,415</td>
-      <td id="T_d6bdc_row9_col6" class="data row9 col6" >114,697</td>
-      <td id="T_d6bdc_row9_col7" class="data row9 col7" >0.834000</td>
-      <td id="T_d6bdc_row9_col8" class="data row9 col8" >0.776000</td>
-      <td id="T_d6bdc_row9_col9" class="data row9 col9" >1.723000</td>
+      <th id="T_0c339_level0_row9" class="row_heading level0 row9" >36</th>
+      <td id="T_0c339_row9_col0" class="data row9 col0" >9114</td>
+      <td id="T_0c339_row9_col1" class="data row9 col1" >Hill Stone Co-op</td>
+      <td id="T_0c339_row9_col2" class="data row9 col2" >MO</td>
+      <td id="T_0c339_row9_col3" class="data row9 col3" >12,809</td>
+      <td id="T_0c339_row9_col4" class="data row9 col4" >64,472</td>
+      <td id="T_0c339_row9_col5" class="data row9 col5" >37,415</td>
+      <td id="T_0c339_row9_col6" class="data row9 col6" >114,697</td>
+      <td id="T_0c339_row9_col7" class="data row9 col7" >0.834000</td>
+      <td id="T_0c339_row9_col8" class="data row9 col8" >0.776000</td>
+      <td id="T_0c339_row9_col9" class="data row9 col9" >1.723000</td>
     </tr>
   </tbody>
 </table>
 </div></div></div>
-<div class="nb-md"><h3 id="sec-5-where-which-products-and-the-trend">5. Where, which products, and the trend</h3>
-<p>The map places each retailer at its location, sized by its revenue on the paired products and coloured by its
-biological share (retailers with no biologicals are the small gray dots); hover a dot for the details. Then the share by product across
-all retailers, and the share by crop year.</p></div>
+<div class="nb-md"><h3 id="sec-5-where-which-products-and-the-trend">5. Where, which products, and the trend</h3></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSegmentedColormap</span>
 
@@ -886,7 +873,7 @@ all retailers, and the share by crop year.</p></div>
 <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="n">include_plotlyjs</span><span class="o">=</span><span class="s1">'cdn'</span><span class="p">,</span> <span class="n">full_html</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><div style="height:560px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="c95b64ff-de57-4daf-9ede-9a7b6d5b792b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c95b64ff-de57-4daf-9ede-9a7b6d5b792b")) {                    Plotly.newPlot(                        "c95b64ff-de57-4daf-9ede-9a7b6d5b792b",                        [{"hoverinfo":"text","lat":{"dtype":"f8","bdata":"ZF3cRgP4RUDsUbgeheNDQPjCZKpg3ERABTQRNjytQ0AAAAAAAIhFQBBYObTIJkdAP1dbsb+URkARNjy9UoZDQBUdyeU\u002fNEdAfoy5awk5RkCpE9BE2HhDQEOtad5xWkdAIR\u002f0bFZVRUBUdCSX\u002fwhEQMdLN4lByERAtTf4wmRCRkDpSC7\u002fIdVFQJF++zpwjkZAOiNKe4OvREBkXdxGA\u002fhEQCsYldQJEERA0ZFc\u002fkPCRkC30QDeAklGQO58PzVeOkRAkKD4MeaOQUCZu5aQD2JGQMHKoUW2a0VA3GgAb4EURUCh+DHmri1FQJT2Bl+YpENA5IOezaovR0Ck374OnGtEQH\u002f7OnDOoEZA7Q2+MJnCRUAXt9EA3npGQJOpglFJ\u002fURAuB6F61EAR0D7OnDOiBJGQEtZhjjWfURAxyk6ksufREDWxW00gC9HQILix5i7lkRAPzVeuklkRUB3vp8aL81GQH9qvHSTEEVA"},"lon":{"dtype":"f8","bdata":"ZapgVFLvV8A51sVtNEhVwPs6cM6I3ljA\u002fYf029dBVcAzxLEubr9XwHsUrkfh+lfAeVioNc0HVsD3Bl+YTH1WwMHKoUW2J1fAf2q8dJMcWMAijnVxG51WwGRd3EYDkFjAjSjtDb4YV8CASL99HThWwL7BFyZTPVfAP8bctYQkV8C1N\u002fjCZFZVwE2EDU+v7FfAcM6I0t7EV8ALtaZ5x3FYwLgehetR5FTA3gIJih\u002fXV8CNKO0NvuhYwJT2Bl+YLFbAm+Ydp+isVsDXNO84Rd9XwI2XbhKDSFnArkfhehSCV8CcoiO5\u002fMNWwCS5\u002fIf0X1bA6SYxCKwYV8DEQq1p3q1UwDAqqRPQKFbA2IFzRpSmVsDFjzF3LdVWwHZPHhZqKVfA\u002fBhz1xKOV8C5\u002fIf024tXwEa28\u002f3UUFnAb\u002fCFyVTlWMDtnjws1BZYwPhT46Wb4FjAS1mGONYFVcAv3SQGge1XwFwgQfFjIFfA"},"marker":{"color":"#c8c8c8","size":6},"mode":"markers","name":"no biologicals","text":["Clear Pine Agronomy (MN)","Lake Green Grain & Supply (IN)","Willow Elm Agronomy (NE)","Lake Spring Ag Services (IN)","Meadow Maple Agronomy (IA)","Oak Willow Grain & Supply (MN)","Clear Spring Farm Supply (WI)","Stone Harvest Agronomy (IL)","Golden Oak Farm Supply (MN)","Green Harvest Ag Services (MN)","Lake Hill Ag Services (IL)","Maple Maple Agronomy (ND)","Oak Cedar Co-op (IA)","Bluff Spring Agronomy (IL)","Oak Harvest Farm Supply (IA)","River Lake Grain & Supply (WI)","Oak Maple Grain & Supply (MI)","Green Hill Agronomy (MN)","Lake Harvest Agronomy (IA)","Clear River Farm Supply (NE)","Cedar Oak Ag Services (OH)","Hill Hill Ag Services (MN)","Willow Prairie Farm Supply (SD)","Sun Hill Ag Partners (IL)","Elm Oak Grain & Supply (MO)","Hill River Co-op (MN)","Hill Elm Farm Supply (NE)","Maple Silver Grain & Supply (IA)","Willow Sun Farm Supply (IA)","Stone Green Grain & Supply (IL)","Cedar Hill Agronomy (MN)","Pine Silver Grain & Supply (OH)","Clear Prairie Farm Supply (WI)","Hill Elm Co-op (WI)","Green Oak Ag Services (WI)","Maple Sun Ag Partners (IA)","River Sun Ag Partners (MN)","Pine River Ag Services (MN)","Golden Meadow Agronomy (NE)","Lake Hill Farm Supply (NE)","Harvest Harvest Ag Partners (MN)","Meadow Spring Grain & Supply (NE)","Harvest Bluff Farm Supply (MI)","Maple Golden Co-op (MN)","Spring Elm Ag Services (IA)"],"type":"scattergeo"},{"hoverinfo":"text","lat":{"dtype":"f8","bdata":"845TdCQfRkC0yHa+n\u002fJCQIXrUbge1URAFK5H4XoURkAep+hILkdFQGb35GGh5kRAYVRSJ6CpRUBiodY078hHQKW9wRcm+0RAi2zn+6mRQ0ADCYofY6ZCQMPTK2UZmkRAMuauJeSLRECBlUOLbI9GQDj4wmSqiEVAKcsQx7pIREASFD\u002fG3B1EQPs6cM6I4kVAnRGlvcGXREAawFsgQZlGQJSHhVrTJERAPSzUmuY1RUBCPujZrOJFQArXo3A9gkNAS8gHPZsNQ0DKMsSxLoZGQOkmMQisvERA4C2QoPi5RkAUrkfhehxEQOXyH9JvZ0ZAayv2l91DREDChqdXyipCQGkAb4EEZUdAxLEubqNRRkCBBMWPMW9FQAaBlUOLlENAZ9XnaivORkAnwoanVzpEQHxhMlUwCkNAAG+BBMXPREDyQc9m1V9EQPMf0m9fd0ZAq8\u002fVVuxPRkAy5q4l5MtEQE+vlGWIW0JAlWWIY11URUA1XrpJDDJEQPH0SlmGuEJAbef7qfHSQ0AdWmQ7349DQEATYcPT80RAy6FFtvNtR0BPr5RliPNEQIofY+5a8kVAofgx5q4NREARNjy9Uk5IQHicoiO5HEdAZ0Rpb\u002fBdREDLEMe6uA1EQKH4MeauJUVAVcGopE54SEApXI\u002fC9WBGQOauJeSDfkRASFD8GHMXRkCOBvAWSEBFQCBj7lpC9kVAjSjtDb5QREBVMCqpE4BFQP+ye\u002fKwoEVAGlHaG3zBRkDgvg6cM9JFQM07TtGRnERAmggbnl6pQ0B\u002f+zpwzohEQC0hH\u002fRsrkRAIGPuWkK2Q0Bbsb\u002fsnvxEQAskKH6MkUNAMLsnDwsVRkDmriXkg05GQMrDQq1pfkdAXf5D+u0zQ0CcoiO5\u002fF9DQPMf0m9fd0VA"},"lon":{"dtype":"f8","bdata":"UI2XbhLLVsBGtvP91IBWwLKd76fGu1jAdEaU9gaPV8B0RpT2BvdYwFfsL7snC1fAKcsQx7pAV8BCYOXQIndZwNc07zhFe1fACmgibHiCV8A730+Nl25VwAWjkjoBBVnAMlUwKqmrVsD5MeauJeBUwMuhRbbzhVfApSxDHOtyVcAFNBE2PHFVwINRSZ2AllnAwoanV8pCVcBpb\u002fCFyehWwAN4CyQoNlbA5q4l5IO+V8CyLm6jATBXwGrecYqOXFTA5WGh1jRrVsAtQxzr4gpZwIqO5PIfyljAkst\u002fSL\u002fdV8A2PL1Slk1YwKyL22gAV1fAXynLEMc2V8B0tRX7y1pYwCgPC7Wm5VjAWYY41sWRV8Atsp3vpzZXwFZ9rrZih1XAfPKwUGu+V8DOiNLe4EdVwJqZmZmZzVjA9UpZhjjqV8DVCWgibChWwECk374OIFnAAAAAAABMWMCe76fGS7NZwDVeukkMrlbAqoJRSZ0cV8CCc0aU9tpVwPfkYaHWjFjAO99PjZeCVcDJdr6fGvNYwAwCK4cWrVfA0ETY8PQaWcAbnl4pyyBZwLbz\u002fdR4eVbAu7iNBvBWV8DuWkI+6JVXwMgHPZtVd1fA7Z48LNTiVMAhH\u002fRsVkFUwG8Sg8DKCVfA2IFzRpQ+WcAtsp3vp45WwLsnDwu1OlfApU5AE2GPV8CJQWDl0FpWwJtVn6utBFfAS+oENBHCVcB0JJf\u002fkK5XwEcDeAsksFfATRWMSuo0WcBBguLHmFtXwH3Qs1n1AVnAJJf\u002fkH7XWMAE54wo7WlWwOwvuycPZ1fAH4XrUbiWVcAj2\u002fl+auhWwGIQWDm00FjA8tJNYhB4VsBxGw3gLYRXwO2ePCzUIljAf\u002fs6cM5kVcDSAN4CCSJWwHctIR\u002f0TFfA"},"marker":{"cmax":0.6,"cmin":0,"color":{"dtype":"f8","bdata":"SgwCK4cWqT\u002fn+6nx0k3aP76fGi\u002fdJMY\u002fPzVeukkM2j\u002fXo3A9CtfDP4cW2c73U+c\u002fRIts5\u002fupwT8v3SQGgZXDPwaBlUOLbN8\u002f3SQGgZVD5z9KDAIrhxblPx+F61G4HsU\u002fuB6F61G45j\u002f+1HjpJjHoP3E9CtejcOU\u002fjZduEoPAyj9cj8L1KFznP0SLbOf7qeE\u002fj8L1KFyP6j8UrkfhehTeP7bz\u002fdR46cY\u002fCtejcD0K6z99PzVeuknkPyGwcmiR7eg\u002f46WbxCCw6j\u002fHSzeJQWDdP23n+6nx0tU\u002fiUFg5dAi2z\u002f0\u002fdR46SbBP76fGi\u002fdJOY\u002fZDvfT42X1j\u002f2KFyPwvXgPx1aZDvfT90\u002fUI2XbhKD4D8730+Nl26iP5HtfD81Xso\u002fO99PjZduwj+q8dJNYhDQP99PjZduEtM\u002fQmDl0CLb4T+yne+nxkvrP+XQItv5ftI\u002fUrgehetR0D8\u002fNV66SQziP7bz\u002fdR46d4\u002fexSuR+F63D8dWmQ730\u002ftPzEIrBxaZOM\u002fWmQ730+N6z956SYxCKy8P8P1KFyPwtU\u002fO99PjZduwj83iUFg5dDqP42XbhKDwOo\u002fDAIrhxbZ6j+HFtnO91PTPwIrhxbZzsc\u002fZmZmZmZm4j8Sg8DKoUXmP6JFtvP91Ng\u002f7nw\u002fNV666T9GtvP91HjhP4PAyqFFtts\u002fPQrXo3A9yj8CK4cW2c63Pw4tsp3vp94\u002fN4lBYOXQ6j+8dJMYBFbeP2iR7Xw\u002fNc4\u002fCtejcD0K4z9QjZduEoPsP8dLN4lBYN0\u002fUI2XbhKD2D+Nl24Sg8DSP65H4XoUruM\u002fJzEIrBxa1D+cxCCwcmixP5qZmZmZmdk\u002fTDeJQWDlwD9aZDvfT43fPzvfT42XbuI\u002fbef7qfHS6T9Ei2zn+6nlP5zEILByaNE\u002f"},"colorbar":{"len":0.6,"thickness":12,"tickformat":".0%","title":{"text":"biological\u003cbr\u003eshare"}},"colorscale":[[0,"#cce3fd"],[0.25,"#84b9f3"],[0.5,"#338ced"],[0.75,"#1b64be"],[1,"#0e3d7e"]],"line":{"color":"white","width":1},"size":{"dtype":"f8","bdata":"NmkuZHruKEC1F5sPQtQsQBosZ5uVgiZAzB85UqHIMkAONp\u002fMNhUlQISKsnOS+ylAuPyf6oWqMEAKv1KO964jQEEi7hmoXjFA\u002fr7VGOLbM0DsnhW28SsxQB\u002fKScaYUypALAmJ16P9MEBgTo8vqREvQN7osnHV0DBAsh96+yeRLECmwiMhs+k7QLQd59gBfilAKnVsIEnkLkAyHODxqOAzQMrZsFYKkydAat33Z65sMkCW+YUcwEgoQLUKdIsL0y1AMN1Z+L4fJUAs+Q2cu1kmQBKOQQGZLTJAAg2VpmztKEAjIFm2OkAsQPwb+DB6ZDNAiKUWZ\u002ft8NkA+rZ5LN1UwQEvovHHgozBA4UVJwG1dJUDAdtih+8UuQEwWbCBHfilAiIpbdmUhJ0DZRbAlsJMvQNeYerrPXShAiKQTzVZMMEAC0hT6ajklQAAAAAAAgEFAV3x2lXCiLkAbnuHtFfUlQOJT4ja3XDVAohRbhsIeKUDwDQkBmeMzQHIEyYwVYyZAYEBcFAP0JEBhJiHY+ekrQKqrBXwCQylAolL6inrwMEAXHKh\u002f6goxQNovCVemOCVAd\u002f9qEQKeLEAI\u002f7rHVWwoQO5FXWccxi1A\u002f2cQm58DJUC3V6Pjc8kzQInMwCipOitAFnMQDHW8MkAon4Pt3y8wQIv6\u002fwuubSVAfiddKNiDLUDMyKtZBwwlQGTtzK0HZyxAp0rurbxbJ0AxAldHeOsoQHktxIhIwj9AH1k7q\u002fmiL0BdtFPBzmYuQK6hevG4qzRALnKQbtgEJUAPyyQxuiotQAbVMMrvXSdAnM9nxoM6J0B2MpOKOqgmQC48RAWV8iZAY0rXljl4LEBDwV31BfAoQOiKNS7VwCZAPKoWuNV8MkCCYAfc+qQzQLSO\u002fHVEUCJA"}},"mode":"markers","name":"buys biologicals","text":["Willow Silver Farm Supply (WI)\u003cbr\u003ebiological share: 5%\u003cbr\u003erevenue on paired products: $181,965","Spring Cedar Agronomy (IL)\u003cbr\u003ebiological share: 41%\u003cbr\u003erevenue on paired products: $334,854","Golden Prairie Farm Supply (NE)\u003cbr\u003ebiological share: 17%\u003cbr\u003erevenue on paired products: $110,279","Spring Prairie Co-op (IA)\u003cbr\u003ebiological share: 41%\u003cbr\u003erevenue on paired products: $845,762","Stone Golden Farm Supply (NE)\u003cbr\u003ebiological share: 16%\u003cbr\u003erevenue on paired products: $76,391","Cedar Oak Ag Partners (IA)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $218,642","Stone Bluff Ag Services (IA)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $569,098","Silver Golden Farm Supply (ND)\u003cbr\u003ebiological share: 15%\u003cbr\u003erevenue on paired products: $49,187","Stone Clear Grain & Supply (IA)\u003cbr\u003ebiological share: 49%\u003cbr\u003erevenue on paired products: $654,969","Silver Cedar Ag Partners (MO)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $1,007,147","Lake Golden Co-op (IN)\u003cbr\u003ebiological share: 66%\u003cbr\u003erevenue on paired products: $630,184","Stone Meadow Grain & Supply (NE)\u003cbr\u003ebiological share: 16%\u003cbr\u003erevenue on paired products: $231,370","Silver Clear Co-op (IL)\u003cbr\u003ebiological share: 71%\u003cbr\u003erevenue on paired products: $607,971","Lake Silver Grain & Supply (MI)\u003cbr\u003ebiological share: 76%\u003cbr\u003erevenue on paired products: $443,649","Bluff Lake Grain & Supply (IA)\u003cbr\u003ebiological share: 67%\u003cbr\u003erevenue on paired products: $586,856","Elm Bluff Ag Services (IL)\u003cbr\u003ebiological share: 21%\u003cbr\u003erevenue on paired products: $323,121","Bluff Cedar Ag Partners (IL)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $2,663,864","Sun Pine Grain & Supply (SD)\u003cbr\u003ebiological share: 55%\u003cbr\u003erevenue on paired products: $201,109","Cedar Elm Co-op (IN)\u003cbr\u003ebiological share: 83%\u003cbr\u003erevenue on paired products: $434,483","Maple Maple Ag Services (WI)\u003cbr\u003ebiological share: 47%\u003cbr\u003erevenue on paired products: $1,010,072","Clear Willow Co-op (IL)\u003cbr\u003ebiological share: 18%\u003cbr\u003erevenue on paired products: $139,587","Golden Clear Farm Supply (IA)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $794,989","Clear Green Agronomy (IA)\u003cbr\u003ebiological share: 63%\u003cbr\u003erevenue on paired products: $161,051","Maple Bluff Grain & Supply (OH)\u003cbr\u003ebiological share: 78%\u003cbr\u003erevenue on paired products: $381,310","Hill Stone Co-op (MO)\u003cbr\u003ebiological share: 83%\u003cbr\u003erevenue on paired products: $77,281","Stone Spring Co-op (SD)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $106,182","Lake Willow Farm Supply (NE)\u003cbr\u003ebiological share: 34%\u003cbr\u003erevenue on paired products: $761,064","Elm Clear Ag Partners (MN)\u003cbr\u003ebiological share: 42%\u003cbr\u003erevenue on paired products: $181,828","Golden Harvest Grain & Supply (NE)\u003cbr\u003ebiological share: 13%\u003cbr\u003erevenue on paired products: $309,249","Meadow Pine Ag Services (MN)\u003cbr\u003ebiological share: 69%\u003cbr\u003erevenue on paired products: $935,408","Oak Lake Agronomy (IL)\u003cbr\u003ebiological share: 35%\u003cbr\u003erevenue on paired products: $1,461,122","Pine Pine Co-op (KS)\u003cbr\u003ebiological share: 53%\u003cbr\u003erevenue on paired products: $530,536","Silver Prairie Co-op (ND)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $566,045","Meadow Sun Grain & Supply (MN)\u003cbr\u003ebiological share: 52%\u003cbr\u003erevenue on paired products: $82,597","Clear Prairie Grain & Supply (IA)\u003cbr\u003ebiological share: 4%\u003cbr\u003erevenue on paired products: $428,415","Willow River Co-op (OH)\u003cbr\u003ebiological share: 21%\u003cbr\u003erevenue on paired products: $201,146","Pine Lake Co-op (MN)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $126,943","Willow River Ag Services (IN)\u003cbr\u003ebiological share: 25%\u003cbr\u003erevenue on paired products: $470,445","Willow Pine Farm Supply (KS)\u003cbr\u003ebiological share: 30%\u003cbr\u003erevenue on paired products: $163,638","Elm River Farm Supply (IA)\u003cbr\u003ebiological share: 56%\u003cbr\u003erevenue on paired products: $526,601","Stone Willow Farm Supply (IN)\u003cbr\u003ebiological share: 85%\u003cbr\u003erevenue on paired products: $79,472","Oak Green Co-op (SD)\u003cbr\u003ebiological share: 29%\u003cbr\u003erevenue on paired products: $4,775,293","Harvest Meadow Farm Supply (SD)\u003cbr\u003ebiological share: 26%\u003cbr\u003erevenue on paired products: $421,352","Clear Silver Ag Partners (NE)\u003cbr\u003ebiological share: 56%\u003cbr\u003erevenue on paired products: $96,419","Golden Harvest Agronomy (MO)\u003cbr\u003ebiological share: 48%\u003cbr\u003erevenue on paired products: $1,256,389","Hill Clear Co-op (IA)\u003cbr\u003ebiological share: 44%\u003cbr\u003erevenue on paired products: $188,298","Cedar Pine Ag Services (IN)\u003cbr\u003ebiological share: 92%\u003cbr\u003erevenue on paired products: $1,011,873","River Prairie Co-op (KS)\u003cbr\u003ebiological share: 61%\u003cbr\u003erevenue on paired products: $107,113","Sun Green Ag Partners (IN)\u003cbr\u003ebiological share: 86%\u003cbr\u003erevenue on paired products: $73,619","Green Prairie Agronomy (KS)\u003cbr\u003ebiological share: 11%\u003cbr\u003erevenue on paired products: $294,799","Spring Silver Grain & Supply (IA)\u003cbr\u003ebiological share: 34%\u003cbr\u003erevenue on paired products: $193,124","Golden Pine Grain & Supply (ND)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $601,730","River Willow Agronomy (SD)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $614,299","Bluff Sun Agronomy (WI)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $79,406","Oak Stone Ag Partners (MO)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $325,352","Spring Lake Co-op (MN)\u003cbr\u003ebiological share: 30%\u003cbr\u003erevenue on paired products: $165,434","Golden Cedar Farm Supply (MN)\u003cbr\u003ebiological share: 19%\u003cbr\u003erevenue on paired products: $378,879","Spring Clear Agronomy (OH)\u003cbr\u003ebiological share: 57%\u003cbr\u003erevenue on paired products: $74,916","Harvest Pine Agronomy (OH)\u003cbr\u003ebiological share: 70%\u003cbr\u003erevenue on paired products: $995,901","Bluff Pine Agronomy (IA)\u003cbr\u003ebiological share: 39%\u003cbr\u003erevenue on paired products: $266,494","Elm Golden Ag Partners (ND)\u003cbr\u003ebiological share: 80%\u003cbr\u003erevenue on paired products: $838,950","River Silver Ag Services (WI)\u003cbr\u003ebiological share: 55%\u003cbr\u003erevenue on paired products: $514,082","Meadow Elm Ag Partners (IA)\u003cbr\u003ebiological share: 43%\u003cbr\u003erevenue on paired products: $84,027","Golden Hill Co-op (MN)\u003cbr\u003ebiological share: 20%\u003cbr\u003erevenue on paired products: $366,546","Oak Hill Ag Services (WI)\u003cbr\u003ebiological share: 9%\u003cbr\u003erevenue on paired products: $75,619","Pine Lake Agronomy (MN)\u003cbr\u003ebiological share: 48%\u003cbr\u003erevenue on paired products: $315,862","Clear Hill Ag Services (IL)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $133,359","Green Green Ag Services (IA)\u003cbr\u003ebiological share: 47%\u003cbr\u003erevenue on paired products: $181,574","Pine Prairie Co-op (IA)\u003cbr\u003ebiological share: 24%\u003cbr\u003erevenue on paired products: $3,733,768","Pine Pine Ag Services (ND)\u003cbr\u003ebiological share: 60%\u003cbr\u003erevenue on paired products: $473,647","Oak Silver Ag Partners (IA)\u003cbr\u003ebiological share: 89%\u003cbr\u003erevenue on paired products: $409,634","Clear Cedar Ag Services (NE)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $1,138,338","Harvest Golden Ag Services (NE)\u003cbr\u003ebiological share: 38%\u003cbr\u003erevenue on paired products: $75,018","Elm Bluff Farm Supply (IL)\u003cbr\u003ebiological share: 29%\u003cbr\u003erevenue on paired products: $350,282","Willow Clear Co-op (IA)\u003cbr\u003ebiological share: 62%\u003cbr\u003erevenue on paired products: $133,604","Cedar Willow Grain & Supply (IN)\u003cbr\u003ebiological share: 32%\u003cbr\u003erevenue on paired products: $129,686","Oak Harvest Co-op (IA)\u003cbr\u003ebiological share: 7%\u003cbr\u003erevenue on paired products: $114,123","Elm Golden Ag Services (KS)\u003cbr\u003ebiological share: 40%\u003cbr\u003erevenue on paired products: $121,909","Elm Maple Agronomy (WI)\u003cbr\u003ebiological share: 13%\u003cbr\u003erevenue on paired products: $318,815","Prairie Harvest Agronomy (MN)\u003cbr\u003ebiological share: 49%\u003cbr\u003erevenue on paired products: $182,166","Lake Oak Grain & Supply (MN)\u003cbr\u003ebiological share: 58%\u003cbr\u003erevenue on paired products: $116,671","Golden Clear Ag Services (IN)\u003cbr\u003ebiological share: 81%\u003cbr\u003erevenue on paired products: $803,795","Golden Clear Grain & Supply (IN)\u003cbr\u003ebiological share: 68%\u003cbr\u003erevenue on paired products: $973,832","Prairie Bluff Ag Services (IA)\u003cbr\u003ebiological share: 27%\u003cbr\u003erevenue on paired products: $28,333"],"type":"scattergeo"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"geo":{"scope":"usa","showsubunits":true,"subunitcolor":"#cfcfcf","showcountries":true,"countrycolor":"#7a7a7a","showcoastlines":true,"coastlinecolor":"#7a7a7a","showland":true,"landcolor":"white","showlakes":false},"title":{"font":{"size":15,"color":"#191919"},"text":"Biological share by retailer (dot size = revenue on paired products; hover for details)","x":0.01},"margin":{"l":0,"r":0,"t":50,"b":0},"legend":{"orientation":"h","x":0.01,"y":0.02},"font":{"color":"#666666"},"height":560,"paper_bgcolor":"white"},                        {"responsive": true}                    )                };            </script>        </div></div></div></div>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="0bdb7326-710e-4075-be5f-de416c63bca6" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0bdb7326-710e-4075-be5f-de416c63bca6")) {                    Plotly.newPlot(                        "0bdb7326-710e-4075-be5f-de416c63bca6",                        [{"hoverinfo":"text","lat":{"dtype":"f8","bdata":"ZF3cRgP4RUDsUbgeheNDQPjCZKpg3ERABTQRNjytQ0AAAAAAAIhFQBBYObTIJkdAP1dbsb+URkARNjy9UoZDQBUdyeU\u002fNEdAfoy5awk5RkCpE9BE2HhDQEOtad5xWkdAIR\u002f0bFZVRUBUdCSX\u002fwhEQMdLN4lByERAtTf4wmRCRkDpSC7\u002fIdVFQJF++zpwjkZAOiNKe4OvREBkXdxGA\u002fhEQCsYldQJEERA0ZFc\u002fkPCRkC30QDeAklGQO58PzVeOkRAkKD4MeaOQUCZu5aQD2JGQMHKoUW2a0VA3GgAb4EURUCh+DHmri1FQJT2Bl+YpENA5IOezaovR0Ck374OnGtEQH\u002f7OnDOoEZA7Q2+MJnCRUAXt9EA3npGQJOpglFJ\u002fURAuB6F61EAR0D7OnDOiBJGQEtZhjjWfURAxyk6ksufREDWxW00gC9HQILix5i7lkRAPzVeuklkRUB3vp8aL81GQH9qvHSTEEVA"},"lon":{"dtype":"f8","bdata":"ZapgVFLvV8A51sVtNEhVwPs6cM6I3ljA\u002fYf029dBVcAzxLEubr9XwHsUrkfh+lfAeVioNc0HVsD3Bl+YTH1WwMHKoUW2J1fAf2q8dJMcWMAijnVxG51WwGRd3EYDkFjAjSjtDb4YV8CASL99HThWwL7BFyZTPVfAP8bctYQkV8C1N\u002fjCZFZVwE2EDU+v7FfAcM6I0t7EV8ALtaZ5x3FYwLgehetR5FTA3gIJih\u002fXV8CNKO0NvuhYwJT2Bl+YLFbAm+Ydp+isVsDXNO84Rd9XwI2XbhKDSFnArkfhehSCV8CcoiO5\u002fMNWwCS5\u002fIf0X1bA6SYxCKwYV8DEQq1p3q1UwDAqqRPQKFbA2IFzRpSmVsDFjzF3LdVWwHZPHhZqKVfA\u002fBhz1xKOV8C5\u002fIf024tXwEa28\u002f3UUFnAb\u002fCFyVTlWMDtnjws1BZYwPhT46Wb4FjAS1mGONYFVcAv3SQGge1XwFwgQfFjIFfA"},"marker":{"color":"#c8c8c8","size":6},"mode":"markers","name":"no biologicals","text":["Clear Pine Agronomy (MN)","Lake Green Grain & Supply (IN)","Willow Elm Agronomy (NE)","Lake Spring Ag Services (IN)","Meadow Maple Agronomy (IA)","Oak Willow Grain & Supply (MN)","Clear Spring Farm Supply (WI)","Stone Harvest Agronomy (IL)","Golden Oak Farm Supply (MN)","Green Harvest Ag Services (MN)","Lake Hill Ag Services (IL)","Maple Maple Agronomy (ND)","Oak Cedar Co-op (IA)","Bluff Spring Agronomy (IL)","Oak Harvest Farm Supply (IA)","River Lake Grain & Supply (WI)","Oak Maple Grain & Supply (MI)","Green Hill Agronomy (MN)","Lake Harvest Agronomy (IA)","Clear River Farm Supply (NE)","Cedar Oak Ag Services (OH)","Hill Hill Ag Services (MN)","Willow Prairie Farm Supply (SD)","Sun Hill Ag Partners (IL)","Elm Oak Grain & Supply (MO)","Hill River Co-op (MN)","Hill Elm Farm Supply (NE)","Maple Silver Grain & Supply (IA)","Willow Sun Farm Supply (IA)","Stone Green Grain & Supply (IL)","Cedar Hill Agronomy (MN)","Pine Silver Grain & Supply (OH)","Clear Prairie Farm Supply (WI)","Hill Elm Co-op (WI)","Green Oak Ag Services (WI)","Maple Sun Ag Partners (IA)","River Sun Ag Partners (MN)","Pine River Ag Services (MN)","Golden Meadow Agronomy (NE)","Lake Hill Farm Supply (NE)","Harvest Harvest Ag Partners (MN)","Meadow Spring Grain & Supply (NE)","Harvest Bluff Farm Supply (MI)","Maple Golden Co-op (MN)","Spring Elm Ag Services (IA)"],"type":"scattergeo"},{"hoverinfo":"text","lat":{"dtype":"f8","bdata":"845TdCQfRkC0yHa+n\u002fJCQIXrUbge1URAFK5H4XoURkAep+hILkdFQGb35GGh5kRAYVRSJ6CpRUBiodY078hHQKW9wRcm+0RAi2zn+6mRQ0ADCYofY6ZCQMPTK2UZmkRAMuauJeSLRECBlUOLbI9GQDj4wmSqiEVAKcsQx7pIREASFD\u002fG3B1EQPs6cM6I4kVAnRGlvcGXREAawFsgQZlGQJSHhVrTJERAPSzUmuY1RUBCPujZrOJFQArXo3A9gkNAS8gHPZsNQ0DKMsSxLoZGQOkmMQisvERA4C2QoPi5RkAUrkfhehxEQOXyH9JvZ0ZAayv2l91DREDChqdXyipCQGkAb4EEZUdAxLEubqNRRkCBBMWPMW9FQAaBlUOLlENAZ9XnaivORkAnwoanVzpEQHxhMlUwCkNAAG+BBMXPREDyQc9m1V9EQPMf0m9fd0ZAq8\u002fVVuxPRkAy5q4l5MtEQE+vlGWIW0JAlWWIY11URUA1XrpJDDJEQPH0SlmGuEJAbef7qfHSQ0AdWmQ7349DQEATYcPT80RAy6FFtvNtR0BPr5RliPNEQIofY+5a8kVAofgx5q4NREARNjy9Uk5IQHicoiO5HEdAZ0Rpb\u002fBdREDLEMe6uA1EQKH4MeauJUVAVcGopE54SEApXI\u002fC9WBGQOauJeSDfkRASFD8GHMXRkCOBvAWSEBFQCBj7lpC9kVAjSjtDb5QREBVMCqpE4BFQP+ye\u002fKwoEVAGlHaG3zBRkDgvg6cM9JFQM07TtGRnERAmggbnl6pQ0B\u002f+zpwzohEQC0hH\u002fRsrkRAIGPuWkK2Q0Bbsb\u002fsnvxEQAskKH6MkUNAMLsnDwsVRkDmriXkg05GQMrDQq1pfkdAXf5D+u0zQ0CcoiO5\u002fF9DQPMf0m9fd0VA"},"lon":{"dtype":"f8","bdata":"UI2XbhLLVsBGtvP91IBWwLKd76fGu1jAdEaU9gaPV8B0RpT2BvdYwFfsL7snC1fAKcsQx7pAV8BCYOXQIndZwNc07zhFe1fACmgibHiCV8A730+Nl25VwAWjkjoBBVnAMlUwKqmrVsD5MeauJeBUwMuhRbbzhVfApSxDHOtyVcAFNBE2PHFVwINRSZ2AllnAwoanV8pCVcBpb\u002fCFyehWwAN4CyQoNlbA5q4l5IO+V8CyLm6jATBXwGrecYqOXFTA5WGh1jRrVsAtQxzr4gpZwIqO5PIfyljAkst\u002fSL\u002fdV8A2PL1Slk1YwKyL22gAV1fAXynLEMc2V8B0tRX7y1pYwCgPC7Wm5VjAWYY41sWRV8Atsp3vpzZXwFZ9rrZih1XAfPKwUGu+V8DOiNLe4EdVwJqZmZmZzVjA9UpZhjjqV8DVCWgibChWwECk374OIFnAAAAAAABMWMCe76fGS7NZwDVeukkMrlbAqoJRSZ0cV8CCc0aU9tpVwPfkYaHWjFjAO99PjZeCVcDJdr6fGvNYwAwCK4cWrVfA0ETY8PQaWcAbnl4pyyBZwLbz\u002fdR4eVbAu7iNBvBWV8DuWkI+6JVXwMgHPZtVd1fA7Z48LNTiVMAhH\u002fRsVkFUwG8Sg8DKCVfA2IFzRpQ+WcAtsp3vp45WwLsnDwu1OlfApU5AE2GPV8CJQWDl0FpWwJtVn6utBFfAS+oENBHCVcB0JJf\u002fkK5XwEcDeAsksFfATRWMSuo0WcBBguLHmFtXwH3Qs1n1AVnAJJf\u002fkH7XWMAE54wo7WlWwOwvuycPZ1fAH4XrUbiWVcAj2\u002fl+auhWwGIQWDm00FjA8tJNYhB4VsBxGw3gLYRXwO2ePCzUIljAf\u002fs6cM5kVcDSAN4CCSJWwHctIR\u002f0TFfA"},"marker":{"cmax":0.6,"cmin":0,"color":{"dtype":"f8","bdata":"SgwCK4cWqT\u002fn+6nx0k3aP76fGi\u002fdJMY\u002fPzVeukkM2j\u002fXo3A9CtfDP4cW2c73U+c\u002fRIts5\u002fupwT8v3SQGgZXDPwaBlUOLbN8\u002f3SQGgZVD5z9KDAIrhxblPx+F61G4HsU\u002fuB6F61G45j\u002f+1HjpJjHoP3E9CtejcOU\u002fjZduEoPAyj9cj8L1KFznP0SLbOf7qeE\u002fj8L1KFyP6j8UrkfhehTeP7bz\u002fdR46cY\u002fCtejcD0K6z99PzVeuknkPyGwcmiR7eg\u002f46WbxCCw6j\u002fHSzeJQWDdP23n+6nx0tU\u002fiUFg5dAi2z\u002f0\u002fdR46SbBP76fGi\u002fdJOY\u002fZDvfT42X1j\u002f2KFyPwvXgPx1aZDvfT90\u002fUI2XbhKD4D8730+Nl26iP5HtfD81Xso\u002fO99PjZduwj+q8dJNYhDQP99PjZduEtM\u002fQmDl0CLb4T+yne+nxkvrP+XQItv5ftI\u002fUrgehetR0D8\u002fNV66SQziP7bz\u002fdR46d4\u002fexSuR+F63D8dWmQ730\u002ftPzEIrBxaZOM\u002fWmQ730+N6z956SYxCKy8P8P1KFyPwtU\u002fO99PjZduwj83iUFg5dDqP42XbhKDwOo\u002fDAIrhxbZ6j+HFtnO91PTPwIrhxbZzsc\u002fZmZmZmZm4j8Sg8DKoUXmP6JFtvP91Ng\u002f7nw\u002fNV666T9GtvP91HjhP4PAyqFFtts\u002fPQrXo3A9yj8CK4cW2c63Pw4tsp3vp94\u002fN4lBYOXQ6j+8dJMYBFbeP2iR7Xw\u002fNc4\u002fCtejcD0K4z9QjZduEoPsP8dLN4lBYN0\u002fUI2XbhKD2D+Nl24Sg8DSP65H4XoUruM\u002fJzEIrBxa1D+cxCCwcmixP5qZmZmZmdk\u002fTDeJQWDlwD9aZDvfT43fPzvfT42XbuI\u002fbef7qfHS6T9Ei2zn+6nlP5zEILByaNE\u002f"},"colorbar":{"len":0.6,"thickness":12,"tickformat":".0%","title":{"text":"biological\u003cbr\u003eshare"}},"colorscale":[[0,"#cce3fd"],[0.25,"#84b9f3"],[0.5,"#338ced"],[0.75,"#1b64be"],[1,"#0e3d7e"]],"line":{"color":"white","width":1},"size":{"dtype":"f8","bdata":"NmkuZHruKEC1F5sPQtQsQBosZ5uVgiZAzB85UqHIMkAONp\u002fMNhUlQISKsnOS+ylAuPyf6oWqMEAKv1KO964jQEEi7hmoXjFA\u002fr7VGOLbM0DsnhW28SsxQB\u002fKScaYUypALAmJ16P9MEBgTo8vqREvQN7osnHV0DBAsh96+yeRLECmwiMhs+k7QLQd59gBfilAKnVsIEnkLkAyHODxqOAzQMrZsFYKkydAat33Z65sMkCW+YUcwEgoQLUKdIsL0y1AMN1Z+L4fJUAs+Q2cu1kmQBKOQQGZLTJAAg2VpmztKEAjIFm2OkAsQPwb+DB6ZDNAiKUWZ\u002ft8NkA+rZ5LN1UwQEvovHHgozBA4UVJwG1dJUDAdtih+8UuQEwWbCBHfilAiIpbdmUhJ0DZRbAlsJMvQNeYerrPXShAiKQTzVZMMEAC0hT6ajklQAAAAAAAgEFAV3x2lXCiLkAbnuHtFfUlQOJT4ja3XDVAohRbhsIeKUDwDQkBmeMzQHIEyYwVYyZAYEBcFAP0JEBhJiHY+ekrQKqrBXwCQylAolL6inrwMEAXHKh\u002f6goxQNovCVemOCVAd\u002f9qEQKeLEAI\u002f7rHVWwoQO5FXWccxi1A\u002f2cQm58DJUC3V6Pjc8kzQInMwCipOitAFnMQDHW8MkAon4Pt3y8wQIv6\u002fwuubSVAfiddKNiDLUDMyKtZBwwlQGTtzK0HZyxAp0rurbxbJ0AxAldHeOsoQHktxIhIwj9AH1k7q\u002fmiL0BdtFPBzmYuQK6hevG4qzRALnKQbtgEJUAPyyQxuiotQAbVMMrvXSdAnM9nxoM6J0B2MpOKOqgmQC48RAWV8iZAY0rXljl4LEBDwV31BfAoQOiKNS7VwCZAPKoWuNV8MkCCYAfc+qQzQLSO\u002fHVEUCJA"}},"mode":"markers","name":"buys biologicals","text":["Willow Silver Farm Supply (WI)\u003cbr\u003ebiological share: 5%\u003cbr\u003erevenue on paired products: $181,965","Spring Cedar Agronomy (IL)\u003cbr\u003ebiological share: 41%\u003cbr\u003erevenue on paired products: $334,854","Golden Prairie Farm Supply (NE)\u003cbr\u003ebiological share: 17%\u003cbr\u003erevenue on paired products: $110,279","Spring Prairie Co-op (IA)\u003cbr\u003ebiological share: 41%\u003cbr\u003erevenue on paired products: $845,762","Stone Golden Farm Supply (NE)\u003cbr\u003ebiological share: 16%\u003cbr\u003erevenue on paired products: $76,391","Cedar Oak Ag Partners (IA)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $218,642","Stone Bluff Ag Services (IA)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $569,098","Silver Golden Farm Supply (ND)\u003cbr\u003ebiological share: 15%\u003cbr\u003erevenue on paired products: $49,187","Stone Clear Grain & Supply (IA)\u003cbr\u003ebiological share: 49%\u003cbr\u003erevenue on paired products: $654,969","Silver Cedar Ag Partners (MO)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $1,007,147","Lake Golden Co-op (IN)\u003cbr\u003ebiological share: 66%\u003cbr\u003erevenue on paired products: $630,184","Stone Meadow Grain & Supply (NE)\u003cbr\u003ebiological share: 16%\u003cbr\u003erevenue on paired products: $231,370","Silver Clear Co-op (IL)\u003cbr\u003ebiological share: 71%\u003cbr\u003erevenue on paired products: $607,971","Lake Silver Grain & Supply (MI)\u003cbr\u003ebiological share: 76%\u003cbr\u003erevenue on paired products: $443,649","Bluff Lake Grain & Supply (IA)\u003cbr\u003ebiological share: 67%\u003cbr\u003erevenue on paired products: $586,856","Elm Bluff Ag Services (IL)\u003cbr\u003ebiological share: 21%\u003cbr\u003erevenue on paired products: $323,121","Bluff Cedar Ag Partners (IL)\u003cbr\u003ebiological share: 73%\u003cbr\u003erevenue on paired products: $2,663,864","Sun Pine Grain & Supply (SD)\u003cbr\u003ebiological share: 55%\u003cbr\u003erevenue on paired products: $201,109","Cedar Elm Co-op (IN)\u003cbr\u003ebiological share: 83%\u003cbr\u003erevenue on paired products: $434,483","Maple Maple Ag Services (WI)\u003cbr\u003ebiological share: 47%\u003cbr\u003erevenue on paired products: $1,010,072","Clear Willow Co-op (IL)\u003cbr\u003ebiological share: 18%\u003cbr\u003erevenue on paired products: $139,587","Golden Clear Farm Supply (IA)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $794,989","Clear Green Agronomy (IA)\u003cbr\u003ebiological share: 63%\u003cbr\u003erevenue on paired products: $161,051","Maple Bluff Grain & Supply (OH)\u003cbr\u003ebiological share: 78%\u003cbr\u003erevenue on paired products: $381,310","Hill Stone Co-op (MO)\u003cbr\u003ebiological share: 83%\u003cbr\u003erevenue on paired products: $77,281","Stone Spring Co-op (SD)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $106,182","Lake Willow Farm Supply (NE)\u003cbr\u003ebiological share: 34%\u003cbr\u003erevenue on paired products: $761,064","Elm Clear Ag Partners (MN)\u003cbr\u003ebiological share: 42%\u003cbr\u003erevenue on paired products: $181,828","Golden Harvest Grain & Supply (NE)\u003cbr\u003ebiological share: 13%\u003cbr\u003erevenue on paired products: $309,249","Meadow Pine Ag Services (MN)\u003cbr\u003ebiological share: 69%\u003cbr\u003erevenue on paired products: $935,408","Oak Lake Agronomy (IL)\u003cbr\u003ebiological share: 35%\u003cbr\u003erevenue on paired products: $1,461,122","Pine Pine Co-op (KS)\u003cbr\u003ebiological share: 53%\u003cbr\u003erevenue on paired products: $530,536","Silver Prairie Co-op (ND)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $566,045","Meadow Sun Grain & Supply (MN)\u003cbr\u003ebiological share: 52%\u003cbr\u003erevenue on paired products: $82,597","Clear Prairie Grain & Supply (IA)\u003cbr\u003ebiological share: 4%\u003cbr\u003erevenue on paired products: $428,415","Willow River Co-op (OH)\u003cbr\u003ebiological share: 21%\u003cbr\u003erevenue on paired products: $201,146","Pine Lake Co-op (MN)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $126,943","Willow River Ag Services (IN)\u003cbr\u003ebiological share: 25%\u003cbr\u003erevenue on paired products: $470,445","Willow Pine Farm Supply (KS)\u003cbr\u003ebiological share: 30%\u003cbr\u003erevenue on paired products: $163,638","Elm River Farm Supply (IA)\u003cbr\u003ebiological share: 56%\u003cbr\u003erevenue on paired products: $526,601","Stone Willow Farm Supply (IN)\u003cbr\u003ebiological share: 85%\u003cbr\u003erevenue on paired products: $79,472","Oak Green Co-op (SD)\u003cbr\u003ebiological share: 29%\u003cbr\u003erevenue on paired products: $4,775,293","Harvest Meadow Farm Supply (SD)\u003cbr\u003ebiological share: 26%\u003cbr\u003erevenue on paired products: $421,352","Clear Silver Ag Partners (NE)\u003cbr\u003ebiological share: 56%\u003cbr\u003erevenue on paired products: $96,419","Golden Harvest Agronomy (MO)\u003cbr\u003ebiological share: 48%\u003cbr\u003erevenue on paired products: $1,256,389","Hill Clear Co-op (IA)\u003cbr\u003ebiological share: 44%\u003cbr\u003erevenue on paired products: $188,298","Cedar Pine Ag Services (IN)\u003cbr\u003ebiological share: 92%\u003cbr\u003erevenue on paired products: $1,011,873","River Prairie Co-op (KS)\u003cbr\u003ebiological share: 61%\u003cbr\u003erevenue on paired products: $107,113","Sun Green Ag Partners (IN)\u003cbr\u003ebiological share: 86%\u003cbr\u003erevenue on paired products: $73,619","Green Prairie Agronomy (KS)\u003cbr\u003ebiological share: 11%\u003cbr\u003erevenue on paired products: $294,799","Spring Silver Grain & Supply (IA)\u003cbr\u003ebiological share: 34%\u003cbr\u003erevenue on paired products: $193,124","Golden Pine Grain & Supply (ND)\u003cbr\u003ebiological share: 14%\u003cbr\u003erevenue on paired products: $601,730","River Willow Agronomy (SD)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $614,299","Bluff Sun Agronomy (WI)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $79,406","Oak Stone Ag Partners (MO)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $325,352","Spring Lake Co-op (MN)\u003cbr\u003ebiological share: 30%\u003cbr\u003erevenue on paired products: $165,434","Golden Cedar Farm Supply (MN)\u003cbr\u003ebiological share: 19%\u003cbr\u003erevenue on paired products: $378,879","Spring Clear Agronomy (OH)\u003cbr\u003ebiological share: 57%\u003cbr\u003erevenue on paired products: $74,916","Harvest Pine Agronomy (OH)\u003cbr\u003ebiological share: 70%\u003cbr\u003erevenue on paired products: $995,901","Bluff Pine Agronomy (IA)\u003cbr\u003ebiological share: 39%\u003cbr\u003erevenue on paired products: $266,494","Elm Golden Ag Partners (ND)\u003cbr\u003ebiological share: 80%\u003cbr\u003erevenue on paired products: $838,950","River Silver Ag Services (WI)\u003cbr\u003ebiological share: 55%\u003cbr\u003erevenue on paired products: $514,082","Meadow Elm Ag Partners (IA)\u003cbr\u003ebiological share: 43%\u003cbr\u003erevenue on paired products: $84,027","Golden Hill Co-op (MN)\u003cbr\u003ebiological share: 20%\u003cbr\u003erevenue on paired products: $366,546","Oak Hill Ag Services (WI)\u003cbr\u003ebiological share: 9%\u003cbr\u003erevenue on paired products: $75,619","Pine Lake Agronomy (MN)\u003cbr\u003ebiological share: 48%\u003cbr\u003erevenue on paired products: $315,862","Clear Hill Ag Services (IL)\u003cbr\u003ebiological share: 84%\u003cbr\u003erevenue on paired products: $133,359","Green Green Ag Services (IA)\u003cbr\u003ebiological share: 47%\u003cbr\u003erevenue on paired products: $181,574","Pine Prairie Co-op (IA)\u003cbr\u003ebiological share: 24%\u003cbr\u003erevenue on paired products: $3,733,768","Pine Pine Ag Services (ND)\u003cbr\u003ebiological share: 60%\u003cbr\u003erevenue on paired products: $473,647","Oak Silver Ag Partners (IA)\u003cbr\u003ebiological share: 89%\u003cbr\u003erevenue on paired products: $409,634","Clear Cedar Ag Services (NE)\u003cbr\u003ebiological share: 46%\u003cbr\u003erevenue on paired products: $1,138,338","Harvest Golden Ag Services (NE)\u003cbr\u003ebiological share: 38%\u003cbr\u003erevenue on paired products: $75,018","Elm Bluff Farm Supply (IL)\u003cbr\u003ebiological share: 29%\u003cbr\u003erevenue on paired products: $350,282","Willow Clear Co-op (IA)\u003cbr\u003ebiological share: 62%\u003cbr\u003erevenue on paired products: $133,604","Cedar Willow Grain & Supply (IN)\u003cbr\u003ebiological share: 32%\u003cbr\u003erevenue on paired products: $129,686","Oak Harvest Co-op (IA)\u003cbr\u003ebiological share: 7%\u003cbr\u003erevenue on paired products: $114,123","Elm Golden Ag Services (KS)\u003cbr\u003ebiological share: 40%\u003cbr\u003erevenue on paired products: $121,909","Elm Maple Agronomy (WI)\u003cbr\u003ebiological share: 13%\u003cbr\u003erevenue on paired products: $318,815","Prairie Harvest Agronomy (MN)\u003cbr\u003ebiological share: 49%\u003cbr\u003erevenue on paired products: $182,166","Lake Oak Grain & Supply (MN)\u003cbr\u003ebiological share: 58%\u003cbr\u003erevenue on paired products: $116,671","Golden Clear Ag Services (IN)\u003cbr\u003ebiological share: 81%\u003cbr\u003erevenue on paired products: $803,795","Golden Clear Grain & Supply (IN)\u003cbr\u003ebiological share: 68%\u003cbr\u003erevenue on paired products: $973,832","Prairie Bluff Ag Services (IA)\u003cbr\u003ebiological share: 27%\u003cbr\u003erevenue on paired products: $28,333"],"type":"scattergeo"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"geo":{"scope":"usa","showsubunits":true,"subunitcolor":"#cfcfcf","showcountries":true,"countrycolor":"#7a7a7a","showcoastlines":true,"coastlinecolor":"#7a7a7a","showland":true,"landcolor":"white","showlakes":false},"title":{"font":{"size":15,"color":"#191919"},"text":"Biological share by retailer (dot size = revenue on paired products; hover for details)","x":0.01},"margin":{"l":0,"r":0,"t":50,"b":0},"legend":{"orientation":"h","x":0.01,"y":0.02},"font":{"color":"#666666"},"height":560,"paper_bgcolor":"white"},                        {"responsive": true}                    )                };            </script>        </div></div></div></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Biological share by product, all retailers and years together (paired products only)</span>
 <span class="n">by_prod</span> <span class="o">=</span> <span class="p">(</span><span class="n">prod_wide</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s1">'PAIRED'</span><span class="p">)</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s1">'CATEGORY'</span><span class="p">,</span> <span class="s1">'PRODUCT'</span><span class="p">)</span>
            <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="s1">'CP_REVENUE'</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s1">'CP'</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="s1">'BIO_REVENUE'</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s1">'BIO'</span><span class="p">))</span>
@@ -995,15 +982,12 @@ all retailers, and the share by crop year.</p></div>
 <div class="nb-md"><h3 id="sec-reading-it">Reading it</h3>
 <p>On the mock data (the patterns were built into it, so this checks the method, not the market):</p>
 <ul>
-<li>About a third of retailers buy no biologicals at all (84 of 129 do). Among the ones that do, the biological share
-  of paired-product revenue has a median of 47% and spreads widely, so a single average hides the story. The
-  retailer table is the useful output: who has moved, how far, and how big the business is around it.</li>
+<li>About a third of retailers carry no biologicals at all (84 of 129 do). Among the ones that do, the biological share of paired-product revenue has a median of 47% and spreads widely, so a single average hides the story.</li>
 <li>The revenue-weighted share and the plain average of product shares differ by more than 5 points for 10 of 84
   retailers, because small products swing the average. Report the weighted one.</li>
 <li>Every use with a biological alternative sends 29–45% of its revenue to it, led by nematode control (45% and 40%)
   and disease control (43%).</li>
-<li>Among retailers that carry biologicals, the share grows from 40% in 2021 to 55% in 2025, with a dip in 2024; across
-  all retailers it goes from 28% to 42%.</li>
+<li>Among retailers that carry biologicals, the share grows incrementally from 2021 to 2025 with a dip in 2024. Average of all retailers goes from 28% to 42%.</li>
 </ul></div>
           </div>
         </article>
