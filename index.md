@@ -147,9 +147,7 @@ feature_row:
 </ul>
 
 <h2>Other fun stuff</h2>
-<ul>
-  xyz
-</ul>
+<p>Music, football, mountains, coffee and field work: <a href="/fun-stuff/">see the photo gallery</a>.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:joshuabudi16@gmail.com">joshuabudi16@gmail.com</a> · <a href="https://www.linkedin.com/in/jbudi">LinkedIn</a> · <a href="https://github.com/joeybudi">GitHub</a></p>
