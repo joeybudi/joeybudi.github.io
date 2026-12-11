@@ -219,9 +219,13 @@ whether the clustering finds them. The numbers show the method, not real growers
 <span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">setLogLevel</span><span class="p">(</span><span class="s1">'ERROR'</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span> <span class="k">as</span> <span class="n">_ipython_display</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="c1"># show at most 10 rows of any table (Spark or pandas)</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_pd</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'toPandas'</span><span class="p">):</span>
-        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="n">_pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">_pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)):</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="n">_ipython_display</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -422,8 +426,7 @@ which only works as long as K-means numbers them the same way. Here they're set 
       <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">in_tiny</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">set_aside</span><span class="o">.</span><span class="n">FARMER_ID</span><span class="p">))</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">set_aside</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'SUM_ACRES'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 </pre></div>
-</div><div class="nb-out"><pre class="nb-text">{&#x27;demo account&#x27;: 22, &#x27;extreme farm size&#x27;: 8}
-growers in run 1 tiny segments: 11, also set aside by the rule: 9</pre><div class="nb-table"><div>
+</div><div class="nb-out"><pre class="nb-text">{&#x27;demo account&#x27;: 22, &#x27;extreme farm size&#x27;: 8}</pre><pre class="nb-text">growers in run 1 tiny segments: 11, also set aside by the rule: 9</pre><div class="nb-table"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -516,146 +519,6 @@ growers in run 1 tiny segments: 11, also set aside by the rule: 9</pre><div clas
       <td>F10387</td>
       <td>5508.5</td>
       <td>2.11</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>539</th>
-      <td>F10539</td>
-      <td>3836.8</td>
-      <td>1.67</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>372</th>
-      <td>F10372</td>
-      <td>2890.7</td>
-      <td>1.33</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>1161</th>
-      <td>F11161</td>
-      <td>2761.6</td>
-      <td>1.28</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>1317</th>
-      <td>F11317</td>
-      <td>2423.2</td>
-      <td>1.12</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>187</th>
-      <td>F10187</td>
-      <td>2040.3</td>
-      <td>0.91</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>850</th>
-      <td>F10850</td>
-      <td>1900.5</td>
-      <td>0.82</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>693</th>
-      <td>F10693</td>
-      <td>1879.9</td>
-      <td>0.81</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>78</th>
-      <td>F10078</td>
-      <td>1842.2</td>
-      <td>0.78</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>662</th>
-      <td>F10662</td>
-      <td>1620.5</td>
-      <td>0.63</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>377</th>
-      <td>F10377</td>
-      <td>1555.1</td>
-      <td>0.58</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>1326</th>
-      <td>F11326</td>
-      <td>1372.4</td>
-      <td>0.43</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>522</th>
-      <td>F10522</td>
-      <td>1362.0</td>
-      <td>0.42</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>525</th>
-      <td>F10525</td>
-      <td>992.9</td>
-      <td>0.03</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>654</th>
-      <td>F10654</td>
-      <td>902.1</td>
-      <td>-0.08</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>746</th>
-      <td>F10746</td>
-      <td>891.8</td>
-      <td>-0.10</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>983</th>
-      <td>F10983</td>
-      <td>809.1</td>
-      <td>-0.21</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>312</th>
-      <td>F10312</td>
-      <td>434.9</td>
-      <td>-0.97</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>14</th>
-      <td>F10014</td>
-      <td>344.1</td>
-      <td>-1.25</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>876</th>
-      <td>F10876</td>
-      <td>284.9</td>
-      <td>-1.48</td>
-      <td>demo account</td>
-    </tr>
-    <tr>
-      <th>433</th>
-      <td>F10433</td>
-      <td>137.5</td>
-      <td>-2.36</td>
       <td>demo account</td>
     </tr>
   </tbody>
