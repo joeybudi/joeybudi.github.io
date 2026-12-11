@@ -7,8 +7,8 @@ header:
   overlay_filter: 0.4
 excerpt: "Agronomy data analyst · data science for agriculture · Tangerang, Indonesia"
 feature_row:
-  - image_path: /images/projects/planting-date-forecast-chart.png
-    alt: "Chart from the notebook: share of forecast rows with each history column"
+  - image_path: /images/projects/planting-date-forecast.svg
+    alt: "Cartoon of a tractor planting a field beside a calendar"
     title: "Forecasting planting dates from field history"
     excerpt: "**Planting dates**<br>One XGBoost model on Spark that starts from each field's usual planting day plus the expected January-March rainfall shift by crop and soil drainage, then learns corrections. Tested forward in time against simple baselines.<br><br>*Built for: pre-filling planting dates for enrolled growers, so onboarding asks them to confirm, not type.*"
     url: /projects/planting-date-forecast/
@@ -21,8 +21,8 @@ feature_row:
     url: /projects/hybrid-name-matching/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/biologicals-share-chart.png
-    alt: "Chart from the notebook: biological share by retailer on a map"
+  - image_path: /images/projects/biologicals-share.svg
+    alt: "Cartoon of a crop protection jug and a biological jug on a shelf beside a pie chart"
     title: "Biologicals vs crop protection: share by retailer"
     excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: seeing where and how fast retailers are moving spend to biologicals.*"
     url: /projects/biologicals-share/
