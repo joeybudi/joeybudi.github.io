@@ -24,7 +24,7 @@ feature_row:
   - image_path: /images/projects/biologicals-share.svg
     alt: "Cartoon of a crop protection jug and a biological jug on a shelf beside a pie chart"
     title: "Biologicals vs crop protection: share by retailer"
-    excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: seeing where and how fast retailers are moving spend to biologicals.*"
+    excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: originally, retailers' sales of white-label vs branded products; shown here on biologicals vs crop protection.*"
     url: /projects/biologicals-share/
     btn_label: "View project"
     btn_class: "btn--primary"
