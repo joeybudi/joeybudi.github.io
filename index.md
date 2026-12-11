@@ -21,11 +21,11 @@ feature_row:
     url: /projects/hybrid-name-matching/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/private-label-share-chart.png
-    alt: "Chart from the notebook: private label share by retailer on a map"
-    title: "Private label vs flagship brand share by retailer"
-    excerpt: "**Retail analytics**<br>For specialty inputs sold in both versions: each retailer's revenue-weighted private label share, the most exposed products, the trend by year, and a map. PySpark.<br><br>*Built for: seeing where a flagship brand is being substituted by retailers' own labels.*"
-    url: /projects/private-label-share/
+  - image_path: /images/projects/biologicals-share-chart.png
+    alt: "Chart from the notebook: biological share by retailer on a map"
+    title: "Biologicals vs crop protection: share by retailer"
+    excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: seeing where and how fast retailers are moving spend to biologicals.*"
+    url: /projects/biologicals-share/
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/farmer-segmentation-chart.png
@@ -148,14 +148,12 @@ feature_row:
   <li>Resource Global cohort (2024) · DataCamp: pandas, Python (2021–22) · GeoPandas (Kaggle, 2021) · Power BI, PostgreSQL (LinkedIn, 2020–21) · Permaculture Design Certificate (2016)</li>
 </ul>
 
-<h2>A bit more</h2>
+<h2>Other fun stuff</h2>
 <ul>
   <li>From Indonesia; 10+ years studying and working in Michigan, Missouri, Iowa and Minnesota before coming home</li>
   <li>Field work in Costa Rica (tropical crop management) and Ecuador (agroforestry)</li>
   <li>"Jowi" is how people often spell my name; it's the easy way to say ˈjō-ē, and it shortens Joshua Winaya</li>
 </ul>
-<p>Here's a Spotify playlist of my favorite songs:</p>
-<iframe src="https://open.spotify.com/embed/playlist/0fTwi76NtJE6KD9EZxpsRV" width="300" height="380" frameborder="0" allow="encrypted-media"></iframe>
 
 <h2>Contact</h2>
 <p><a href="mailto:joshuabudi16@gmail.com">joshuabudi16@gmail.com</a> · <a href="https://www.linkedin.com/in/jbudi">LinkedIn</a> · <a href="https://github.com/joeybudi">GitHub</a></p>

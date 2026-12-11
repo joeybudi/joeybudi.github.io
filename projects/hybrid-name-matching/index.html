@@ -121,7 +121,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li class="lvl3"><a href="#sec-2-6-results">2.6 Results</a></li>
 <li class="lvl3"><a href="#sec-2-7-diagnostics-why-rows-stay-unmatched-and-the-near-misses">2.7 Diagnostics: why rows stay unmatched, and the near misses</a></li>
 <li class="lvl3"><a href="#sec-2-8-back-to-the-comparison-four-methods-on-the-same-mock-dat">2.8 Back to the comparison: four methods on the same mock data</a></li>
-<li class="lvl2"><a href="#sec-3-what-s-next">3. What&#x27;s next</a></li>
 </ul></nav>
 <details class="nb-toc-mobile"><summary>Contents</summary><ul>
 <li class="lvl1"><a href="#sec-matching-hybrid-ratings-to-the-product-catalogue">Matching hybrid ratings to the product catalogue</a></li>
@@ -141,7 +140,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li class="lvl3"><a href="#sec-2-6-results">2.6 Results</a></li>
 <li class="lvl3"><a href="#sec-2-7-diagnostics-why-rows-stay-unmatched-and-the-near-misses">2.7 Diagnostics: why rows stay unmatched, and the near misses</a></li>
 <li class="lvl3"><a href="#sec-2-8-back-to-the-comparison-four-methods-on-the-same-mock-dat">2.8 Back to the comparison: four methods on the same mock data</a></li>
-<li class="lvl2"><a href="#sec-3-what-s-next">3. What&#x27;s next</a></li>
 </ul></details>
 <div class="article-content">
 <div class="nb-md"><h1 id="sec-matching-hybrid-ratings-to-the-product-catalogue">Matching hybrid ratings to the product catalogue</h1>
@@ -211,10 +209,6 @@ method end to end on mock data generated to have the same shapes, then compares 
 <tr>
 <td><strong>2. The method of record: learned code core</strong></td>
 <td>The chosen method, step by step, running on mock data with local Spark: learning each brand's code format, finding candidates, confirming codes exactly, the trait gate, why rows stay unmatched, and four of the methods compared on the same data</td>
-</tr>
-<tr>
-<td><strong>3. What's next</strong></td>
-<td>What to fix, and how the other methods are still useful</td>
 </tr>
 </tbody>
 </table></div>
@@ -5010,21 +5004,6 @@ uses its own candidates). The mock data has an <strong>answer key</strong>: the 
 </ul>
 <p>That is the case for the choice in Part 1: the code core as the method of record, the others as reviewers of the
 short list where they disagree.</p></div>
-<div class="nb-md"><h2 id="sec-3-what-s-next">3. What's next</h2>
-<ol>
-<li><strong>Make the learned code core the method of record,</strong> and finish it:
-   * Fill the trait vocabulary gaps the diagnostics surface: suffixes that aren't in <code>trait_dict</code> are treated as no
-     trait, and a stated trait the vocabulary doesn't know is rejected.
-   * Check whether the short legacy codes and the near misses exist in the catalogue under another spelling before
-     changing any rule.
-   * Look at the brand that matches nowhere (PINNACLE): that's a catalogue data question, not a matching one.</li>
-<li><strong>Use the other methods as reviewers, not matchers:</strong> flag the pairs where LightGBM or the LLM disagree with the
-   code core and hand that short list to a person. Run the LLM only on those pairs, not on every candidate.</li>
-<li><strong>Fix the labels before using ML again:</strong> rebuild the training set from the code core's accepted pairs plus a
-   reviewed sample, so a model stops learning the hand rules' one-digit-off mistakes; add an exact-code feature.</li>
-<li><strong>Measure it:</strong> none of the methods has a hand-checked ground truth yet. A few hundred reviewed pairs would turn the
-   judgments above into measured precision and recall for every method.</li>
-</ol></div>
           </div>
         </article>
       </main>

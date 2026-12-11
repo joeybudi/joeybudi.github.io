@@ -20,13 +20,6 @@ feature_row:
     url: /projects/retail-footprint/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/private-label-share.svg
-    alt: "Cartoon of two product jugs on a shelf beside a pie chart"
-    title: "Private label vs. flagship brand share"
-    excerpt: "**Market share**<br>Pairing equivalent products by naming rules to map each retailer's private-label share.<br><br>*Built for: tracking own-brand versus manufacturer-brand crop protection share across retailers.*"
-    url: /projects/private-label-share/
-    btn_label: "View project"
-    btn_class: "btn--primary"
 ---
 
 <p class="project-note"><a href="/">Back to the home page</a></p>
