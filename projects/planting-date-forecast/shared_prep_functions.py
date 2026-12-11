@@ -2,8 +2,7 @@
 # Same names and call signatures as the helpers the notebook uses:
 #   impute_num_median_cat_mode(df, rel_error)
 #   regression_evaluator(model, test_data, predictions, label_col, prediction_col)
-# The header line above lets Databricks treat this file as a notebook, so %run "./shared_prep_functions"
-# works there; IPython's %run finds the .py locally.
+# The notebook loads it with %run "./shared_prep_functions".
 
 import pyspark.sql.functions as F
 from pyspark.ml.evaluation import RegressionEvaluator
