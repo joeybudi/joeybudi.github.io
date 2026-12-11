@@ -36,9 +36,9 @@ feature_row:
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/hybrid-response-chart.png
-    alt: "Chart from the notebook: phosphorus response bucket by hybrid and location"
-    title: "Hybrid response by location: phosphorus, nitrogen, soil and more"
-    excerpt: "**Trial analytics**<br>Simple rules vs location-paired gains vs per-hybrid mixed models in R (lme4, emmeans) for phosphorus fertilizer, nitrogen, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
+    alt: "Chart from the notebook: phosphorus effect bucket by hybrid and location"
+    title: "Hybrid yield by location: phosphorus, nitrogen and soil effects"
+    excerpt: "**Exploratory data analysis**<br>Phosphorus, nitrogen and soil effects per hybrid, from simple rules to location-paired gains to per-hybrid mixed models in R (lme4, emmeans), checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
     url: /projects/hybrid-response/
     btn_label: "View project"
     btn_class: "btn--primary"
