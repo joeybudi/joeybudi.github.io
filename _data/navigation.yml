@@ -1,6 +1,8 @@
 main:
   - title: "Projects"
     url: /#projects
+  - title: "Fun stuff"
+    url: /fun-stuff/
   - title: "GitHub"
     url: https://github.com/joeybudi/
   - title: "LinkedIn"
