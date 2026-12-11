@@ -1,5 +1,4 @@
-# Databricks notebook source
-# [MOCK] Stand-in for the shared prep helpers, written fresh for the public rebuild.
+# Shared prep helpers, written fresh for this notebook.
 # Same names and call signatures as the helpers the notebook uses:
 #   impute_num_median_cat_mode(df, rel_error)
 #   regression_evaluator(model, test_data, predictions, label_col, prediction_col)

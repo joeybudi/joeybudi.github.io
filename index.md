@@ -36,9 +36,9 @@ feature_row:
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/hybrid-response.svg
-    alt: "Cartoon of sprayed and unsprayed corn plots beside a heatmap and a map pin"
-    title: "Hybrid response by location: fungicide, nitrogen, soil and more"
-    excerpt: "**Trial analytics**<br>Simple rules vs location-paired gains vs per-hybrid mixed models in R (lme4, emmeans) for fungicide, nitrogen, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
+    alt: "Cartoon of corn plots beside a heatmap and a map pin"
+    title: "Hybrid response by location: phosphorus, nitrogen, soil and more"
+    excerpt: "**Trial analytics**<br>Simple rules vs location-paired gains vs per-hybrid mixed models in R (lme4, emmeans) for phosphorus fertilizer, nitrogen, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
     url: /projects/hybrid-response/
     btn_label: "View project"
     btn_class: "btn--primary"

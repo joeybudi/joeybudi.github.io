@@ -217,7 +217,7 @@ def build(seed):
     ratings = pd.DataFrame(rated, columns=['BRAND', 'HYBRID_NAME'])
     ratings = pd.concat([ratings, ratings.sample(10, random_state=seed)], ignore_index=True)  # a few duplicates
     ratings['RM'] = rng.integers(85, 118, len(ratings))
-    for c in ['RESP_N', 'RESP_POP', 'RESP_CC', 'RESP_FUNG']:
+    for c in ['RESP_N', 'RESP_POP', 'RESP_CC', 'RESP_P']:
         ratings[c] = rng.integers(1, 10, len(ratings))
     ratings['INSERT_DATE'] = pd.to_datetime('2025-01-01') + pd.to_timedelta(rng.integers(0, 600, len(ratings)), 'D')
 

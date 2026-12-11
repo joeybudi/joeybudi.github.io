@@ -2,15 +2,15 @@
 
 Two tables, written to mock_data/ as CSV:
   plots.csv     one row per plot: season, location (name, state, lat/lon, soil texture), block, hybrid and its relative
-                maturity, trial and trial program (FUNG = fungicide applied, CHECK = untreated check with low / mid / high
+                maturity, trial and trial program (PHOS = phosphorus fertilizer applied, CHECK = check with no added phosphorus with low / mid / high
                 N treatments, PERF = performance trials), treatment, seeding population, yield environment, yield
-  ratings.csv   agronomist ratings per hybrid (response to fungicide, nitrogen, population, corn-on-corn)
+  ratings.csv   agronomist ratings per hybrid (response to phosphorus, nitrogen, population, corn-on-corn)
   truth.csv     the responses built into the mock data (mock only: real data has no answer key)
 
-Everything is made up: hybrids AX / BX / CX / DX / EX, invented towns. Each hybrid has a true fungicide response
+Everything is made up: hybrids AX / BX / CX / DX / EX, invented towns. Each hybrid has a true phosphorus response
 (2 / 6 / 12 bu/ac), nitrogen response, population and soil preferences; locations differ in yield level; blocks
 within a trial differ by field position. Yield environment is entered inconsistently ('H' or 'High').
-The agronomist ratings agree with the true fungicide response about 80% of the time.
+The agronomist ratings agree with the true phosphorus response about 80% of the time.
 
 Usage: python make_mock_data.py [--out mock_data]
 """
@@ -47,7 +47,7 @@ def build():
         for k in range(int(rng.integers(6, 10))):
             rm = int(rng.choice(range(95, 116)))
             hybrids.append({"hybrid_name": f"{b}{rm}-{rng.integers(10, 99)}", "hybrid_rm": rm,
-                            "h_eff": rng.normal(0, 10), "rtf": rng.choice([2, 6, 12], p=[0.35, 0.4, 0.25]),
+                            "h_eff": rng.normal(0, 10), "rtp": rng.choice([2, 6, 12], p=[0.35, 0.4, 0.25]),
                             "rtn": rng.choice([3, 8, 15]), "pop": rng.normal(0, 4),
                             "soil": {"Fine": rng.normal(0, 6), "Medium": rng.normal(0, 6), "Coarse": rng.normal(0, 6)}})
     hyb = pd.DataFrame(hybrids)
@@ -61,7 +61,7 @@ def build():
             env = {"H": ["H", "High"], "M": ["M", "Medium"], "L": ["L", "Low"]}[env][rng.integers(2)]
             entries = hyb.sample(int(rng.integers(14, 24)), random_state=int(rng.integers(1e6)))
             soil_grp = (L.soil_texture or "Medium").split(" - ")[0]
-            for program, treatments in [("FUNG", ["MID N V TIMING", "HIGH N V TIMING", "MID N R TIMING", "HIGH N R TIMING"]),
+            for program, treatments in [("PHOS", ["MID N STARTER", "HIGH N STARTER", "MID N BROADCAST", "HIGH N BROADCAST"]),
                                         ("CHECK", ["LOW N", "MID N", "HIGH N"]), ("PERF", ["STANDARD"])]:
                 trial = f"{season}-{program}-{L.loc_name[:3].upper()}{_:02d}"
                 block_effect = {b: rng.normal(0, 5) for b in [1, 2, 3]}   # field position, shared by every plot in the block
@@ -71,7 +71,7 @@ def build():
                         block_eff = block_effect[block]
                         for _, H in entries.iterrows():
                             n_lvl = next((v for k_, v in n_rate.items() if k_ in trt), 0.0)
-                            y = (loc_mean + H.h_eff + H.soil[soil_grp] + (H.rtf if program == "FUNG" else 0)
+                            y = (loc_mean + H.h_eff + H.soil[soil_grp] + (H.rtp if program == "PHOS" else 0)
                                  + n_lvl * H.rtn + (pop - 30000) / 2000 * H["pop"] / 2 + block_eff + rng.normal(0, 9))
                             rows.append({"season": season, "loc_name": L.loc_name, "loc_state": L.loc_state,
                                          "loc_lat": L.loc_lat, "loc_lon": L.loc_lon,
@@ -81,15 +81,15 @@ def build():
                                          "plot_yield": round(float(y), 1), "is_reportable_yield": bool(rng.random() > 0.03)})
     plots = pd.DataFrame(rows)
 
-    ratings = hyb.assign(RTF_RATING=lambda d: d.rtf.map({2: "Low", 6: "Moderate", 12: "High"}),
+    ratings = hyb.assign(RTP_RATING=lambda d: d.rtp.map({2: "Low", 6: "Moderate", 12: "High"}),
                          RTN_RATING=lambda d: d.rtn.map({3: "Low", 8: "Moderate", 15: "High"}))
     ratings = ratings.sample(frac=0.8, random_state=1)
-    ratings = pd.DataFrame({"HYBRID_NAME": ratings.hybrid_name, "TRAIT_RTF": "TRAIT-A", "RELATIVE_MATURITY": ratings.hybrid_rm,
-                            "RTF_RATING": np.where(rng.random(len(ratings)) < 0.8, ratings.RTF_RATING,
+    ratings = pd.DataFrame({"HYBRID_NAME": ratings.hybrid_name, "TRAIT_RTP": "TRAIT-A", "RELATIVE_MATURITY": ratings.hybrid_rm,
+                            "RTP_RATING": np.where(rng.random(len(ratings)) < 0.8, ratings.RTP_RATING,
                                                    rng.choice(["Low", "Moderate", "High"], len(ratings))),
-                            "RTN_RATING": ratings.RTN_RATING, "RTP_RATING": "Moderate", "RTCC_RATING": "Moderate"})
+                            "RTN_RATING": ratings.RTN_RATING, "RTPOP_RATING": "Moderate", "RTCC_RATING": "Moderate"})
     truth = pd.DataFrame({'HYBRID_NAME': hyb.hybrid_name,
-                          'TRUE_RTF': hyb.rtf.map({2: 'Low', 6: 'Moderate', 12: 'High'}),
+                          'TRUE_RTP': hyb.rtp.map({2: 'Low', 6: 'Moderate', 12: 'High'}),
                           'TRUE_RTN': hyb.rtn.map({3: 'Low', 8: 'Moderate', 15: 'High'})})
     return plots, ratings, truth
 

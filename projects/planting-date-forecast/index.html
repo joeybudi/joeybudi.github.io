@@ -159,7 +159,7 @@ delivery and in-season recommendations.</p>
 </tr>
 </tbody>
 </table>
-<p>Off Databricks the notebook runs on the mock tables (see the mock-data cell). They are simulated, so the
+<p>The notebook runs on the mock tables (see the mock-data cell). They are simulated, so the
 numbers it prints are not real results.</p>
 <p><strong>Target.</strong> <code>planting_day_of_year</code> of the target season. <strong>Model.</strong> XGBoost regressor on Spark
 (<code>SparkXGBRegressor</code>), trained on target seasons 2021-2023 and tested on 2024, a forward split in time.</p>
@@ -176,7 +176,7 @@ numbers it prints are not real results.</p>
 <tr>
 <td>0</td>
 <td>Setup</td>
-<td>Install XGBoost, load the shared prep helpers (<code>impute_num_median_cat_mode</code>, <code>regression_evaluator</code>), set source table names (<code>TABLES</code>), start local Spark on mock tables when off Databricks, imports</td>
+<td>Install XGBoost, load the shared prep helpers (<code>impute_num_median_cat_mode</code>, <code>regression_evaluator</code>), set source table names (<code>TABLES</code>), start local Spark on the mock tables, imports</td>
 </tr>
 <tr>
 <td>1</td>
@@ -237,59 +237,54 @@ numbers it prints are not real results.</p>
 </pre></div>
 </div></div>
 <div class="nb-md"><h3>Run on mock data with local Spark</h3>
-<p>Off Databricks, this cell starts a local Spark session (using the portable JDK in <code>tools/</code> if <code>JAVA_HOME</code> is
+<p>This cell starts a local Spark session (using the portable JDK in <code>tools/</code> if <code>JAVA_HOME</code> is
 not set) and registers the mock CSVs from <code>mock_data/</code> as temporary views under the <code>TABLES</code> keys.
-Regenerate the data with <code>python make_mock_data.py</code> (add <code>--with-2025</code> to include 2025 seasons).
-On Databricks, <code>USE_MOCK_DATA</code> defaults to <code>False</code> and the notebook reads the tables in <code>TABLES</code>.</p></div>
+Regenerate the data with <code>python make_mock_data.py</code> (add <code>--with-2025</code> to include 2025 seasons).</p></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="c1"># Local Spark session and mock source tables</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">ON_DATABRICKS</span> <span class="o">=</span> <span class="s1">'DATABRICKS_RUNTIME_VERSION'</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span>
-<span class="n">USE_MOCK_DATA</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">ON_DATABRICKS</span>
 <span class="n">MOCK_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'mock_data'</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
 
-<span class="k">if</span> <span class="ow">not</span> <span class="n">ON_DATABRICKS</span><span class="p">:</span>
-    <span class="k">if</span> <span class="s1">'JAVA_HOME'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
-        <span class="n">jdk</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">'../../tools'</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'jdk-17*'</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">jdk</span><span class="p">:</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'JAVA_HOME'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">jdk</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'PYSPARK_PYTHON'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
-    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'PYSPARK_DRIVER_PYTHON'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
+<span class="k">if</span> <span class="s1">'JAVA_HOME'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+    <span class="n">jdk</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">'../../tools'</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'jdk-17*'</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">jdk</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'JAVA_HOME'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">jdk</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'PYSPARK_PYTHON'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'PYSPARK_DRIVER_PYTHON'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
-    <span class="c1"># 2 local cores: XGBoost uses one worker per core (num_workers=sc.defaultParallelism), and on a laptop</span>
-    <span class="c1"># the per-worker startup costs far more than the training itself on a few thousand rows.</span>
-    <span class="n">spark</span> <span class="o">=</span> <span class="p">(</span><span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span><span class="o">.</span><span class="n">master</span><span class="p">(</span><span class="s1">'local[2]'</span><span class="p">)</span><span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s1">'planting-date-forecast'</span><span class="p">)</span>
-             <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.memory'</span><span class="p">,</span> <span class="s1">'4g'</span><span class="p">)</span>
-             <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.host'</span><span class="p">,</span> <span class="s1">'127.0.0.1'</span><span class="p">)</span>  <span class="c1"># keep XGBoost's worker coordination on localhost</span>
-             <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.bindAddress'</span><span class="p">,</span> <span class="s1">'127.0.0.1'</span><span class="p">)</span>
-             <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.sql.shuffle.partitions'</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">)</span>
-             <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.ui.showConsoleProgress'</span><span class="p">,</span> <span class="s1">'false'</span><span class="p">)</span>
-             <span class="o">.</span><span class="n">getOrCreate</span><span class="p">())</span>
-    <span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">setLogLevel</span><span class="p">(</span><span class="s1">'ERROR'</span><span class="p">)</span>
-    <span class="n">sc</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
+<span class="c1"># 2 local cores: XGBoost uses one worker per core (num_workers=sc.defaultParallelism), and on a laptop</span>
+<span class="c1"># the per-worker startup costs far more than the training itself on a few thousand rows.</span>
+<span class="n">spark</span> <span class="o">=</span> <span class="p">(</span><span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span><span class="o">.</span><span class="n">master</span><span class="p">(</span><span class="s1">'local[2]'</span><span class="p">)</span><span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s1">'planting-date-forecast'</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.memory'</span><span class="p">,</span> <span class="s1">'4g'</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.host'</span><span class="p">,</span> <span class="s1">'127.0.0.1'</span><span class="p">)</span>  <span class="c1"># keep XGBoost's worker coordination on localhost</span>
+         <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.driver.bindAddress'</span><span class="p">,</span> <span class="s1">'127.0.0.1'</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.sql.shuffle.partitions'</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s1">'spark.ui.showConsoleProgress'</span><span class="p">,</span> <span class="s1">'false'</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">getOrCreate</span><span class="p">())</span>
+<span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">setLogLevel</span><span class="p">(</span><span class="s1">'ERROR'</span><span class="p">)</span>
+<span class="n">sc</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span> <span class="k">as</span> <span class="n">_ipython_display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span> <span class="k">as</span> <span class="n">_ipython_display</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
-        <span class="c1"># Databricks-style display(): show the first rows of a Spark DataFrame</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'toPandas'</span><span class="p">):</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
-        <span class="n">_ipython_display</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+    <span class="c1"># display(): show the first rows of a Spark DataFrame</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'toPandas'</span><span class="p">):</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
+    <span class="n">_ipython_display</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">USE_MOCK_DATA</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">TABLES</span><span class="p">:</span>
-        <span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">MOCK_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">.csv'</span><span class="p">),</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inferSchema</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="c1"># keep ID-like columns as strings, as in the source tables</span>
-        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'season_year'</span><span class="p">,</span> <span class="s1">'county_fips'</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="s1">'string'</span><span class="p">))</span>
-        <span class="n">view</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'mock_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">'</span>
-        <span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
-        <span class="n">TABLES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">view</span>
-    <span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">spark</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">TABLES</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">TABLES</span><span class="p">:</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">MOCK_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">.csv'</span><span class="p">),</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inferSchema</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># keep ID-like columns as strings, as in the source tables</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'season_year'</span><span class="p">,</span> <span class="s1">'county_fips'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="s1">'string'</span><span class="p">))</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'mock_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">'</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+    <span class="n">TABLES</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">view</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">spark</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">TABLES</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">{&#x27;field_seasons&#x27;: 18727, &#x27;field_soils&#x27;: 2910, &#x27;season_facts&#x27;: 18727, &#x27;nutrient_mgmt&#x27;: 18727, &#x27;tile_drainage&#x27;: 18727, &#x27;water_source&#x27;: 18727}</pre></div></div>
 <div class="nb-md"><h2>1. Data prep and variable selection</h2>
