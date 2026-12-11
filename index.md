@@ -51,7 +51,12 @@ feature_row:
     btn_class: "btn--primary"
 ---
 
-<p><strong>Agronomy data analyst</strong> · ~10 years in ag data science, engineering and research · US Midwest and Indonesia · based in Tangerang, Indonesia</p>
+<p><strong>Agronomy data analyst</strong></p>
+<ul>
+  <li>Agronomy data analyst, 10 years: 6 building data analytics for a Fortune 250 agriculture company, 4 in agronomy research</li>
+  <li>Combines data science, data engineering and agronomy into sales, product and scientific insights</li>
+  <li>Agronomy research and sustainability marketing, in the US Midwest and in Indonesia / tropical agriculture</li>
+</ul>
 
 <h2 id="projects">Projects</h2>
 <p class="project-note">Notebooks from my work, rebuilt on mock data so the methods can be shared without the original data.</p>
@@ -117,7 +122,7 @@ feature_row:
 <ul>
   <li><strong>Farm Data Consultant</strong>, PT Salam Growing Centers (organic vegetables, Tasikmalaya, West Java) · 2026 – present</li>
   <li><strong>Conference Director</strong>, Fellowship of Indonesian Christians in America · 2018 – 2022</li>
-  <li><strong>International Student Leader</strong>, International Friendship Connection · 2018 – 2023</li>
+  <li><strong>International Student Leader</strong>, International Friendship Connection, Ames, IA · 2018 – 2023</li>
 </ul>
 
 <h3>Education</h3>
@@ -135,12 +140,13 @@ feature_row:
 
 <h3>Publications and awards</h3>
 <ul>
+  <li>Project accepted for Workshop: Databricks Data + AI Summit · 2023 (watershed analytics with Spark and Sedona, presented by colleagues)</li>
   <li>M.S. thesis: <a href="https://dr.lib.iastate.edu/entities/publication/8b5317db-a2cb-4802-88c0-162ff499cb0f">Approaches to sustainable management of sudden death syndrome of soybean</a> · 2020</li>
   <li>Van Dyke et al., <em>Ichthyology &amp; Herpetology</em> · 2023 · <a href="https://doi.org/10.1643/i2021132">doi.org/10.1643/i2021132</a></li>
   <li>Poster: <a href="https://github.com/joeybudi/fluopyramecon">economics of fluopyram seed treatment</a> · NE Plant, Pest &amp; Soils Conference · 2020</li>
   <li><a href="https://github.com/zahrakhoshmanesh/SentiAnalyzer">SentiAnalyzer</a>, R package for sentiment analysis · 2019</li>
   <li>ISU Emerging Leader · 2020 · 2nd place poster, ISU Sustainable Agriculture Symposium · 2019</li>
-  <li>Speaker, Databricks Data + AI Summit · 2023 (watershed analytics with Spark and Sedona)</li>
+
 </ul>
 
 <h3>Certifications</h3>
@@ -150,9 +156,7 @@ feature_row:
 
 <h2>Other fun stuff</h2>
 <ul>
-  <li>From Indonesia; 10+ years studying and working in Michigan, Missouri, Iowa and Minnesota before coming home</li>
-  <li>Field work in Costa Rica (tropical crop management) and Ecuador (agroforestry)</li>
-  <li>"Jowi" is how people often spell my name; it's the easy way to say ˈjō-ē, and it shortens Joshua Winaya</li>
+  xyz
 </ul>
 
 <h2>Contact</h2>
