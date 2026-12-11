@@ -21,6 +21,34 @@ feature_row:
     url: /projects/hybrid-name-matching/
     btn_label: "View project"
     btn_class: "btn--primary"
+  - image_path: /images/projects/private-label-share.svg
+    alt: "Cartoon of two product jugs, a flagship and a store-brand version, side by side"
+    title: "Private label vs flagship brand share by retailer"
+    excerpt: "**Retail analytics**<br>For specialty inputs sold in both versions: each retailer's revenue-weighted private label share, the most exposed products, the trend by year, and a map. PySpark.<br><br>*Built for: seeing where a flagship brand is being substituted by retailers' own labels.*"
+    url: /projects/private-label-share/
+    btn_label: "View project"
+    btn_class: "btn--primary"
+  - image_path: /images/projects/farm-system-clusters.svg
+    alt: "Cartoon of colored dot clusters and a scatter chart"
+    title: "Segmenting growers by practices, soils and climate"
+    excerpt: "**Grower segmentation**<br>K-means and PCA in Spark ML: two runs, outliers set aside by rule, log size and per-acre rates, silhouette to pick the number of segments, and segment profiles.<br><br>*Built for: tailoring outreach in a sustainability program to groups of similar growers.*"
+    url: /projects/farmer-segmentation/
+    btn_label: "View project"
+    btn_class: "btn--primary"
+  - image_path: /images/projects/hybrid-response.svg
+    alt: "Cartoon of sprayed and unsprayed corn plots beside a heatmap and a map pin"
+    title: "Hybrid response by location: fungicide, nitrogen, soil and more"
+    excerpt: "**Trial analytics**<br>Simple rules vs location-paired gains vs per-hybrid mixed models in R (lme4, emmeans) for fungicide, nitrogen, soil, population and yield environment, checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
+    url: /projects/hybrid-response/
+    btn_label: "View project"
+    btn_class: "btn--primary"
+  - image_path: /images/projects/watershed-parcels.svg
+    alt: "Cartoon of a watershed with a river and small field plots"
+    title: "Field data by watershed with Spark, Sedona and R"
+    excerpt: "**Watershed analytics**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: a demo I presented with colleagues at the Databricks Data + AI Summit 2023.*"
+    url: /projects/watershed-parcels/
+    btn_label: "View project"
+    btn_class: "btn--primary"
 ---
 
 <p><strong>Agronomy data analyst</strong> · ~10 years in ag data science, engineering and research · US Midwest and Indonesia · based in Tangerang, Indonesia</p>
