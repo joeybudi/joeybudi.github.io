@@ -14,17 +14,17 @@ feature_row:
     url: /projects/planting-date-forecast/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/hybrid-name-matching-chart.png
+  - image_path: /images/projects/product-name-matching-chart.png
     alt: "Chart from the notebook: how the matching methods were built"
-    title: "Matching hybrid ratings to the product catalogue"
-    excerpt: "**Record linkage**<br>Five methods compared, from hand rules to LightGBM and an LLM; then the method of record end to end: a learned code core per brand, exact code confirmation and a trait gate, on Spark.<br><br>*Built for: linking rated corn hybrids to every catalogue item of the same hybrid.*"
-    url: /projects/hybrid-name-matching/
+    title: "Matching product names from different sources to the product catalogue"
+    excerpt: "**Record linkage**<br>Five methods compared, from hand rules to LightGBM and an LLM; then the method of record end to end: a learned code core per brand, exact code confirmation and a trait gate, on Spark.<br><br>*Built for: matching product ID names from different sources to the product catalogue.*"
+    url: /projects/product-name-matching/
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/biologicals-share.svg
     alt: "Cartoon of a crop protection jug and a biological jug on a shelf beside a pie chart"
     title: "Biologicals vs crop protection: share by retailer"
-    excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: originally, retailers' sales of white-label vs branded products; shown here on biologicals vs crop protection.*"
+    excerpt: "**Retail analytics**<br>For crop input uses with a biological alternative: each retailer's revenue-weighted biological share, the leading products, the trend by year, and a map. PySpark.<br><br>*Built for: retailers' sales of white-label vs branded products; shown here on biologicals vs crop protection.*"
     url: /projects/biologicals-share/
     btn_label: "View project"
     btn_class: "btn--primary"
@@ -38,14 +38,14 @@ feature_row:
   - image_path: /images/projects/hybrid-response-chart.png
     alt: "Chart from the notebook: phosphorus effect bucket by hybrid and location"
     title: "Hybrid yield by location: phosphorus, nitrogen and soil effects"
-    excerpt: "**Exploratory data analysis**<br>Phosphorus, nitrogen and soil effects per hybrid, from simple rules to location-paired gains to per-hybrid mixed models in R (lme4, emmeans), checked against agronomist ratings.<br><br>*Built for: rating how corn hybrids respond to management across trial locations.*"
+    excerpt: "**Exploratory data analysis**<br>Phosphorus, nitrogen and soil effects per hybrid, from simple rules to location-paired gains to per-hybrid mixed models in R (lme4, emmeans), checked against agronomist ratings.<br><br>*Built for: statistical analysis on evaluating yield response to management across trial locations.*"
     url: /projects/hybrid-response/
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/watershed-parcels-chart.png
     alt: "Map from the demo: yield by watershed"
     title: "Field data by watershed with Spark, Sedona and R"
-    excerpt: "**Watershed analytics**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: a demo I presented with colleagues at the Databricks Data + AI Summit 2023.*"
+    excerpt: "**Geospatial analysis on watersheds**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: our team project demo that my colleagues presented at the Databricks Data + AI Summit 2023.*"
     url: /projects/watershed-parcels/
     btn_label: "View project"
     btn_class: "btn--primary"
@@ -57,7 +57,7 @@ feature_row:
   <li>Data science, engineering and agronomy: deliver sales, product and scientific insights for clients in agronomy field research and sustainability marketing, in the US Midwest and Indonesia / tropical contexts</li>
 </ul>
 
-<h2 id="projects">Projects</h2>
+<h2 id="projects">Selected Projects</h2>
 <p class="project-note">Notebooks from my work, rebuilt on mock data so the methods can be shared without the original data.</p>
 
 {% include feature_row %}
@@ -70,7 +70,7 @@ feature_row:
   <li><strong>Senior Data Analyst</strong>, WinField United, Land O'Lakes · May 2025 – present · remote
     <ul>
       <li>Interactive visualizations, requirements and geospatial strategy with business partners (Power BI, ArcGIS, GeoPandas, Spark Sedona)</li>
-      <li>Scoping and building a nationwide agronomy research plot program; mixed-model and regression statistics</li>
+      <li>Scoping and building a data analytics solution for a nationwide agronomy research plot program; mixed-model and regression statistics</li>
       <li>AI code agents to connect siloed datasets; entity matching with rule-based, ML and LLM methods (Databricks, PySpark)</li>
       <li>ML solutions: regional carbon-market estimation, geo-data synthesis, onboarding automation (clustering, XGBoost, time series)</li>
       <li>Building, optimizing and supervising ETL pipelines with QA validation (Databricks, Snowflake, SQL, R, Git, CI/CD, Azure DevOps)</li>
@@ -81,7 +81,7 @@ feature_row:
       <li>Carbon inset and offset markets; crop production sustainability insights</li>
       <li>Data model design, preparation, cleaning, engineering and query optimization (Databricks, PySpark, Python, R, Power BI, Excel)</li>
     </ul></li>
-  <li><strong>Junior Advisor Support Representative, Precision Ag Data</strong>, Premier Crop Systems · Feb – Nov 2021 · Des Moines, IA
+  <li><strong>Advisor Support Representative</strong>, Premier Crop Systems · Feb – Nov 2021 · Des Moines, IA
     <ul>
       <li>Precision-ag data processing streamlined with ArcMap and the in-house database workflow</li>
       <li>Grower data work with agriculture retail partners</li>

@@ -1,19 +1,19 @@
-"""Mock source tables for the item master matching notebook.
+"""Mock source tables for the products_all matching notebook.
 
 Three tables, written to mock_data/ as CSV:
-  hybrid_ratings.csv   rated hybrids (brand, hybrid name, relative maturity, four response ratings)
-  trial_products.csv   trial product catalogue (brand, hybrid name, trait, relative maturity, year, ...)
-  item_master.csv      the product catalogue being matched to: one row per SKU (hybrid x trait x packaging)
+  product_ratings.csv   rated products (brand, product name, relative maturity, four response ratings)
+  trial_products.csv   trial product catalogue (brand, product name, trait, relative maturity, year, ...)
+  products_all.csv      the product catalogue being matched to: one row per SKU (product x trait x packaging)
 
-Brands and hybrid codes are made up; trait package names are the real (public) ones. Each brand copies the *shape* of a real naming
+Brands and product codes are made up; trait package names are the real (public) ones. Each brand copies the *shape* of a real naming
 convention so that every case the matcher handles shows up:
   NORTHFIELD  NF0142-3120-EZ1 (trait number after the code), short old codes N15J-3110 (hyphen rule)
   PRAIRIE     PRC52-30RIB, PRC077-26RIB (code spans two digit runs, leading zeros), one-digit-off siblings,
               catalogue rows whose two name fields disagree
-  CROPLINE    CL3499VT3P/RIB (trait glued to the code), ~28% of rated hybrids missing from the catalogue
-  BRAVO       B01V22AM (code = digits + letter + digits; many hybrids share the first digit run)
+  CROPLINE    CL3499VT3P/RIB (trait glued to the code), ~28% of rated products missing from the catalogue
+  BRAVO       B01V22AM (code = digits + letter + digits; many products share the first digit run)
   MAYFIELD    2A627PCE and MY0240YHR (two formats; YHR is not a known trait)
-  ANVIL       A1717VT2P, few rows, catalogue rows naming one hybrid and describing another
+  ANVIL       A1717VT2P, few rows, catalogue rows naming one product and describing another
   PINNACLE    rated, but the catalogue uses a different code system, so nothing can match
 Trial products add brands that are not in the catalogue (CHAMPLAIN 28G25 GT, CHANNING 180-24R, ...).
 
@@ -49,7 +49,7 @@ PACKS = ['SP50', 'SP80', 'MB40', 'BX45', 'TOTE']
 
 
 class Catalog:
-    """Collects catalogue (item master) rows; one row per SKU."""
+    """Collects catalogue (products_all) rows; one row per SKU."""
 
     def __init__(self, rng):
         self.rng, self.rows, self.next_item = rng, [], 100001
@@ -61,7 +61,7 @@ class Catalog:
                 desc1 = f'DNU {desc1}'  # discontinued items: filtered out when the catalogue is loaded
             self.rows.append({'ITEM_ID': self.next_item, 'ITEM_LABEL': desc1, 'ITEM_DESC': desc2,
                               'SEGMENT': 'SEED', 'CROP_LINE': 'CORN',
-                              'BRAND': brand, 'HYBRID': name_im,
+                              'BRAND': brand, 'PRODUCT': name_im,
                               'ITEM_TRAIT': seed_trait})
             self.next_item += 1
 
@@ -119,7 +119,7 @@ def build(seed):
         if in_cat:
             for st, suf in traits:
                 cat.add('PRAIRIE', code, code + suf, st)
-        elif rng.random() < 0.6:  # rated hybrid missing, but a sibling one digit off is in the catalogue
+        elif rng.random() < 0.6:  # rated product missing, but a sibling one digit off is in the catalogue
             sib = code[:-1] + str((int(code[-1]) + int(rng.integers(1, 9))) % 10)
             cat.add('PRAIRIE', sib, sib + 'SS-RIB', 'SS-RIB')
         r = rng.random()
@@ -128,12 +128,12 @@ def build(seed):
             rated.append(('PRAIRIE', name))
         else:
             trial.append(('PRAIRIE', name, traits[0][0]))
-    # catalogue rows whose NAME_IM names one hybrid and ITEM_DESC another (ITEM_DESC decides)
+    # catalogue rows whose NAME_IM names one product and ITEM_DESC another (ITEM_DESC decides)
     for code in pick(prc_codes, 10):
         other = code[:-2] + f'{rng.integers(10, 99)}'
         cat.add('PRAIRIE', other, code + 'SS-RIB', 'SS-RIB', n_skus=2)
 
-    # ---------------- CROPLINE: CL#### + trait glued on; many rated hybrids not in the catalogue ----------------
+    # ---------------- CROPLINE: CL#### + trait glued on; many rated products not in the catalogue ----------------
     cl_codes = unique_codes(rng, lambda: f'CL{rng.integers(2000, 6999)}', 260)
     for code in cl_codes:
         traits = pick(CROPLINE_TRAITS, int(rng.integers(1, 3)))
@@ -141,7 +141,7 @@ def build(seed):
             for st, suf in traits:
                 cat.add('CROPLINE', code, code + suf, st)
         st, suf = traits[0]
-        if rng.random() < 0.06:  # rated with a trait the catalogue doesn't carry for this hybrid
+        if rng.random() < 0.06:  # rated with a trait the catalogue doesn't carry for this product
             suf = 'VT3P/RIB' if suf != 'VT3P/RIB' else 'VT2P/RIB'
         name = code + (suf if rng.random() < 0.85 else '')
         if rng.random() < 0.7:
@@ -149,7 +149,7 @@ def build(seed):
         else:
             trial.append(('CROPLINE', name, st))
 
-    # ---------------- BRAVO: B##L## + trait; the first digit run is shared by many hybrids ----------------
+    # ---------------- BRAVO: B##L## + trait; the first digit run is shared by many products ----------------
     br_codes = unique_codes(rng, lambda: f'B{rng.integers(0, 12):02d}{rng.choice(list("VXHMRT"))}{rng.integers(10, 99)}', 130)
     for code in br_codes:
         traits = pick(BRAVO_TRAITS, int(rng.integers(1, 3)))
@@ -157,7 +157,7 @@ def build(seed):
             for st, suf in traits:
                 cat.add('BRAVO', code, code + suf, st)
         st, suf = traits[0]
-        if rng.random() < 0.05:  # stated trait the catalogue doesn't have for this hybrid (B01X44V vs PCE)
+        if rng.random() < 0.05:  # stated trait the catalogue doesn't have for this product (B01X44V vs PCE)
             suf = 'V'
         name = code + suf
         if rng.random() < 0.75:
@@ -187,7 +187,7 @@ def build(seed):
         st, suf = ANVIL_TRAITS[i % len(ANVIL_TRAITS)]
         if i % 2 == 0:
             cat.add('ANVIL', code, f'A{code} {st}', st)
-        if i % 4 == 1:  # NAME_IM says this hybrid, ITEM_DESC describes another one
+        if i % 4 == 1:  # NAME_IM says this product, ITEM_DESC describes another one
             cat.add('ANVIL', code, f'A{an_codes[(i + 3) % len(an_codes)]} {st}', st, n_skus=2)
         rated.append(('ANVIL', f'A{code}{suf}'))
 
@@ -209,24 +209,24 @@ def build(seed):
     many('PROUD', lambda: f'A{rng.integers(4000, 6999)}{rng.choice(list("GHKMPRT"))}{rng.integers(1, 9)} RIB', 12, 'G')
     many('BECKER', lambda: f'{rng.integers(4000, 6999)}{rng.choice(["D2", "AM", "Q", "SS"])}', 90, '')
     many('EXPERIMENTAL', lambda: f'EXP{rng.integers(1000, 9999)}', 25, '')
-    # trial rows that duplicate a rated hybrid (dropped: the rated row wins) and one hybrid under two brands
+    # trial rows that duplicate a rated product (dropped: the rated row wins) and one product under two brands
     for b, n in pick(rated, 30):
         trial.append((b + (' BRAND' if b == 'NORTHFIELD' else ''), n, ''))
 
     # ---------------- assemble ----------------
-    ratings = pd.DataFrame(rated, columns=['BRAND', 'HYBRID_NAME'])
+    ratings = pd.DataFrame(rated, columns=['BRAND', 'PRODUCT_NAME'])
     ratings = pd.concat([ratings, ratings.sample(10, random_state=seed)], ignore_index=True)  # a few duplicates
     ratings['RM'] = rng.integers(85, 118, len(ratings))
     for c in ['RESP_N', 'RESP_POP', 'RESP_CC', 'RESP_P']:
         ratings[c] = rng.integers(1, 10, len(ratings))
     ratings['INSERT_DATE'] = pd.to_datetime('2025-01-01') + pd.to_timedelta(rng.integers(0, 600, len(ratings)), 'D')
 
-    trials = pd.DataFrame(trial, columns=['BRAND', 'HYBRID_ID', 'TRAIT'])
+    trials = pd.DataFrame(trial, columns=['BRAND', 'PRODUCT_ID', 'TRAIT'])
     trials.insert(0, 'ID', np.arange(5001, 5001 + len(trials)))
     trials['CROP'] = 'Corn'
     trials['RM'] = rng.integers(85, 120, len(trials))
     trials['COMMERCIAL_YEAR'] = rng.integers(2019, 2027, len(trials))
-    trials['PRODUCT_TYPE'] = 'HYBRID'
+    trials['PRODUCT_TYPE'] = 'PRODUCT'
     trials['STATUS'] = rng.choice(['ACTIVE', 'RETIRED'], len(trials), p=[0.8, 0.2])
 
     items = pd.DataFrame(cat.rows)
@@ -240,7 +240,7 @@ def main():
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True)
     ratings, trials, items = build(a.seed)
-    for name, df in [('hybrid_ratings', ratings), ('trial_products', trials), ('item_master', items)]:
+    for name, df in [('product_ratings', ratings), ('trial_products', trials), ('products_all', items)]:
         df.to_csv(out / f'{name}.csv', index=False)
         print(f'{name:16s} {len(df):7,d} rows  {df.shape[1]:2d} cols')
     print('rated by brand:', ratings.BRAND.value_counts().to_dict())
