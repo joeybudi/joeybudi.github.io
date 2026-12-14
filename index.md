@@ -35,11 +35,11 @@ feature_row:
     url: /projects/farmer-segmentation/
     btn_label: "View project"
     btn_class: "btn--primary"
-  - image_path: /images/projects/hybrid-response-chart.png
-    alt: "Chart from the notebook: phosphorus effect bucket by hybrid and location"
-    title: "Hybrid yield by location: phosphorus, nitrogen and soil effects"
-    excerpt: "**Exploratory data analysis**<br>Phosphorus, nitrogen and soil effects per hybrid, from simple rules to location-paired gains to per-hybrid mixed models in R (lme4, emmeans), checked against agronomist ratings.<br><br>*Built for: statistical analysis on evaluating yield response to management across trial locations.*"
-    url: /projects/hybrid-response/
+  - image_path: /images/projects/product-response-chart.png
+    alt: "Chart from the notebook: phosphorus effect bucket by product and location"
+    title: "Product yield by location: phosphorus, nitrogen and soil effects"
+    excerpt: "**Exploratory data analysis**<br>Phosphorus, nitrogen and soil effects per product, from simple rules to location-paired gains to per-product mixed models in R (lme4, emmeans), checked against agronomist ratings.<br><br>*Built for: statistical analysis on evaluating yield response to management across trial locations.*"
+    url: /projects/product-response/
     btn_label: "View project"
     btn_class: "btn--primary"
   - image_path: /images/projects/watershed-parcels-chart.png

@@ -54,14 +54,14 @@ class Catalog:
     def __init__(self, rng):
         self.rng, self.rows, self.next_item = rng, [], 100001
 
-    def add(self, brand, name_im, desc2, seed_trait, n_skus=None, dnu_rate=0.06):
+    def add(self, brand, name_pa, desc2, seed_trait, n_skus=None, dnu_rate=0.06):
         for pack in self.rng.choice(PACKS, size=n_skus or int(self.rng.integers(2, 6)), replace=False):
             desc1 = f'{desc2} {pack}'
             if self.rng.random() < dnu_rate:
                 desc1 = f'DNU {desc1}'  # discontinued items: filtered out when the catalogue is loaded
             self.rows.append({'ITEM_ID': self.next_item, 'ITEM_LABEL': desc1, 'ITEM_DESC': desc2,
                               'SEGMENT': 'SEED', 'CROP_LINE': 'CORN',
-                              'BRAND': brand, 'PRODUCT': name_im,
+                              'BRAND': brand, 'PRODUCT': name_pa,
                               'ITEM_TRAIT': seed_trait})
             self.next_item += 1
 
@@ -128,7 +128,7 @@ def build(seed):
             rated.append(('PRAIRIE', name))
         else:
             trial.append(('PRAIRIE', name, traits[0][0]))
-    # catalogue rows whose NAME_IM names one product and ITEM_DESC another (ITEM_DESC decides)
+    # catalogue rows whose NAME_PA names one product and ITEM_DESC another (ITEM_DESC decides)
     for code in pick(prc_codes, 10):
         other = code[:-2] + f'{rng.integers(10, 99)}'
         cat.add('PRAIRIE', other, code + 'SS-RIB', 'SS-RIB', n_skus=2)
@@ -181,13 +181,13 @@ def build(seed):
             cat.add('MAYFIELD', code, f'MY{code} {suf}', st)
         rated.append(('MAYFIELD', f'MY{code}{rng.choice(["YHR", "CYXR"])}'))
 
-    # ---------------- ANVIL: A#### + trait; few rows; NAME_IM vs ITEM_DESC disagree ----------------
+    # ---------------- ANVIL: A#### + trait; few rows; NAME_PA vs ITEM_DESC disagree ----------------
     an_codes = unique_codes(rng, lambda: f'{rng.integers(1000, 1999)}', 14)
     for i, code in enumerate(an_codes):
         st, suf = ANVIL_TRAITS[i % len(ANVIL_TRAITS)]
         if i % 2 == 0:
             cat.add('ANVIL', code, f'A{code} {st}', st)
-        if i % 4 == 1:  # NAME_IM says this product, ITEM_DESC describes another one
+        if i % 4 == 1:  # NAME_PA says this product, ITEM_DESC describes another one
             cat.add('ANVIL', code, f'A{an_codes[(i + 3) % len(an_codes)]} {st}', st, n_skus=2)
         rated.append(('ANVIL', f'A{code}{suf}'))
 
