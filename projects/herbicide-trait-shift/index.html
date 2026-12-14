@@ -604,7 +604,7 @@ Grouping by state and crop fixes it for good.</p>
 <span class="n">dt</span><span class="p">[</span><span class="s2">"yoy_change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"state"</span><span class="p">)</span><span class="o">.</span><span class="n">dt_share</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>           <span class="c1"># lag within each state only</span>
 <span class="n">wide</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"state"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"crop_year"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"dt_share"</span><span class="p">)</span>
 <span class="n">wide</span><span class="p">[</span><span class="s2">"change_23_26"</span><span class="p">]</span> <span class="o">=</span> <span class="n">wide</span><span class="p">[</span><span class="mi">2026</span><span class="p">]</span> <span class="o">-</span> <span class="n">wide</span><span class="p">[</span><span class="mi">2023</span><span class="p">]</span>
-<span class="n">wide</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"change_23_26"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">wide</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"change_23_26"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><style type="text/css">
 </style>
@@ -708,47 +708,7 @@ Grouping by state and crop fixes it for good.</p>
       <td id="T_6f383_row9_col3" class="data row9 col3" >37.8%</td>
       <td id="T_6f383_row9_col4" class="data row9 col4" >-11.1%</td>
     </tr>
-    <tr>
-      <th id="T_6f383_level0_row10" class="row_heading level0 row10" >AR</th>
-      <td id="T_6f383_row10_col0" class="data row10 col0" >74.2%</td>
-      <td id="T_6f383_row10_col1" class="data row10 col1" >65.0%</td>
-      <td id="T_6f383_row10_col2" class="data row10 col2" >61.0%</td>
-      <td id="T_6f383_row10_col3" class="data row10 col3" >63.2%</td>
-      <td id="T_6f383_row10_col4" class="data row10 col4" >-11.0%</td>
-    </tr>
-    <tr>
-      <th id="T_6f383_level0_row11" class="row_heading level0 row11" >OH</th>
-      <td id="T_6f383_row11_col0" class="data row11 col0" >56.0%</td>
-      <td id="T_6f383_row11_col1" class="data row11 col1" >48.1%</td>
-      <td id="T_6f383_row11_col2" class="data row11 col2" >48.3%</td>
-      <td id="T_6f383_row11_col3" class="data row11 col3" >45.2%</td>
-      <td id="T_6f383_row11_col4" class="data row11 col4" >-10.9%</td>
-    </tr>
-    <tr>
-      <th id="T_6f383_level0_row12" class="row_heading level0 row12" >IN</th>
-      <td id="T_6f383_row12_col0" class="data row12 col0" >56.6%</td>
-      <td id="T_6f383_row12_col1" class="data row12 col1" >49.7%</td>
-      <td id="T_6f383_row12_col2" class="data row12 col2" >47.3%</td>
-      <td id="T_6f383_row12_col3" class="data row12 col3" >46.1%</td>
-      <td id="T_6f383_row12_col4" class="data row12 col4" >-10.5%</td>
-    </tr>
-    <tr>
-      <th id="T_6f383_level0_row13" class="row_heading level0 row13" >NE</th>
-      <td id="T_6f383_row13_col0" class="data row13 col0" >56.4%</td>
-      <td id="T_6f383_row13_col1" class="data row13 col1" >43.0%</td>
-      <td id="T_6f383_row13_col2" class="data row13 col2" >44.1%</td>
-      <td id="T_6f383_row13_col3" class="data row13 col3" >46.2%</td>
-      <td id="T_6f383_row13_col4" class="data row13 col4" >-10.2%</td>
-    </tr>
-    <tr>
-      <th id="T_6f383_level0_row14" class="row_heading level0 row14" >KY</th>
-      <td id="T_6f383_row14_col0" class="data row14 col0" >62.1%</td>
-      <td id="T_6f383_row14_col1" class="data row14 col1" >55.0%</td>
-      <td id="T_6f383_row14_col2" class="data row14 col2" >53.0%</td>
-      <td id="T_6f383_row14_col3" class="data row14 col3" >53.9%</td>
-      <td id="T_6f383_row14_col4" class="data row14 col4" >-8.2%</td>
-    </tr>
-  </tbody>
+    </tbody>
 </table>
 </div></div></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">states</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">wide</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"STUSPS"</span><span class="p">,</span> <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

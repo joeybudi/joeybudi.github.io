@@ -854,7 +854,7 @@ only showing top 5 rows</pre></div></div>
 <span class="n">importance_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">Row</span><span class="p">(</span><span class="n">feature</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">importance</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">feature_importances</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"f</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
                    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_names</span><span class="p">)]</span>
 <span class="n">importance_df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">importance_data</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">importance_df</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="s1">'importance'</span><span class="p">)),</span> <span class="n">n</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">importance_df</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="s1">'importance'</span><span class="p">)))</span>
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><div>
 <style scoped>
@@ -929,32 +929,7 @@ only showing top 5 rows</pre></div></div>
       <td>indexed_prev_winter_crop</td>
       <td>145.0</td>
     </tr>
-    <tr>
-      <th>10</th>
-      <td>indexed_prev_cover_crop</td>
-      <td>135.0</td>
-    </tr>
-    <tr>
-      <th>11</th>
-      <td>indexed_prev_stabilized_fert_passes</td>
-      <td>113.0</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>prev_used_stabilizers</td>
-      <td>107.0</td>
-    </tr>
-    <tr>
-      <th>13</th>
-      <td>indexed_prev_summer_crop</td>
-      <td>64.0</td>
-    </tr>
-    <tr>
-      <th>14</th>
-      <td>indexed_prev_commercial_fert_dates</td>
-      <td>22.0</td>
-    </tr>
-  </tbody>
+    </tbody>
 </table>
 </div></div></div></div>
 <div class="nb-md"><h2>Notes</h2>

@@ -840,7 +840,7 @@ ranked candidate list made that review fast.</p>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">show</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"grower_name"</span><span class="p">,</span> <span class="s2">"c_name"</span><span class="p">,</span> <span class="s2">"name_score"</span><span class="p">,</span> <span class="s2">"address_score"</span><span class="p">,</span> <span class="s2">"dist_mi"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"outcome"</span><span class="p">]</span>
 <span class="n">order</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"wrong match"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"false match"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"missed"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"correctly unmatched"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
 <span class="n">hard</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="n">res</span><span class="o">.</span><span class="n">outcome</span> <span class="o">!=</span> <span class="s2">"correct match"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"outcome"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">order</span><span class="p">))</span>
-<span class="n">hard</span><span class="p">[</span><span class="n">show</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">hard</span><span class="p">[</span><span class="n">show</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><div>
 <style scoped>
@@ -970,27 +970,7 @@ ranked candidate list made that review fast.</p>
       <td>78.4</td>
       <td>correctly unmatched</td>
     </tr>
-    <tr>
-      <th>59</th>
-      <td>Andrew Hansen</td>
-      <td>ANDREW HARTMAN</td>
-      <td>74.1</td>
-      <td>22.2</td>
-      <td>35.2</td>
-      <td>87.1</td>
-      <td>correctly unmatched</td>
-    </tr>
-    <tr>
-      <th>63</th>
-      <td>Andrew Lindgren</td>
-      <td>GARY LINDGREN</td>
-      <td>98.6</td>
-      <td>75.0</td>
-      <td>68.0</td>
-      <td>81.2</td>
-      <td>correctly unmatched</td>
-    </tr>
-  </tbody>
+    </tbody>
 </table>
 </div></div></div></div>
 <div class="nb-cell"><div class="nb-in"><div class="hl"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>

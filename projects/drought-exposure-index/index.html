@@ -443,7 +443,7 @@ are my judgment, and section 5 tests how much that judgment matters.</p>
 <span class="n">comp</span> <span class="o">=</span> <span class="n">scaled_components</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span> <span class="n">WEIGHTS</span><span class="p">)</span>
 <span class="n">ind</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">comp</span><span class="p">,</span> <span class="n">WEIGHTS</span><span class="p">)</span>
 <span class="n">ind</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ind</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="n">ind</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ind</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><div class="nb-table"><div>
 <style scoped>
@@ -607,31 +607,7 @@ are my judgment, and section 5 tests how much that judgment matters.</p>
       <td>0.64</td>
       <td>10</td>
     </tr>
-    <tr>
-      <th>40009</th>
-      <td>OK: Beckham</td>
-      <td>OK</td>
-      <td>404.08</td>
-      <td>53.7</td>
-      <td>19.7</td>
-      <td>0.28</td>
-      <td>-29.88</td>
-      <td>0.64</td>
-      <td>11</td>
-    </tr>
-    <tr>
-      <th>20081</th>
-      <td>KS: Haskell</td>
-      <td>KS</td>
-      <td>361.39</td>
-      <td>38.5</td>
-      <td>21.2</td>
-      <td>0.27</td>
-      <td>-28.24</td>
-      <td>0.64</td>
-      <td>12</td>
-    </tr>
-  </tbody>
+    </tbody>
 </table>
 </div></div></div></div>
 <div class="nb-md"><p>Southwest Oklahoma and the southwest corner of Kansas lead the list. They combine many 35 °C days with long
@@ -690,7 +666,7 @@ a trend. Four years is a short window, so it gets a modest weight.</p>
 
 <span class="n">robust</span> <span class="o">=</span> <span class="n">ind</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"top25_share"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">ind</span><span class="o">.</span><span class="n">top25_share</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> counties stay in the top 25 in at least 90% of weightings"</span><span class="p">)</span>
-<span class="n">robust</span><span class="p">[[</span><span class="s2">"region_name"</span><span class="p">,</span> <span class="s2">"postal_code"</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">,</span> <span class="s2">"top25_share"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">robust</span><span class="p">[[</span><span class="s2">"region_name"</span><span class="p">,</span> <span class="s2">"postal_code"</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">,</span> <span class="s2">"top25_share"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div><div class="nb-out"><pre class="nb-text">Spearman rank correlation, chosen vs equal weights: 0.944
 8 counties stay in the top 25 in at least 90% of weightings</pre><div class="nb-table"><div>
@@ -795,42 +771,7 @@ a trend. Four years is a short window, so it gets a modest weight.</p>
       <td>6</td>
       <td>0.88</td>
     </tr>
-    <tr>
-      <th>40141</th>
-      <td>OK: Tillman</td>
-      <td>OK</td>
-      <td>7</td>
-      <td>0.83</td>
-    </tr>
-    <tr>
-      <th>20067</th>
-      <td>KS: Grant</td>
-      <td>KS</td>
-      <td>13</td>
-      <td>0.83</td>
-    </tr>
-    <tr>
-      <th>40009</th>
-      <td>OK: Beckham</td>
-      <td>OK</td>
-      <td>11</td>
-      <td>0.79</td>
-    </tr>
-    <tr>
-      <th>20187</th>
-      <td>KS: Stanton</td>
-      <td>KS</td>
-      <td>15</td>
-      <td>0.76</td>
-    </tr>
-    <tr>
-      <th>31157</th>
-      <td>NE: Scotts Bluff</td>
-      <td>NE</td>
-      <td>17</td>
-      <td>0.72</td>
-    </tr>
-  </tbody>
+    </tbody>
 </table>
 </div></div></div></div>
 <div class="nb-md"><p>The overall ordering barely moves (rank correlation about 0.94 with equal weights), but the top of the list
