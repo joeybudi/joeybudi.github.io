@@ -32,6 +32,16 @@
   .btn { font-size: 0.7rem; padding: 0.4em 0.8em; }
 }
 
+/* Fun stuff page uses the full frame: no space kept for the sidebar or the table of contents */
+.fun-page .page {
+  float: none;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+
 /* Fun stuff gallery: four per row (two on small screens), click for the full photo */
 .fun-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 1em; }
 @media (max-width: 900px) { .fun-gallery { grid-template-columns: repeat(2, 1fr); } }

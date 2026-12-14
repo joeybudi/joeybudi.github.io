@@ -3,6 +3,7 @@ layout: single
 title: "Fun stuff"
 permalink: /fun-stuff/
 author_profile: false
+classes: [wide, fun-page]
 ---
 
 <div class="fun-gallery">
