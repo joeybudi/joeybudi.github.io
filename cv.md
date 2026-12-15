@@ -11,119 +11,126 @@ toc_icon: "bookmark"
 *Updated: December 2026*
 
 ## 📧 Contact
+- Location: Tangerang, Indonesia
 - Email: [joshuabudi16@gmail.com](mailto:joshuabudi16@gmail.com)
 - LinkedIn: [linkedin.com/in/jbudi](https://www.linkedin.com/in/jbudi)
-- GitHub: [github.com/joeybudi](https://github.com/joeybudi)
+- Portfolio: [joeybudi.github.io](https://joeybudi.github.io)
 
-## 💼 Experience
-### WinField United, Land O'Lakes
-***Senior Data Analyst***
+## 🌱 Professional Summary
+Agronomy Data Analyst with 10 years of experience: 6 years building data analytics solutions for a Fortune 250 agriculture company and 4 years in agronomy research. I combine data science, engineering and agronomy to deliver business sales, product, and scientific insights for clients in agronomy research and sustainability marketing, in the US Midwest and Indonesia/tropical contexts. I use data thoughtfully to turn insights into impact for people.
 
-*May 2025 – Present, Remote*
+## 💼 Work Experience
+### Land O'Lakes
+***Senior Data Analyst***, WinField United
 
-- Built interactive visualizations, gathered requirements and shaped geospatial strategy with business partners (Power BI, ArcGIS, GeoPandas, Spark Sedona).
-- Scoping and building a data analytics solution for a nationwide agronomy research plot program, with mixed-model and regression statistics.
-- Used AI code agents to connect siloed datasets, including entity matching with rule-based, machine learning and LLM methods (Databricks, PySpark).
-- Delivered machine learning solutions for regional carbon-market estimation, geo-data synthesis and onboarding automation (clustering, XGBoost, time series).
-- Built, optimized and supervised ETL pipelines with QA validation (Databricks, Snowflake, SQL, R, Git, CI/CD, Azure DevOps).
+*2024 – Present, Minneapolis, MN (remote from Indonesia)*
 
-### Truterra, Land O'Lakes
-***Senior Data Analyst***
+***Data Analyst***, TruTerra
 
-*October 2024 – June 2025*
+*2021 – 2024, Minneapolis, MN (remote, US)*
 
-***Data Analyst***
-
-*November 2021 – October 2024, Minneapolis, MN*
-
-- Analyzed carbon inset and offset markets and delivered crop production sustainability insights.
-- Designed data models and handled data preparation, cleaning, engineering and query optimization (Databricks, PySpark, Python, R, Power BI, Excel).
+- Partnering with the business, I deliver strategic insights using interactive visualizations, gather requirements, manage data projects, and define geospatial sales strategies.
+  - *Power BI, ArcGIS, GeoPandas, Spark Sedona*
+- Scope, plan, design, transform and build end to end: a large-scale nationwide agronomy research plot program, backing product positioning with data using rigorous statistics.
+  - *e.g. RDBMS, linear mixed models, regression*
+- Using AI code dev agents, I thoroughly evaluate and enable connectivity of siloed large datasets, from research to opportunity to sales; experiment on entity matching with rule-based, ML and LLM methods.
+  - *Databricks, PySpark*
+- Develop ML-based solutions: estimation of the regional carbon market, synthesis of internal and public geo data, and optimized customer onboarding by automating data collection needs.
+  - *e.g. clustering, XGBoost, time series*
+- Build, optimize and supervise ETL pipelines with QA and validation journeys, ensuring trustworthy queries using reproducible methods.
+  - *Databricks, Snowflake, SQL, R, Git, CI/CD, Azure DevOps*
 
 ### Premier Crop Systems
-***Advisor Support Representative***
+***Precision Ag Support Representative***
 
-*February 2021 – November 2021, Des Moines, IA*
+*2021, Des Moines, IA*
 
-- Streamlined precision-ag data processing with ArcMap and the in-house database workflow.
-- Worked with grower data alongside agriculture retail partners.
-- Ran efficiency analyses of on-farm agronomy input trials across the Midwest.
-
-### SoilView
-***Precision Soil Sampling Technician***
-
-*September 2020 – January 2021, Ames, IA*
-
-- Carried out high-throughput GPS grid and zone soil sampling, about 18 grower fields a week, for central Iowa retailers.
+- Delivered data-driven precision agriculture services to ag retail partners: variable-rate seeding, fertilizer prescriptions, and ROI analyses using management zones.
+- Provided customer support for precision ag technician retail partners.
+- Optimized field data processing, improving the team's data entry efficiency.
 
 ### Iowa State University
-***Agronomy Graduate Research Assistant***
+***Agronomy Graduate Research Assistant***, Dept. of Plant Pathology
 
-*July 2017 – June 2020, Ames, IA*
+*2017 – 2020, Ames, IA*
 
-- Managed soybean pathology field plots for grant-funded cover-crop and cultivar projects, from planning through stand counts.
-- Analyzed and visualized 30+ datasets (R, Excel) and ran 15+ field, greenhouse and lab workflows.
-- Wrote a manuscript on the economic analysis of fungicide seed treatment and cropping systems for soybean sudden death syndrome.
-- Mentored 7 undergraduate assistants and presented at seminars, meetings and poster sessions.
+- Designed and executed 5+ soybean field experiments on cover crops, long-term crop rotation, and commercial cultivar and fungicide trials. Project leader for USDA-funded research.
+- Developed and executed 12+ field, greenhouse, and lab protocols for plant and soil microbiology.
+- Supervised and mentored undergraduate researchers on research protocol best practices.
+- Effectively communicated findings at seminars, project meetings, and conferences.
 
 ### University of Texas at Austin
 ***Agricultural Research Specialist***
 
-*June 2016 – June 2017, Columbia, MO*
+*2016 – 2017, field site in Columbia, MO*
 
-- Collected field plant population and large-scale photosynthesis data (LI-6400XT).
-- Led multi-state root microbiome sampling, including writing its protocol.
-- Supported NSF-funded switchgrass physiology and genomics research (a biofuel crop) at UT Austin and the University of Missouri.
-
-### Earlier roles
-- **Research Assistant**, Au Sable Institute, 2015: watershed and lab data (electrofishing, macroinvertebrates, PCR, sequencing); mottled sculpin as a watershed indicator, with the Little River Band of Ottawa Indians.
-- **Permaculture Garden and Agroforestry Intern**, Third Millennium Alliance, Ecuador, 2016: Permaculture Design Certificate.
-- **Sustainability Coordinator**, Food Recovery Network, 2015 – 2016: weekly food recovery to local pantries; seminars of about 100 people.
-- **Biology Lab Teaching Assistant**, Calvin University, 2013 – 2016: chemistry, genetics and biotechnology labs.
-
-## 🤝 Consulting and Volunteering
-### PT Salam Growing Centers
-***Farm Data Consultant***
-
-*2026 – Present, Tasikmalaya, West Java*
-
-- Advising an organic vegetable farm on data practices for decision-making.
-
-### Fellowship of Indonesian Christians in America
-***Conference Director***
-
-*2018 – 2022*
-
-### International Friendship Connection
-***International Student Leader***
-
-*2018 – 2023, Ames, IA*
+- Coordinated multi-state research phenotyping and protocols for root microbiome and photosynthesis.
+- Established and maintained research plots, including operation of tractors and plot combines.
 
 ## 🎓 Education
 ### Iowa State University
-**M.S. Sustainable Agriculture, 2020**
-- Minors: Statistics, Plant Pathology
-- Thesis: [Approaches to sustainable management of sudden death syndrome of soybean](https://dr.lib.iastate.edu/entities/publication/8b5317db-a2cb-4802-88c0-162ff499cb0f)
+**Master of Science, Sustainable Agriculture, 2017 – 2020**
+
+*Ames, IA*
+
+- Minors: Plant Pathology & Statistics
+- Full-ride Sustainable Agriculture graduate research assistantship (USDA-NIFA funded research)
 
 ### Calvin University
-**B.S. Biology**
-- Minors: Biochemistry, Biotechnology
+**Bachelor of Science, Biology, 2012 – 2016**
 
-## 📝 Publications and Awards
-- Project accepted for a workshop at the Databricks Data + AI Summit, 2023 (watershed analytics with Spark and Sedona, presented by colleagues).
-- Van Dyke et al., *Ichthyology & Herpetology*, 2023. [doi.org/10.1643/i2021132](https://doi.org/10.1643/i2021132)
-- Poster: [economics of fluopyram seed treatment](https://github.com/joeybudi/fluopyramecon), NE Plant, Pest & Soils Conference, 2020.
-- [SentiAnalyzer](https://github.com/zahrakhoshmanesh/SentiAnalyzer), an R package for sentiment analysis, 2019.
-- ISU Emerging Leader, 2020; 2nd place poster, ISU Sustainable Agriculture Symposium, 2019.
+*Grand Rapids, MI*
 
-## 🤖 Skills
-- **Programming:** Python, PySpark, SQL, R
-- **Platforms:** Databricks, Snowflake, Git, Azure DevOps
-- **Modeling:** XGBoost, LightGBM, mixed models (lme4, emmeans), clustering, time series
-- **Geospatial and BI:** Apache Sedona, GeoPandas, ArcGIS, Power BI
+- Minors: Biochemistry & Biotechnology
 
-## 📜 Certifications
-- Resource Global cohort, 2024
-- DataCamp: pandas, Python, 2021 – 2022
-- GeoPandas (Kaggle), 2021
-- Power BI, PostgreSQL (LinkedIn Learning), 2020 – 2021
-- Permaculture Design Certificate, 2016
+## 📝 Publications and Research Outputs
+- Van Dyke, F., Van Ee, B. W., Harju, S., **Budi, J. W.**, Sokolowski, T. B., & Keas, B. (2023). Distinguishing and employing two species of fish in assessment of stream quality. *Ichthyology & Herpetology*. [doi.org/10.1643/i2021132](https://doi.org/10.1643/i2021132)
+- **Budi, J. W.** (2020). [Approaches to sustainable management of sudden death syndrome of soybean](https://dr.lib.iastate.edu/entities/publication/8b5317db-a2cb-4802-88c0-162ff499cb0f). M.S. thesis, Iowa State University.
+- Poster: [Economic analysis of fluopyram as a seed treatment in a diversified cropping system](https://github.com/joeybudi/fluopyramecon). *Northeastern Plant, Pest, and Soils Conference*, Philadelphia, PA, Jan 2020.
+- Poster competition, 2nd place. *ISU Sustainable Agriculture Symposium*, Ames, IA, Apr 2019.
+- [SentiAnalyzer](https://github.com/zahrakhoshmanesh/SentiAnalyzer) (2019): R package comparing machine-learning methods for sentiment analysis of consumer reviews.
+
+## 🌏 International Field Experience
+### PT Salam Growing Centers
+***Farm Data Consultant Intern***
+
+*2026 – Present, Kab. Tasikmalaya, West Java, Indonesia*
+
+- Consult on information systems and data practices to support decision-making for an organic vegetable farm.
+
+### ISU Study Abroad
+***Integrated Management of Tropical Crops Course***
+
+*March 2019, Costa Rica*
+
+### Third Millennium Alliance
+***Agroforestry Intern*** (Permaculture Design Certification)
+
+*January 2016, Manabí, Ecuador*
+
+## 🤝 Leadership and Volunteer Activities
+### Resource Global Indonesia
+***Cohort Mentee***
+
+*2024*
+
+### Fellowship of Indonesian Christians in America (FICA)
+***Conference Director***
+
+*2018 – 2023*
+
+- Organized annual national conferences on issues relevant to Indonesia; directed planning with IT and marketing teams, and networked with influential Indonesian leaders and speakers.
+
+### ISU Graduate College
+***Emerging Leaders Academy***
+
+*2019 – 2020*
+
+- As part of a selective cohort of grad students and post-docs, I participated in monthly workshops on leadership theories, communication skills, conflict management, team dynamics, entrepreneurship, ethics, servant leadership, emotional intelligence, inclusion and strengths finding.
+
+### Food Recovery Network at Calvin University
+***Sustainability Coordinator***
+
+*2015 – 2016*
+
+- Organized weekly food recovery donations, sustainability seminars and campaigns on campus.
