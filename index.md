@@ -45,7 +45,7 @@ feature_row:
   - image_path: /images/projects/watershed-parcels-chart.png
     alt: "Map from the demo: yield by watershed"
     title: "Field data by watershed with Spark, Sedona and R"
-    excerpt: "**Geospatial analysis on watersheds**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: our team project demo that my colleagues presented at the Databricks Data + AI Summit 2023.*"
+    excerpt: "**Geospatial analysis on watersheds**<br>USGS watersheds in Spark with Apache Sedona, synthetic fields, R maps by watershed, and a spatial join for overlapping fields.<br><br>*Built for: our team project demo that my colleagues presented at the Databricks Data + AI Summit 2023.*<br>*Credits: Cort Lunke and Nara Khou, for the development of this project.*"
     url: /projects/watershed-parcels/
     btn_label: "View project"
     btn_class: "btn--primary"

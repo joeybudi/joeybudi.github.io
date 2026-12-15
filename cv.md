@@ -11,10 +11,15 @@ toc_icon: "bookmark"
 *Updated: December 2026*
 
 ## 📧 Contact
+<div style="display: flex; align-items: center; gap: 1.5em; flex-wrap: wrap;">
+<img src="{{ '/images/profile.jpg' | relative_url }}" alt="Photo of Joey Budi" style="width: 180px; height: auto; border-radius: 8px; margin: 0;">
+<div markdown="1">
 - Location: Tangerang, Indonesia
 - Email: [joshuabudi16@gmail.com](mailto:joshuabudi16@gmail.com)
 - LinkedIn: [linkedin.com/in/jbudi](https://www.linkedin.com/in/jbudi)
 - Portfolio: [joeybudi.github.io](https://joeybudi.github.io)
+</div>
+</div>
 
 ## 🌱 Professional Summary
 Agronomy Data Analyst with 10 years of experience: 6 years building data analytics solutions for a Fortune 250 agriculture company and 4 years in agronomy research. I combine data science, engineering and agronomy to deliver business sales, product, and scientific insights for clients in agronomy research and sustainability marketing, in the US Midwest and Indonesia/tropical contexts. I use data thoughtfully to turn insights into impact for people.
